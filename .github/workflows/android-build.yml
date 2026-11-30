@@ -31,11 +31,15 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Prepare clean Android project
+      - name: Prepare Android v2 project
         run: |
           rm -rf android
           flutter create --platforms=android --project-name bingwa_data_swift --org com.bingwadataswift.app .
-          sed -i 's/android:label="[^"]*"/android:label="Bingwa Data Swift"/' android/app/src/main/AndroidManifest.xml
+          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 34/' android/app/build.gradle || true
+          sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 34/' android/app/build.gradle || true
+          sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 34/' android/app/build.gradle || true
+          sed -i 's/targetSdkVersion flutter.targetSdkVersion/targetSdkVersion 34/' android/app/build.gradle || true
+          sed -i 's/android:label="[^"]*"/android:label="Bingwa Data Swift"/' android/app/src/main/AndroidManifest.xml || true
 
       - name: Build release APK
         run: flutter build apk --release
