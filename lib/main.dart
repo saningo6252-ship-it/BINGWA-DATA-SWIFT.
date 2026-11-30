@@ -245,11 +245,13 @@ class Catalogue68 {
   static const String tagline = 'Bundles and airtime that keep you connected.';
   static const String whatsappPhone = '0794363801';
   static const String callPhone = '0794363801';
-  static const String adminEmail = 'Saningo6252@gmail.com';
+  static const String adminEmail = 'saningo6252@gmail.com';
+  static const String adminPhone = '0794363801';
   static const String adminAccessCode = '3690';
   static const String whatsappGroupUrl =
       'https://chat.whatsapp.com/DB9snd9pSXf9vVrTN3vhTR?s=cl&p=a&iam=2';
-  static const String appDownloadBaseUrl = 'https://bingwadataswift.app/download';
+  static const String appDownloadBaseUrl =
+      'https://drive.google.com/file/d/1eItBgGd0oBKESvFfo28SbN9xqGXnAQc9/view?usp=drivesdk';
 
   static const List<OfferModel> initialOffers = [
     OfferModel(id: 's_dc_1', network: 'SAFARICOM', name: '10MB+7SMS', priceLabel: 'KES 8', fixedPriceKes: 8, validity: '24Hrs', category: 'DATA/COMBO'),
@@ -356,6 +358,16 @@ You agree not to misuse the app, attempt unauthorized access to admin controls, 
 5. Store Availability & Limitation of Liability
 The store may temporarily pause orders during maintenance or when closed. To the fullest extent permitted by law, Bingwa Data Swift is provided on an "as available" basis and is not liable for indirect losses, carrier downtime, network congestion, or user-entered errors.
 ''';
+}
+
+class RemoteStoreSettings {
+  final bool? storeOpen;
+  final String? appDownloadUrl;
+
+  const RemoteStoreSettings({
+    this.storeOpen,
+    this.appDownloadUrl,
+  });
 }
 
 class RemoteSyncService {
@@ -493,11 +505,11 @@ class RemoteSyncService {
     }
   }
 
-  static Future<bool?> fetchRemoteStoreOpen() async {
+  static Future<RemoteStoreSettings?> fetchRemoteStoreSettings() async {
     if (!isConfigured) return null;
     try {
       final uri = Uri.parse(
-        '${supabaseUrl.trim()}/rest/v1/store_settings?id=eq.main&select=store_open',
+        '${supabaseUrl.trim()}/rest/v1/store_settings?id=eq.main&select=store_open,app_download_url',
       );
       final client = HttpClient();
       final req = await client.getUrl(uri);
@@ -509,15 +521,26 @@ class RemoteSyncService {
       if (res.statusCode >= 200 && res.statusCode < 300) {
         final list = jsonDecode(body) as List<dynamic>;
         if (list.isNotEmpty) {
-          return (list.first as Map<String, dynamic>)['store_open'] as bool?;
+          final map = list.first as Map<String, dynamic>;
+          final rawUrl = (map['app_download_url'] as String?)?.trim();
+          return RemoteStoreSettings(
+            storeOpen: map['store_open'] as bool?,
+            appDownloadUrl: (rawUrl != null && rawUrl.isNotEmpty) ? rawUrl : null,
+          );
         }
       }
     } catch (_) {}
     return null;
   }
 
-  static Future<bool> syncStoreOpenToRemote(bool open) async {
+  static Future<bool> syncStoreSettingsToRemote({
+    required bool storeOpen,
+    required String appDownloadUrl,
+  }) async {
     if (!isConfigured) return false;
+    final cleanUrl = appDownloadUrl.trim().isEmpty
+        ? Catalogue68.appDownloadBaseUrl
+        : appDownloadUrl.trim();
     try {
       final uri = Uri.parse(
         '${supabaseUrl.trim()}/rest/v1/store_settings?on_conflict=id',
@@ -531,7 +554,8 @@ class RemoteSyncService {
       req.write(jsonEncode([
         {
           'id': 'main',
-          'store_open': open,
+          'store_open': storeOpen,
+          'app_download_url': cleanUrl,
           'updated_at': DateTime.now().toIso8601String(),
         }
       ]));
@@ -545,10 +569,27 @@ class RemoteSyncService {
   }
 }
 
-bool _checkIsAdmin({String? email, required String pin}) {
+String _normalizeKePhone(String? phone) {
+  final digits = (phone ?? '').replaceAll(RegExp(r'\D'), '');
+  if (digits.startsWith('254') && digits.length == 12) {
+    return '0${digits.substring(3)}';
+  }
+  return digits;
+}
+
+bool _checkIsAdmin({
+  String? email,
+  String? phone,
+  required String pin,
+}) {
   final cleanEmail = (email ?? '').trim().toLowerCase();
   final cleanPin = pin.trim();
+  final cleanPhone = _normalizeKePhone(phone);
+  final expectedPhone = _normalizeKePhone(Catalogue68.adminPhone);
+  final phoneMatches = cleanPhone.isEmpty || cleanPhone == expectedPhone;
+
   return cleanEmail == Catalogue68.adminEmail.toLowerCase() &&
+      phoneMatches &&
       cleanPin == Catalogue68.adminAccessCode;
 }
 
@@ -651,6 +692,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
   static const String _kAdsKey = 'bds_saved_ads_v1';
   static const String _kOrdersKey = 'bds_saved_orders_v1';
   static const String _kStoreOpenKey = 'bds_store_open_v1';
+  static const String _kAppDownloadUrlKey = 'bds_app_download_url_v1';
   static const String _kProfilePhotoKey = 'bds_profile_photo_v1';
 
   static const String _kHasAccountKey = 'bds_has_account_v1';
@@ -671,6 +713,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
   String _userPin = '';
   String? _profilePhotoPath;
   bool _storeOpen = true;
+  String _appDownloadUrl = Catalogue68.appDownloadBaseUrl;
 
   List<OfferModel> _offers = List<OfferModel>.from(Catalogue68.initialOffers);
   List<AdItem> _ads = [
@@ -709,6 +752,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
       final savedAdsJson = prefs.getString(_kAdsKey);
       final savedOrdersJson = prefs.getString(_kOrdersKey);
       final savedStoreOpen = prefs.getBool(_kStoreOpenKey);
+      final savedDownloadUrl = prefs.getString(_kAppDownloadUrlKey);
       final savedPhoto = prefs.getString(_kProfilePhotoKey);
       final savedHasAccount = prefs.getBool(_kHasAccountKey) ?? false;
       final savedEmail = prefs.getString(_kSavedEmailKey) ?? '';
@@ -746,18 +790,22 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
         if (savedStoreOpen != null) {
           _storeOpen = savedStoreOpen;
         }
+        if (savedDownloadUrl != null && savedDownloadUrl.trim().isNotEmpty) {
+          _appDownloadUrl = savedDownloadUrl.trim();
+        }
         if (savedPhoto != null && savedPhoto.isNotEmpty) {
           _profilePhotoPath = savedPhoto;
         }
         _isAdmin = _checkIsAdmin(
           email: _userEmail,
+          phone: _userPhone,
           pin: _userPin,
         );
       });
 
       final remoteOffers = await RemoteSyncService.fetchRemoteOffers();
       final remoteAds = await RemoteSyncService.fetchRemoteAds();
-      final remoteStoreOpen = await RemoteSyncService.fetchRemoteStoreOpen();
+      final remoteSettings = await RemoteSyncService.fetchRemoteStoreSettings();
       if (!mounted) return;
 
       if (remoteOffers != null && remoteOffers.isNotEmpty) {
@@ -768,9 +816,18 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
         setState(() => _ads = remoteAds);
         await _saveAds(syncRemote: false);
       }
-      if (remoteStoreOpen != null) {
-        setState(() => _storeOpen = remoteStoreOpen);
-        await _saveStoreOpen(remoteStoreOpen, syncRemote: false);
+      if (remoteSettings != null) {
+        final nextOpen = remoteSettings.storeOpen ?? _storeOpen;
+        final nextUrl = remoteSettings.appDownloadUrl ?? _appDownloadUrl;
+        setState(() {
+          _storeOpen = nextOpen;
+          _appDownloadUrl = nextUrl;
+        });
+        await _saveStoreSettings(
+          open: nextOpen,
+          downloadUrl: nextUrl,
+          syncRemote: false,
+        );
       }
     } catch (_) {}
   }
@@ -823,11 +880,19 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
     );
   }
 
-  Future<void> _saveStoreOpen(bool open, {bool syncRemote = true}) async {
+  Future<void> _saveStoreSettings({
+    required bool open,
+    required String downloadUrl,
+    bool syncRemote = true,
+  }) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool(_kStoreOpenKey, open);
+    await prefs.setString(_kAppDownloadUrlKey, downloadUrl.trim());
     if (syncRemote) {
-      await RemoteSyncService.syncStoreOpenToRemote(open);
+      await RemoteSyncService.syncStoreSettingsToRemote(
+        storeOpen: open,
+        appDownloadUrl: downloadUrl.trim(),
+      );
     }
   }
 
@@ -865,6 +930,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
       }
       _isAdmin = _checkIsAdmin(
         email: cleanEmail,
+        phone: resolvedPhone,
         pin: cleanPin,
       );
       _isAuthenticated = true;
@@ -885,6 +951,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
       _forceRegisterScreen = false;
       _isAdmin = _checkIsAdmin(
         email: _userEmail,
+        phone: _userPhone,
         pin: cleanPin,
       );
       _isAuthenticated = true;
@@ -898,6 +965,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
       _forceRegisterScreen = false;
       _isAdmin = _checkIsAdmin(
         email: _userEmail,
+        phone: _userPhone,
         pin: cleanPin,
       );
       _isAuthenticated = true;
@@ -980,6 +1048,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
                   profilePhotoPath: _profilePhotoPath,
                   isAdmin: _isAdmin,
                   storeOpen: _storeOpen,
+                  appDownloadUrl: _appDownloadUrl,
                   offers: _offers,
                   ads: _ads,
                   orders: _orders,
@@ -990,6 +1059,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
                       _userPin = cleanPin;
                       _isAdmin = _checkIsAdmin(
                         email: _userEmail,
+                        phone: _userPhone,
                         pin: cleanPin,
                       );
                     });
@@ -1008,7 +1078,20 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
                   },
                   onToggleStore: (open) {
                     setState(() => _storeOpen = open);
-                    _saveStoreOpen(open);
+                    _saveStoreSettings(
+                      open: open,
+                      downloadUrl: _appDownloadUrl,
+                    );
+                  },
+                  onUpdateDownloadUrl: (newUrl) {
+                    final cleanUrl = newUrl.trim().isEmpty
+                        ? Catalogue68.appDownloadBaseUrl
+                        : newUrl.trim();
+                    setState(() => _appDownloadUrl = cleanUrl);
+                    _saveStoreSettings(
+                      open: _storeOpen,
+                      downloadUrl: cleanUrl,
+                    );
                   },
                   onAddOffer: (offer) {
                     setState(() => _offers.insert(0, offer));
@@ -1396,7 +1479,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     controller: _phoneCtrl,
                     keyboardType: TextInputType.phone,
                     decoration: const InputDecoration(
-                      labelText: 'Phone Number (Optional)',
+                      labelText: 'Phone Number',
                       hintText: '07XXXXXXXX',
                       border: OutlineInputBorder(),
                     ),
@@ -1751,6 +1834,7 @@ class MainShellScreen extends StatefulWidget {
   final String? profilePhotoPath;
   final bool isAdmin;
   final bool storeOpen;
+  final String appDownloadUrl;
   final List<OfferModel> offers;
   final List<AdItem> ads;
   final List<OrderRecord> orders;
@@ -1758,6 +1842,7 @@ class MainShellScreen extends StatefulWidget {
   final ValueChanged<String> onUpdatePin;
   final ValueChanged<String> onUpdateProfilePhoto;
   final ValueChanged<bool> onToggleStore;
+  final ValueChanged<String> onUpdateDownloadUrl;
   final ValueChanged<OfferModel> onAddOffer;
   final ValueChanged<OfferModel> onEditOffer;
   final ValueChanged<String> onDeleteOffer;
@@ -1775,6 +1860,7 @@ class MainShellScreen extends StatefulWidget {
     required this.profilePhotoPath,
     required this.isAdmin,
     required this.storeOpen,
+    required this.appDownloadUrl,
     required this.offers,
     required this.ads,
     required this.orders,
@@ -1782,6 +1868,7 @@ class MainShellScreen extends StatefulWidget {
     required this.onUpdatePin,
     required this.onUpdateProfilePhoto,
     required this.onToggleStore,
+    required this.onUpdateDownloadUrl,
     required this.onAddOffer,
     required this.onEditOffer,
     required this.onDeleteOffer,
@@ -1833,11 +1920,14 @@ class _MainShellScreenState extends State<MainShellScreen> {
                     MaterialPageRoute(
                       builder: (_) => AdminDashboardScreen(
                         adminEmail: widget.userEmail,
+                        adminPhone: widget.userPhone,
                         storeOpen: widget.storeOpen,
+                        appDownloadUrl: widget.appDownloadUrl,
                         offers: widget.offers,
                         ads: widget.ads,
                         orders: widget.orders,
                         onToggleStore: widget.onToggleStore,
+                        onUpdateDownloadUrl: widget.onUpdateDownloadUrl,
                         onAddOffer: widget.onAddOffer,
                         onEditOffer: widget.onEditOffer,
                         onDeleteOffer: widget.onDeleteOffer,
@@ -1867,6 +1957,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
         onJumpToSupport: () => setState(() => _navIndex = 3),
       ),
       ReferTabScreen(
+        appDownloadUrl: widget.appDownloadUrl,
         onBackHome: () => setState(() => _navIndex = 0),
       ),
       HistoryTabScreen(
@@ -2850,24 +2941,54 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
 }
 
 class ReferTabScreen extends StatefulWidget {
+  final String appDownloadUrl;
   final VoidCallback? onBackHome;
 
-  const ReferTabScreen({super.key, this.onBackHome});
+  const ReferTabScreen({
+    super.key,
+    required this.appDownloadUrl,
+    this.onBackHome,
+  });
 
   @override
   State<ReferTabScreen> createState() => _ReferTabScreenState();
 }
 
 class _ReferTabScreenState extends State<ReferTabScreen> {
-  String _generatedLink = '${Catalogue68.appDownloadBaseUrl}?ref=app';
+  late String _generatedLink;
+
+  @override
+  void initState() {
+    super.initState();
+    _generatedLink = _resolveDownloadLink(widget.appDownloadUrl);
+  }
+
+  @override
+  void didUpdateWidget(covariant ReferTabScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.appDownloadUrl != widget.appDownloadUrl) {
+      _generatedLink = _resolveDownloadLink(widget.appDownloadUrl);
+    }
+  }
+
+  String _resolveDownloadLink(String rawUrl) {
+    final baseUrl = rawUrl.trim().isEmpty
+        ? Catalogue68.appDownloadBaseUrl
+        : rawUrl.trim();
+    if (baseUrl.contains('drive.google.com') || baseUrl.contains('docs.google.com')) {
+      return baseUrl;
+    }
+    final token = DateTime.now().millisecondsSinceEpoch.toRadixString(36);
+    final separator = baseUrl.contains('?') ? '&' : '?';
+    return '$baseUrl${separator}share=$token';
+  }
 
   void _generateAppDownloadLink() {
-    final token = DateTime.now().millisecondsSinceEpoch.toRadixString(36);
     setState(() {
-      _generatedLink = '${Catalogue68.appDownloadBaseUrl}?share=$token';
+      _generatedLink = _resolveDownloadLink(widget.appDownloadUrl);
     });
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('App download link generated.')),
+      const SnackBar(content: Text('App download link ready.')),
     );
   }
 
@@ -3672,11 +3793,14 @@ class AccountScreen extends StatelessWidget {
 
 class AdminDashboardScreen extends StatefulWidget {
   final String adminEmail;
+  final String adminPhone;
   final bool storeOpen;
+  final String appDownloadUrl;
   final List<OfferModel> offers;
   final List<AdItem> ads;
   final List<OrderRecord> orders;
   final ValueChanged<bool> onToggleStore;
+  final ValueChanged<String> onUpdateDownloadUrl;
   final ValueChanged<OfferModel> onAddOffer;
   final ValueChanged<OfferModel> onEditOffer;
   final ValueChanged<String> onDeleteOffer;
@@ -3687,11 +3811,14 @@ class AdminDashboardScreen extends StatefulWidget {
   const AdminDashboardScreen({
     super.key,
     required this.adminEmail,
+    required this.adminPhone,
     required this.storeOpen,
+    required this.appDownloadUrl,
     required this.offers,
     required this.ads,
     required this.orders,
     required this.onToggleStore,
+    required this.onUpdateDownloadUrl,
     required this.onAddOffer,
     required this.onEditOffer,
     required this.onDeleteOffer,
@@ -3710,12 +3837,56 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   String _selectedMediaType = 'ad';
   String? _selectedMediaPath;
 
+  late final TextEditingController _downloadLinkCtrl;
   final _nameCtrl = TextEditingController();
   final _priceCtrl = TextEditingController();
   final _validityCtrl = TextEditingController();
   final _categoryCtrl = TextEditingController(text: 'DATA');
   final _adTitleCtrl = TextEditingController();
   final _adSubtitleCtrl = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _downloadLinkCtrl = TextEditingController(text: widget.appDownloadUrl);
+  }
+
+  @override
+  void dispose() {
+    _downloadLinkCtrl.dispose();
+    _nameCtrl.dispose();
+    _priceCtrl.dispose();
+    _validityCtrl.dispose();
+    _categoryCtrl.dispose();
+    _adTitleCtrl.dispose();
+    _adSubtitleCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pasteDownloadLink() async {
+    final data = await Clipboard.getData(Clipboard.textPlain);
+    final text = data?.text?.trim() ?? '';
+    if (text.isNotEmpty && mounted) {
+      setState(() => _downloadLinkCtrl.text = text);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Pasted link from clipboard.')),
+      );
+    }
+  }
+
+  void _saveAndBroadcastDownloadLink() {
+    final link = _downloadLinkCtrl.text.trim();
+    if (!link.startsWith('http://') && !link.startsWith('https://')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter a valid link starting with https://')),
+      );
+      return;
+    }
+    widget.onUpdateDownloadUrl(link);
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Download link updated & synced to all users.')),
+    );
+  }
 
   Future<void> _pickPromoMedia() async {
     if (_selectedMediaType == 'image') {
@@ -3874,6 +4045,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   Widget build(BuildContext context) {
     final authorized = _checkIsAdmin(
       email: widget.adminEmail,
+      phone: widget.adminPhone,
       pin: Catalogue68.adminAccessCode,
     );
     if (!authorized) {
@@ -3915,6 +4087,32 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               widget.onToggleStore(val);
               setState(() {});
             },
+          ),
+          const Divider(height: 24),
+          const Text(
+            'App Download Link (Visible to All Users in Refer Tab)',
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            controller: _downloadLinkCtrl,
+            keyboardType: TextInputType.url,
+            decoration: InputDecoration(
+              labelText: 'APK Download Link (Google Drive / GitHub)',
+              hintText: 'https://drive.google.com/...',
+              border: const OutlineInputBorder(),
+              suffixIcon: IconButton(
+                icon: const Icon(Icons.content_paste),
+                onPressed: _pasteDownloadLink,
+                tooltip: 'Paste link',
+              ),
+            ),
+          ),
+          const SizedBox(height: 8),
+          ElevatedButton.icon(
+            onPressed: _saveAndBroadcastDownloadLink,
+            icon: const Icon(Icons.cloud_upload),
+            label: const Text('Save & Broadcast Download Link'),
           ),
           const Divider(height: 24),
           const Text(
