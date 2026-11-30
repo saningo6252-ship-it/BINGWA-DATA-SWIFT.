@@ -2451,25 +2451,6 @@ class NetworkOffersScreen extends StatelessWidget {
     return item.priceLabel;
   }
 
-  String _badgeLabel(OfferModel item, int index) {
-    final lowerVal = item.validity.toLowerCase();
-    if (lowerVal.contains('11pm') || lowerVal.contains('midnight')) {
-      return 'Available 11PM – 7PM';
-    }
-    if (lowerVal.contains('1hr')) {
-      return '1 hour · Patamore';
-    }
-    if (lowerVal.contains('7days') || lowerVal.contains('30days')) {
-      return 'Once a day';
-    }
-    return index.isEven ? 'Many times' : 'Once a day';
-  }
-
-  bool _isAmberBadge(String badgeText) {
-    final lower = badgeText.toLowerCase();
-    return lower.contains('once a day') || lower.contains('available');
-  }
-
   bool _isOfferAvailable(OfferModel item) {
     if (!storeOpen) return false;
     final lowerVal = item.validity.toLowerCase();
@@ -2552,17 +2533,15 @@ class NetworkOffersScreen extends StatelessWidget {
                 crossAxisCount: 2,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                mainAxisExtent: 215,
+                mainAxisExtent: 190,
               ),
               itemBuilder: (context, index) {
                 final item = visibleOffers[index];
-                final badgeText = _badgeLabel(item, index);
-                final isAmber = _isAmberBadge(badgeText);
                 final available = _isOfferAvailable(item);
                 final priceText = _formatKshPrice(item);
 
                 return Container(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
                   decoration: BoxDecoration(
                     color: DataPageColors.cardBg,
                     borderRadius: BorderRadius.circular(16),
@@ -2581,46 +2560,24 @@ class NetworkOffersScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(
-                          color: isAmber
-                              ? DataPageColors.badgeAmberBg
-                              : DataPageColors.badgeGreenBg,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          badgeText,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w600,
-                            color: isAmber
-                                ? DataPageColors.badgeAmberText
-                                : DataPageColors.badgeGreenText,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 6),
                       Text(
                         item.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 22,
+                          fontSize: 21,
                           fontWeight: FontWeight.w800,
                           color: DataPageColors.titleBlack,
                           height: 1.15,
                         ),
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 4),
                       Text(
                         item.validity,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 12,
+                          fontSize: 12.5,
                           fontWeight: FontWeight.w400,
                           color: DataPageColors.subtitleGrey,
                         ),
@@ -3863,7 +3820,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   Future<void> _pasteDownloadLink() async {
-    final data = await Clipboard.getData(Clipboard.textPlain);
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
     final text = data?.text?.trim() ?? '';
     if (text.isNotEmpty && mounted) {
       setState(() => _downloadLinkCtrl.text = text);
