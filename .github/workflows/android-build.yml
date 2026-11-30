@@ -28,42 +28,53 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Prepare clean Android project
+      - name: Prepare Android project & dependencies
         run: |
           rm -rf android
           flutter create --platforms=android --project-name bingwa_data_swift --org com.bingwadataswift.app .
+          flutter pub get
           sed -i 's/android:label="[^"]*"/android:label="Bingwa Data Swift"/' android/app/src/main/AndroidManifest.xml || true
 
-      - name: Fix app_links Gradle config in pub-cache
+      - name: Configure SDK versions cleanly
         run: |
           python3 - <<'EOF'
-          import glob, re
+          import re
 
-          for path in glob.glob('/home/runner/.pub-cache/hosted/pub.dev/app_links-*/android/build.gradle'):
-              with open(path, 'r', encoding='utf-8') as f:
-                  content = f.read()
+          app_gradle = 'android/app/build.gradle'
+          with open(app_gradle, 'r', encoding='utf-8') as f:
+              text = f.read()
 
-              # Ensure compileSdkVersion and namespace exist if missing
-              if 'compileSdk' not in content and 'compileSdkVersion' not in content:
-                  content = re.sub(
-                      r'(android\s*\{)',
-                      r'\1\n    compileSdk = 34',
-                      content,
-                      count=1
-                  )
-              if 'namespace' not in content:
-                  content = re.sub(
-                      r'(android\s*\{)',
-                      r'\1\n    namespace = "com.llfbandalan.app_links"',
-                      content,
-                      count=1
-                  )
+          text = re.sub(r'compileSdk\s*=.*', 'compileSdk = 34', text)
+          text = re.sub(r'compileSdkVersion\s+.*', 'compileSdkVersion 34', text)
+          text = re.sub(r'targetSdk\s*=.*', 'targetSdk = 34', text)
+          text = re.sub(r'targetSdkVersion\s+.*', 'targetSdkVersion 34', text)
+          text = re.sub(r'minSdk\s*=.*', 'minSdk = 21', text)
+          text = re.sub(r'minSdkVersion\s+.*', 'minSdkVersion 21', text)
 
-              with open(path, 'w', encoding='utf-8') as f:
-                  f.write(content)
+          with open(app_gradle, 'w', encoding='utf-8') as f:
+              f.write(text)
+
+          root_gradle = 'android/build.gradle'
+          with open(root_gradle, 'r', encoding='utf-8') as f:
+              rtext = f.read()
+
+          hook = """
+subprojects { subproject ->
+    subproject.afterEvaluate {
+        if (subproject.hasProperty('android')) {
+            subproject.android {
+                if (compileSdkVersion == null) {
+                    compileSdk = 34
+                }
+            }
+        }
+    }
+}
+"""
+          if 'subproject.afterEvaluate' not in rtext:
+              rtext = rtext + "\n" + hook
+              with open(root_gradle, 'w', encoding='utf-8') as f:
+                  f.write(rtext)
           EOF
 
       - name: Build release APK
