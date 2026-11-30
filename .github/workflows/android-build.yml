@@ -34,6 +34,7 @@ jobs:
           flutter create --platforms=android --project-name bingwa_data_swift --org com.bingwadataswift.app .
           flutter pub get
           sed -i 's/android:label="[^"]*"/android:label="Bingwa Data Swift"/' android/app/src/main/AndroidManifest.xml || true
+          sed -i 's/<manifest\b\([^>]*\)>/<manifest\1>\n    <uses-permission android:name="android.permission.INTERNET"\/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"\/>/' android/app/src/main/AndroidManifest.xml || true
           sed -i 's/compileSdk\s*=\s*.*/compileSdk = 35/' android/app/build.gradle || true
           sed -i 's/compileSdkVersion\s\+\S\+/compileSdkVersion 35/' android/app/build.gradle || true
           sed -i 's/targetSdk\s*=\s*.*/targetSdk = 35/' android/app/build.gradle || true
@@ -52,6 +53,9 @@ jobs:
           public class MakeIcon {
               public static void main(String[] args) throws Exception {
                   BufferedImage src = ImageIO.read(new File(args[0]));
+                  if (src == null) {
+                      throw new RuntimeException("Could not read image: " + args[0]);
+                  }
                   int size = Integer.parseInt(args[1]);
                   BufferedImage out = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
                   Graphics2D g = out.createGraphics();
