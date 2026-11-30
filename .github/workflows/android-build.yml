@@ -29,7 +29,7 @@ jobs:
           cache: true
 
       - name: Repair Android Gradle project
-        run: flutter create --platforms=android .
+        run: flutter create --platforms=android --project-name bingwa_data_swift .
 
       - name: Cache Gradle & Pub packages
         uses: actions/cache@v4
