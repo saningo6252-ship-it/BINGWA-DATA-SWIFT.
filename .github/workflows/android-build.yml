@@ -28,19 +28,14 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Cache Gradle & Pub packages
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.pub-cache
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-pub-replace-${{ hashFiles('**/pubspec.lock', '**/*.gradle*', '**/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-gradle-pub-replace-
-
       - name: Install dependencies
         run: flutter pub get
+
+      - name: Prepare clean Android project
+        run: |
+          rm -rf android
+          flutter create --platforms=android --project-name bingwa_data_swift --org com.bingwadataswift.app .
+          sed -i 's/android:label="[^"]*"/android:label="Bingwa Data Swift"/' android/app/src/main/AndroidManifest.xml
 
       - name: Build release APK
         run: flutter build apk --release
