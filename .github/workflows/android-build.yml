@@ -28,6 +28,11 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Fix Android project structure
+        run: |
+          rm -rf android
+          flutter create --platforms=android --project-name bingwa_data_swift .
+
       - name: Cache Gradle & Pub packages
         uses: actions/cache@v4
         with:
@@ -35,9 +40,9 @@ jobs:
             ~/.pub-cache
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-pub-stable-${{ hashFiles('**/pubspec.lock', '**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-pub-fixed-${{ hashFiles('**/pubspec.lock', '**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
-            ${{ runner.os }}-gradle-pub-stable-
+            ${{ runner.os }}-gradle-pub-fixed-
 
       - name: Install dependencies
         run: flutter pub get
