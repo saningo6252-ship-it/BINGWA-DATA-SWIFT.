@@ -31,15 +31,40 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Prepare Android v2 project
+      - name: Prepare clean Android project
         run: |
           rm -rf android
           flutter create --platforms=android --project-name bingwa_data_swift --org com.bingwadataswift.app .
-          sed -i 's/compileSdk = flutter.compileSdkVersion/compileSdk = 34/' android/app/build.gradle || true
-          sed -i 's/compileSdkVersion flutter.compileSdkVersion/compileSdkVersion 34/' android/app/build.gradle || true
-          sed -i 's/targetSdk = flutter.targetSdkVersion/targetSdk = 34/' android/app/build.gradle || true
-          sed -i 's/targetSdkVersion flutter.targetSdkVersion/targetSdkVersion 34/' android/app/build.gradle || true
           sed -i 's/android:label="[^"]*"/android:label="Bingwa Data Swift"/' android/app/src/main/AndroidManifest.xml || true
+
+      - name: Fix app_links Gradle config in pub-cache
+        run: |
+          python3 - <<'EOF'
+          import glob, re
+
+          for path in glob.glob('/home/runner/.pub-cache/hosted/pub.dev/app_links-*/android/build.gradle'):
+              with open(path, 'r', encoding='utf-8') as f:
+                  content = f.read()
+
+              # Ensure compileSdkVersion and namespace exist if missing
+              if 'compileSdk' not in content and 'compileSdkVersion' not in content:
+                  content = re.sub(
+                      r'(android\s*\{)',
+                      r'\1\n    compileSdk = 34',
+                      content,
+                      count=1
+                  )
+              if 'namespace' not in content:
+                  content = re.sub(
+                      r'(android\s*\{)',
+                      r'\1\n    namespace = "com.llfbandalan.app_links"',
+                      content,
+                      count=1
+                  )
+
+              with open(path, 'w', encoding='utf-8') as f:
+                  f.write(content)
+          EOF
 
       - name: Build release APK
         run: flutter build apk --release
