@@ -35,14 +35,17 @@ jobs:
           flutter pub get
           sed -i 's/android:label="[^"]*"/android:label="Bingwa Data Swift"/' android/app/src/main/AndroidManifest.xml || true
 
-      - name: Configure SDK versions cleanly
+      - name: Patch app_links Gradle file
         run: |
-          sed -i 's/compileSdk = .*/compileSdk = 34/' android/app/build.gradle || true
-          sed -i 's/compileSdkVersion .*/compileSdkVersion 34/' android/app/build.gradle || true
-          sed -i 's/targetSdk = .*/targetSdk = 34/' android/app/build.gradle || true
-          sed -i 's/targetSdkVersion .*/targetSdkVersion 34/' android/app/build.gradle || true
-          sed -i 's/minSdk = .*/minSdk = 21/' android/app/build.gradle || true
-          sed -i 's/minSdkVersion .*/minSdkVersion 21/' android/app/build.gradle || true
+          for f in /home/runner/.pub-cache/hosted/pub.dev/app_links-*/android/build.gradle; do
+            [ -f "$f" ] || continue
+            sed -i 's/flutter\.compileSdkVersion/34/g' "$f"
+            sed -i 's/flutter\.targetSdkVersion/34/g' "$f"
+            sed -i 's/flutter\.minSdkVersion/21/g' "$f"
+            sed -i 's/compileSdk\s*=\s*flutter\.compileSdkVersion/compileSdk = 34/g' "$f"
+            sed -i 's/compileSdkVersion\s\+\S\+/compileSdkVersion 34/g' "$f"
+            grep -q 'compileSdk' "$f" || sed -i 's/android\s*{/android {\n    compileSdk = 34/' "$f"
+          done
 
       - name: Build release APK
         run: flutter build apk --release
