@@ -38,15 +38,14 @@ jobs:
             ~/.pub-cache
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-pub-v3-${{ hashFiles('**/pubspec.lock', '**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-pub-v4-${{ hashFiles('**/pubspec.lock', '**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
-            ${{ runner.os }}-gradle-pub-v3-
+            ${{ runner.os }}-gradle-pub-v4-
 
-      - name: Upgrade app_links plugin
-        run: flutter pub upgrade app_links
-
-      - name: Install dependencies
-        run: flutter pub get
+      - name: Resolve compatible dependencies
+        run: |
+          rm -f pubspec.lock
+          flutter pub get
 
       - name: Build release APK
         run: |
