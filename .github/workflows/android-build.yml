@@ -42,14 +42,31 @@ jobs:
       - name: Apply app_icon.png as Android launcher icon
         run: |
           if [ -f "app_icon.png" ]; then
+            cat << 'EOF' > /tmp/MakeIcon.java
+          import javax.imageio.ImageIO;
+          import java.awt.Graphics2D;
+          import java.awt.RenderingHints;
+          import java.awt.image.BufferedImage;
+          import java.io.File;
+
+          public class MakeIcon {
+              public static void main(String[] args) throws Exception {
+                  BufferedImage src = ImageIO.read(new File(args[0]));
+                  int size = Integer.parseInt(args[1]);
+                  BufferedImage out = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+                  Graphics2D g = out.createGraphics();
+                  g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+                  g.drawImage(src, 0, 0, size, size, null);
+                  g.dispose();
+                  ImageIO.write(out, "png", new File(args[2]));
+              }
+          }
+          EOF
+            javac /tmp/MakeIcon.java
             for dir in android/app/src/main/res/mipmap-*; do
               [ -d "$dir" ] || continue
               rm -f "$dir"/ic_launcher.*
-              if command -v ffmpeg >/dev/null 2>&1; then
-                ffmpeg -y -loglevel error -i app_icon.png -vf "scale=192:192" "$dir/ic_launcher.png"
-              else
-                cp -f app_icon.png "$dir/ic_launcher.png"
-              fi
+              java -cp /tmp MakeIcon app_icon.png 192 "$dir/ic_launcher.png"
             done
           fi
 
