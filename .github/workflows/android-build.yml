@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - master
   workflow_dispatch:
 
 jobs:
@@ -18,113 +19,43 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: '17'
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.24.5'
           channel: stable
+          cache: true
 
-      - name: Ensure Android project exists
-        run: |
-          if [ ! -f "android/app/build.gradle" ] && [ ! -f "android/app/build.gradle.kts" ]; then
-            flutter create . --platforms=android --org com.bingwadataswift --project-name bingwa_data_swift
-          fi
+      - name: Cache Gradle & Pub packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.pub-cache
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-pub-${{ hashFiles('**/pubspec.lock', '**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-pub-
 
-      - name: Disable release lint abort for image_picker_android
-        run: |
-          python3 -c '
-          from pathlib import Path
-
-          groovy = Path("android/app/build.gradle")
-          kotlin = Path("android/app/build.gradle.kts")
-
-          if groovy.exists():
-              txt = groovy.read_text(encoding="utf-8")
-              if "checkReleaseBuilds" not in txt:
-                  lint_block = """
-          lint {
-              checkReleaseBuilds false
-              abortOnError false
-          }
-          """
-                  if "android {" in txt:
-                      txt = txt.replace("android {", "android {" + lint_block, 1)
-                  else:
-                      txt += "\nandroid {" + lint_block + "}\n"
-                  groovy.write_text(txt, encoding="utf-8")
-
-          if kotlin.exists():
-              txt = kotlin.read_text(encoding="utf-8")
-              if "checkReleaseBuilds" not in txt:
-                  lint_block = """
-              lint {
-                  checkReleaseBuilds = false
-                  abortOnError = false
-              }
-              """
-                  if "android {" in txt:
-                      txt = txt.replace("android {", "android {" + lint_block, 1)
-                  else:
-                      txt += "\nandroid {" + lint_block + "}\n"
-                  kotlin.write_text(txt, encoding="utf-8")
-          '
-
-      - name: Apply app_icon.png as valid PNGs to Android launcher mipmaps
-        run: |
-          if [ -f "app_icon.png" ]; then
-            python3 -m pip install --break-system-packages -q Pillow || true
-            python3 -c '
-          from pathlib import Path
-
-          src = Path("app_icon.png")
-          sizes = {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
-          }
-
-          try:
-              from PIL import Image
-              with Image.open(src) as im:
-                  rgba = im.convert("RGBA")
-                  for folder, px in sizes.items():
-                      out_dir = Path("android/app/src/main/res") / folder
-                      out_dir.mkdir(parents=True, exist_ok=True)
-                      resized = rgba.resize((px, px), Image.Resampling.LANCZOS)
-                      resized.save(out_dir / "ic_launcher.png", format="PNG")
-              print("Successfully generated mipmap launcher icons from app_icon.png")
-          except Exception as e:
-              print(f"Could not convert app_icon.png ({e}); keeping default Flutter launcher icons.")
-          '
-          fi
-
-      - name: Get dependencies
+      - name: Install dependencies
         run: flutter pub get
 
-      - name: Set app label and ensure INTERNET permission
-        run: |
-          if [ -f "android/app/src/main/AndroidManifest.xml" ]; then
-            python3 -c '
-          from pathlib import Path
-          import re
-          p = Path("android/app/src/main/AndroidManifest.xml")
-          txt = p.read_text(encoding="utf-8")
-          txt = re.sub(r'\''android:label="[^"]*"'\'', '\''android:label="BINGWA DATA SWIFT"'\'', txt)
-          perm = "<uses-permission android:name=\"android.permission.INTERNET\"/>"
-          if "android.permission.INTERNET" not in txt:
-              txt = txt.replace("<application", perm + "\n    <application", 1)
-          p.write_text(txt, encoding="utf-8")
-          '
-          fi
-
       - name: Build release APK
-        run: flutter build apk --release
+        run: |
+          for attempt in 1 2 3; do
+            echo "Build attempt $attempt..."
+            if flutter build apk --release; then
+              exit 0
+            fi
+            echo "Attempt $attempt failed. Waiting 15s before retry..."
+            sleep 15
+          done
+          exit 1
 
       - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: bingwa-data-swift-release-apk
+          name: app-release
           path: build/app/outputs/flutter-apk/app-release.apk
