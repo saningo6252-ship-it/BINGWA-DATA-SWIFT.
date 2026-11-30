@@ -43,7 +43,13 @@ jobs:
         run: |
           if [ -f "app_icon.png" ]; then
             for dir in android/app/src/main/res/mipmap-*; do
-              [ -d "$dir" ] && cp -f app_icon.png "$dir/ic_launcher.png"
+              [ -d "$dir" ] || continue
+              rm -f "$dir"/ic_launcher.*
+              if command -v ffmpeg >/dev/null 2>&1; then
+                ffmpeg -y -loglevel error -i app_icon.png -vf "scale=192:192" "$dir/ic_launcher.png"
+              else
+                cp -f app_icon.png "$dir/ic_launcher.png"
+              fi
             done
           fi
 
