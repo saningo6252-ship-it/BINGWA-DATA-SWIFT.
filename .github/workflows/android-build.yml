@@ -34,6 +34,10 @@ jobs:
           flutter create --platforms=android --project-name bingwa_data_swift --org com.bingwadataswift.app .
           flutter pub get
           sed -i 's/android:label="[^"]*"/android:label="Bingwa Data Swift"/' android/app/src/main/AndroidManifest.xml || true
+          sed -i 's/compileSdk\s*=\s*.*/compileSdk = 35/' android/app/build.gradle || true
+          sed -i 's/compileSdkVersion\s\+\S\+/compileSdkVersion 35/' android/app/build.gradle || true
+          sed -i 's/targetSdk\s*=\s*.*/targetSdk = 35/' android/app/build.gradle || true
+          sed -i 's/targetSdkVersion\s\+\S\+/targetSdkVersion 35/' android/app/build.gradle || true
 
       - name: Apply app_icon.png as Android launcher icon
         run: |
@@ -47,12 +51,12 @@ jobs:
         run: |
           for f in /home/runner/.pub-cache/hosted/pub.dev/app_links-*/android/build.gradle; do
             [ -f "$f" ] || continue
-            sed -i 's/flutter\.compileSdkVersion/34/g' "$f"
-            sed -i 's/flutter\.targetSdkVersion/34/g' "$f"
+            sed -i 's/flutter\.compileSdkVersion/35/g' "$f"
+            sed -i 's/flutter\.targetSdkVersion/35/g' "$f"
             sed -i 's/flutter\.minSdkVersion/21/g' "$f"
-            sed -i 's/compileSdk\s*=\s*flutter\.compileSdkVersion/compileSdk = 34/g' "$f"
-            sed -i 's/compileSdkVersion\s\+\S\+/compileSdkVersion 34/g' "$f"
-            grep -q 'compileSdk' "$f" || sed -i 's/android\s*{/android {\n    compileSdk = 34/' "$f"
+            sed -i 's/compileSdk\s*=\s*flutter\.compileSdkVersion/compileSdk = 35/g' "$f"
+            sed -i 's/compileSdkVersion\s\+\S\+/compileSdkVersion 35/g' "$f"
+            grep -q 'compileSdk' "$f" || sed -i 's/android\s*{/android {\n    compileSdk = 35/' "$f"
           done
 
       - name: Build release APK
