@@ -38,24 +38,9 @@ jobs:
       - name: Apply app_icon.png as Android launcher icon
         run: |
           if [ -f "app_icon.png" ]; then
-            python3 - <<'EOF'
-          from PIL import Image
-          import os
-
-          src = Image.open("app_icon.png").convert("RGBA")
-          sizes = {
-              "mipmap-mdpi": 48,
-              "mipmap-hdpi": 72,
-              "mipmap-xhdpi": 96,
-              "mipmap-xxhdpi": 144,
-              "mipmap-xxxhdpi": 192,
-          }
-          for folder, px in sizes.items():
-              out_dir = os.path.join("android/app/src/main/res", folder)
-              os.makedirs(out_dir, exist_ok=True)
-              resized = src.resize((px, px), Image.Resampling.LANCZOS)
-              resized.save(os.path.join(out_dir, "ic_launcher.png"))
-          EOF
+            for dir in android/app/src/main/res/mipmap-*; do
+              [ -d "$dir" ] && cp -f app_icon.png "$dir/ic_launcher.png"
+            done
           fi
 
       - name: Patch app_links Gradle file
