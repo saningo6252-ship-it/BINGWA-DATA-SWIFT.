@@ -28,6 +28,9 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Repair Android Gradle project
+        run: flutter create --platforms=android .
+
       - name: Cache Gradle & Pub packages
         uses: actions/cache@v4
         with:
@@ -35,9 +38,9 @@ jobs:
             ~/.pub-cache
             ~/.gradle/caches
             ~/.gradle/wrapper
-          key: ${{ runner.os }}-gradle-pub-${{ hashFiles('**/pubspec.lock', '**/*.gradle*', '**/gradle-wrapper.properties') }}
+          key: ${{ runner.os }}-gradle-pub-v2-${{ hashFiles('**/pubspec.lock', '**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
-            ${{ runner.os }}-gradle-pub-
+            ${{ runner.os }}-gradle-pub-v2-
 
       - name: Install dependencies
         run: flutter pub get
