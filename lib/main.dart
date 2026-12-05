@@ -35,15 +35,15 @@ SupabaseClient get supabase => Supabase.instance.client;
 
 class BDSColors {
   static const Color pureWhite = Color(0xFFFFFFFF);
-  static const Color primaryGreen = Color(0xFF22A06B);
-  static const Color splashGreen = Color(0xFF1B7A3E);
-  static const Color lightGreenAccent = Color(0xFF4ADE80);
-  static const Color softGreenBg = Color(0xFFEAF9F1);
-  static const Color lightGreenBadgeBg = Color(0xFFD1FAE5);
+  static const Color primaryGreen = Color(0xFF4ADE80);
+  static const Color splashGreen = Color(0xFF22C55E);
+  static const Color lightGreenAccent = Color(0xFF86EFAC);
+  static const Color softGreenBg = Color(0xFFECFDF5);
+  static const Color lightGreenBadgeBg = Color(0xFFDCFCE7);
   static const Color lightGreyPill = Color(0xFFEEEEEE);
   static const Color blackText = Color(0xFF111111);
   static const Color greyText = Color(0xFF666666);
-  static const Color cardBorder = Color(0xFFDCEEE4);
+  static const Color cardBorder = Color(0xFFD1FAE5);
   static const Color dangerRed = Color(0xFFB91C1C);
   static const Color amberBg = Color(0xFFFEF3C7);
   static const Color amberText = Color(0xFFB45309);
@@ -53,10 +53,10 @@ class DataPageColors {
   static const Color pageBg = Color(0xFFF3F6F4);
   static const Color cardBg = Color(0xFFFFFFFF);
   static const Color cardBorder = Color(0xFFE3EAE5);
-  static const Color buyButtonGreen = Color(0xFF1B7A3E);
-  static const Color buyTextWhite = Color(0xFFFFFFFF);
-  static const Color badgeGreenBg = Color(0xFFD1FAE5);
-  static const Color badgeGreenText = Color(0xFF15803D);
+  static const Color buyButtonGreen = Color(0xFF4ADE80);
+  static const Color buyTextWhite = Color(0xFF111111);
+  static const Color badgeGreenBg = Color(0xFFDCFCE7);
+  static const Color badgeGreenText = Color(0xFF111111);
   static const Color badgeAmberBg = Color(0xFFFEF3C7);
   static const Color badgeAmberText = Color(0xFFB45309);
   static const Color titleBlack = Color(0xFF111111);
@@ -646,7 +646,7 @@ Widget buildAvatarWidget({
   required String? imagePath,
   required double radius,
   Color bgColor = BDSColors.softGreenBg,
-  Color iconColor = BDSColors.primaryGreen,
+  Color iconColor = BDSColors.blackText,
 }) {
   if (imagePath != null && imagePath.isNotEmpty && File(imagePath).existsSync()) {
     return CircleAvatar(
@@ -1036,7 +1036,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: BDSColors.primaryGreen,
-            foregroundColor: BDSColors.pureWhite,
+            foregroundColor: BDSColors.blackText,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
         ),
@@ -1156,7 +1156,7 @@ class SplashScreen extends StatelessWidget {
               width: 210,
               height: 210,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.08),
+                color: Colors.white.withOpacity(0.12),
                 shape: BoxShape.circle,
               ),
             ),
@@ -1168,7 +1168,7 @@ class SplashScreen extends StatelessWidget {
               width: 240,
               height: 240,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.08),
+                color: Colors.white.withOpacity(0.12),
                 shape: BoxShape.circle,
               ),
             ),
@@ -1205,7 +1205,7 @@ class SplashScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.normal,
-                      color: Color(0xFFD1FAE5),
+                      color: BDSColors.pureWhite,
                     ),
                   ),
                 ],
@@ -1412,7 +1412,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                               ? 'Upload Profile Picture'
                               : 'Change Profile Picture',
                           style: const TextStyle(
-                            color: BDSColors.primaryGreen,
+                            color: BDSColors.blackText,
                             fontSize: 13,
                           ),
                         ),
@@ -1523,7 +1523,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                       onPressed: widget.onGoToLogin,
                       child: const Text(
                         'Already have an account? Login with PIN',
-                        style: TextStyle(color: BDSColors.primaryGreen),
+                        style: TextStyle(color: BDSColors.blackText),
                       ),
                     ),
                   ],
@@ -1799,7 +1799,7 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
                             }),
                             child: Text(
                               _forgotPinMode ? 'Back to PIN Login' : 'Forgot PIN?',
-                              style: const TextStyle(color: BDSColors.primaryGreen),
+                              style: const TextStyle(color: BDSColors.blackText),
                             ),
                           ),
                         ],
@@ -1814,7 +1814,7 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
                 child: OutlinedButton(
                   onPressed: widget.onRegisterAccountTap,
                   style: OutlinedButton.styleFrom(
-                    foregroundColor: BDSColors.primaryGreen,
+                    foregroundColor: BDSColors.blackText,
                     side: const BorderSide(color: BDSColors.primaryGreen, width: 1.4),
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   ),
@@ -1977,7 +1977,7 @@ class _MainShellScreenState extends State<MainShellScreen> {
         currentIndex: _navIndex,
         type: BottomNavigationBarType.fixed,
         backgroundColor: const Color(0xFF0B0E11),
-        selectedItemColor: BDSColors.lightGreenAccent,
+        selectedItemColor: BDSColors.primaryGreen,
         unselectedItemColor: BDSColors.pureWhite,
         onTap: (idx) => setState(() => _navIndex = idx),
         items: const [
@@ -2032,7 +2032,7 @@ class HomeTabScreen extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFFEAF9F1), Color(0xFF86EFAC)],
+          colors: [Color(0xFFECFDF5), Color(0xFF86EFAC)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -2060,7 +2060,7 @@ class HomeTabScreen extends StatelessWidget {
                     primaryAd.mediaType == 'video'
                         ? Icons.play_circle_fill
                         : Icons.bolt,
-                    color: const Color(0xFF16A34A),
+                    color: BDSColors.primaryGreen,
                     size: 30,
                   ),
           ),
@@ -2097,7 +2097,7 @@ class HomeTabScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFF14532D),
+              color: const Color(0xFF4ADE80),
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Column(
@@ -2106,7 +2106,7 @@ class HomeTabScreen extends StatelessWidget {
                 Text(
                   'STK',
                   style: TextStyle(
-                    color: BDSColors.pureWhite,
+                    color: BDSColors.blackText,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
@@ -2114,13 +2114,13 @@ class HomeTabScreen extends StatelessWidget {
                 Text(
                   'Push',
                   style: TextStyle(
-                    color: BDSColors.pureWhite,
+                    color: BDSColors.blackText,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 SizedBox(height: 4),
-                Icon(Icons.check_circle, color: BDSColors.lightGreenAccent, size: 18),
+                Icon(Icons.check_circle, color: BDSColors.blackText, size: 18),
               ],
             ),
           ),
@@ -2165,6 +2165,8 @@ class HomeTabScreen extends StatelessWidget {
     required String company,
     required String fallbackText,
     required Color accentColor,
+    required Color buttonBgColor,
+    required Color buttonFgColor,
     required IconData fallbackIcon,
     required VoidCallback onTap,
   }) {
@@ -2219,22 +2221,22 @@ class HomeTabScreen extends StatelessWidget {
               width: 106,
               height: 32,
               decoration: BoxDecoration(
-                color: accentColor,
+                color: buttonBgColor,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const Row(
+              child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
                     'Open',
                     style: TextStyle(
-                      color: BDSColors.pureWhite,
+                      color: buttonFgColor,
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  SizedBox(width: 4),
-                  Icon(Icons.arrow_forward, color: BDSColors.pureWhite, size: 15),
+                  const SizedBox(width: 4),
+                  Icon(Icons.arrow_forward, color: buttonFgColor, size: 15),
                 ],
               ),
             ),
@@ -2247,181 +2249,206 @@ class HomeTabScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Container(
-                  width: 46,
-                  height: 46,
-                  decoration: BoxDecoration(
-                    color: BDSColors.pureWhite,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: const Color(0xFF16A34A), width: 2),
-                  ),
-                  child: const Center(
-                    child: Text(
-                      'BDS',
-                      style: TextStyle(
-                        color: Color(0xFF15803D),
-                        fontSize: 15,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                const Expanded(
-                  child: Column(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 18),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: constraints.maxHeight - 30),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        Catalogue68.displayBrandName,
+                      Row(
+                        children: [
+                          Container(
+                            width: 46,
+                            height: 46,
+                            decoration: BoxDecoration(
+                              color: BDSColors.pureWhite,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(color: BDSColors.primaryGreen, width: 2),
+                            ),
+                            child: const Center(
+                              child: Text(
+                                'BDS',
+                                style: TextStyle(
+                                  color: BDSColors.blackText,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 10),
+                          const Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  Catalogue68.displayBrandName,
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.w700,
+                                    color: BDSColors.blackText,
+                                  ),
+                                ),
+                                Text(
+                                  Catalogue68.brandSubline,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w500,
+                                    fontStyle: FontStyle.italic,
+                                    color: Color(0xFF22C55E),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          GestureDetector(
+                            onTap: onProfileTap,
+                            child: buildAvatarWidget(
+                              imagePath: profilePhotoPath,
+                              radius: 21,
+                              bgColor: const Color(0xFF111827),
+                              iconColor: BDSColors.pureWhite,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 14),
+                      const Row(
+                        children: [
+                          Text(
+                            'Welcome Back',
+                            style: TextStyle(
+                              fontSize: 25,
+                              fontWeight: FontWeight.w800,
+                              color: BDSColors.blackText,
+                            ),
+                          ),
+                          SizedBox(width: 6),
+                          Text('👋', style: TextStyle(fontSize: 22)),
+                        ],
+                      ),
+                      const SizedBox(height: 2),
+                      const Text(
+                        Catalogue68.tagline,
                         style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          color: BDSColors.blackText,
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFF374151),
                         ),
                       ),
-                      Text(
-                        Catalogue68.brandSubline,
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          fontStyle: FontStyle.italic,
-                          color: Color(0xFF15803D),
+                      if (!storeOpen) ...[
+                        const SizedBox(height: 10),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: BDSColors.amberBg,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Text(
+                            'Store Closed: Browse only. No orders right now.',
+                            style: TextStyle(color: BDSColors.amberText, fontSize: 13),
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 14),
+                      _buildPromoBanner(context),
+                    ],
+                  ),
+                  const SizedBox(height: 28),
+                  Column(
+                    children: [
+                      GridView.count(
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 12,
+                        crossAxisSpacing: 12,
+                        childAspectRatio: 1.05,
+                        children: [
+                          _buildNetworkCard(
+                            company: 'SAFARICOM',
+                            fallbackText: 'Safaricom',
+                            accentColor: const Color(0xFF22C55E),
+                            buttonBgColor: const Color(0xFF4ADE80),
+                            buttonFgColor: BDSColors.blackText,
+                            fallbackIcon: Icons.cell_tower,
+                            onTap: () => onNetworkTap('SAFARICOM'),
+                          ),
+                          _buildNetworkCard(
+                            company: 'AIRTEL',
+                            fallbackText: 'airtel',
+                            accentColor: const Color(0xFFDC2626),
+                            buttonBgColor: const Color(0xFFDC2626),
+                            buttonFgColor: BDSColors.pureWhite,
+                            fallbackIcon: Icons.signal_cellular_alt,
+                            onTap: () => onNetworkTap('AIRTEL'),
+                          ),
+                          _buildNetworkCard(
+                            company: 'TELKOM',
+                            fallbackText: 'Telkom',
+                            accentColor: const Color(0xFF0284C7),
+                            buttonBgColor: const Color(0xFF0284C7),
+                            buttonFgColor: BDSColors.pureWhite,
+                            fallbackIcon: Icons.network_cell,
+                            onTap: () => onNetworkTap('TELKOM'),
+                          ),
+                          _buildNetworkCard(
+                            company: 'FAIBA',
+                            fallbackText: 'Faiba',
+                            accentColor: const Color(0xFFF59E0B),
+                            buttonBgColor: const Color(0xFFF59E0B),
+                            buttonFgColor: BDSColors.pureWhite,
+                            fallbackIcon: Icons.router,
+                            onTap: () => onNetworkTap('FAIBA'),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 22),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFECFDF5),
+                          borderRadius: BorderRadius.circular(24),
+                          border: Border.all(color: const Color(0xFFBBF7D0)),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Icon(Icons.verified_user, color: Color(0xFF4ADE80), size: 20),
+                            const Expanded(
+                              child: Text(
+                                'Secure · Instant · Always Connected',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                  color: Color(0xFF111827),
+                                ),
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: onJumpToSupport,
+                              child: const Icon(Icons.headset_mic, color: Color(0xFF111827), size: 20),
+                            ),
+                          ],
                         ),
                       ),
                     ],
                   ),
-                ),
-                GestureDetector(
-                  onTap: onProfileTap,
-                  child: buildAvatarWidget(
-                    imagePath: profilePhotoPath,
-                    radius: 21,
-                    bgColor: const Color(0xFF111827),
-                    iconColor: BDSColors.pureWhite,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            const Row(
-              children: [
-                Text(
-                  'Welcome Back',
-                  style: TextStyle(
-                    fontSize: 25,
-                    fontWeight: FontWeight.w800,
-                    color: BDSColors.blackText,
-                  ),
-                ),
-                SizedBox(width: 6),
-                Text('👋', style: TextStyle(fontSize: 22)),
-              ],
-            ),
-            const SizedBox(height: 2),
-            const Text(
-              Catalogue68.tagline,
-              style: TextStyle(
-                fontSize: 13.5,
-                fontWeight: FontWeight.w400,
-                color: Color(0xFF374151),
-              ),
-            ),
-            if (!storeOpen) ...[
-              const SizedBox(height: 10),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: BDSColors.amberBg,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: const Text(
-                  'Store Closed: Browse only. No orders right now.',
-                  style: TextStyle(color: BDSColors.amberText, fontSize: 13),
-                ),
-              ),
-            ],
-            const SizedBox(height: 14),
-            _buildPromoBanner(context),
-            const SizedBox(height: 14),
-            GridView.count(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisCount: 2,
-              mainAxisSpacing: 12,
-              crossAxisSpacing: 12,
-              childAspectRatio: 1.05,
-              children: [
-                _buildNetworkCard(
-                  company: 'SAFARICOM',
-                  fallbackText: 'Safaricom',
-                  accentColor: const Color(0xFF16A34A),
-                  fallbackIcon: Icons.cell_tower,
-                  onTap: () => onNetworkTap('SAFARICOM'),
-                ),
-                _buildNetworkCard(
-                  company: 'AIRTEL',
-                  fallbackText: 'airtel',
-                  accentColor: const Color(0xFFDC2626),
-                  fallbackIcon: Icons.signal_cellular_alt,
-                  onTap: () => onNetworkTap('AIRTEL'),
-                ),
-                _buildNetworkCard(
-                  company: 'TELKOM',
-                  fallbackText: 'Telkom',
-                  accentColor: const Color(0xFF0284C7),
-                  fallbackIcon: Icons.network_cell,
-                  onTap: () => onNetworkTap('TELKOM'),
-                ),
-                _buildNetworkCard(
-                  company: 'FAIBA',
-                  fallbackText: 'Faiba',
-                  accentColor: const Color(0xFFF59E0B),
-                  fallbackIcon: Icons.router,
-                  onTap: () => onNetworkTap('FAIBA'),
-                ),
-              ],
-            ),
-            const SizedBox(height: 14),
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: BoxDecoration(
-                color: const Color(0xFFECFDF5),
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: const Color(0xFFBBF7D0)),
-              ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  const Icon(Icons.verified_user, color: Color(0xFF16A34A), size: 20),
-                  const Expanded(
-                    child: Text(
-                      'Secure · Instant · Always Connected',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                        color: Color(0xFF111827),
-                      ),
-                    ),
-                  ),
-                  GestureDetector(
-                    onTap: onJumpToSupport,
-                    child: const Icon(Icons.headset_mic, color: Color(0xFF111827), size: 20),
-                  ),
                 ],
               ),
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }
@@ -2474,7 +2501,7 @@ class NetworkOffersScreen extends StatelessWidget {
           child: CircleAvatar(
             backgroundColor: const Color(0xFFDCFCE7),
             child: IconButton(
-              icon: const Icon(Icons.arrow_back, color: Color(0xFF15803D)),
+              icon: const Icon(Icons.arrow_back, color: BDSColors.blackText),
               onPressed: () => Navigator.pop(context),
             ),
           ),
@@ -2496,7 +2523,7 @@ class NetworkOffersScreen extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 fontStyle: FontStyle.italic,
-                color: Color(0xFF15803D),
+                color: Color(0xFF22C55E),
               ),
             ),
           ],
@@ -2509,7 +2536,7 @@ class NetworkOffersScreen extends StatelessWidget {
               backgroundColor: const Color(0xFFEF4444),
               child: const CircleAvatar(
                 backgroundColor: Color(0xFFDCFCE7),
-                child: Icon(Icons.shopping_cart, color: Color(0xFF15803D), size: 20),
+                child: Icon(Icons.shopping_cart, color: BDSColors.blackText, size: 20),
               ),
             ),
           ),
@@ -2533,7 +2560,7 @@ class NetworkOffersScreen extends StatelessWidget {
                 crossAxisCount: 2,
                 mainAxisSpacing: 12,
                 crossAxisSpacing: 12,
-                mainAxisExtent: 190,
+                mainAxisExtent: 205,
               ),
               itemBuilder: (context, index) {
                 final item = visibleOffers[index];
@@ -2560,24 +2587,34 @@ class NetworkOffersScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        item.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 21,
-                          fontWeight: FontWeight.w800,
-                          color: DataPageColors.titleBlack,
-                          height: 1.15,
-                        ),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              item.name,
+                              softWrap: true,
+                              style: const TextStyle(
+                                fontSize: 15.5,
+                                fontWeight: FontWeight.w700,
+                                color: DataPageColors.titleBlack,
+                                height: 1.2,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          const Text(
+                            '🎁',
+                            style: TextStyle(fontSize: 15),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 4),
                       Text(
                         item.validity,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        softWrap: true,
                         style: const TextStyle(
-                          fontSize: 12.5,
+                          fontSize: 12,
                           fontWeight: FontWeight.w400,
                           color: DataPageColors.subtitleGrey,
                         ),
@@ -2585,10 +2622,9 @@ class NetworkOffersScreen extends StatelessWidget {
                       const Spacer(),
                       Text(
                         priceText,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        softWrap: true,
                         style: const TextStyle(
-                          fontSize: 16,
+                          fontSize: 15.5,
                           fontWeight: FontWeight.w800,
                           color: DataPageColors.priceBlack,
                         ),
@@ -2663,8 +2699,8 @@ class NetworkOffersScreen extends StatelessWidget {
             ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => openWhatsAppDirect(context),
-        backgroundColor: const Color(0xFF15803D),
-        foregroundColor: BDSColors.pureWhite,
+        backgroundColor: DataPageColors.buyButtonGreen,
+        foregroundColor: DataPageColors.titleBlack,
         icon: const Icon(Icons.chat_bubble_outline),
         label: const Text(
           'Chat',
@@ -2839,7 +2875,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                     const SizedBox(height: 6),
                     Text(
                       'Price: ${widget.offer.priceLabel} (${widget.offer.validity})',
-                      style: const TextStyle(color: BDSColors.primaryGreen),
+                      style: const TextStyle(color: BDSColors.blackText, fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
@@ -2963,11 +2999,11 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
       children: [
         CircleAvatar(
           radius: 13,
-          backgroundColor: const Color(0xFF16A34A),
+          backgroundColor: const Color(0xFF4ADE80),
           child: Text(
             numText,
             style: const TextStyle(
-              color: BDSColors.pureWhite,
+              color: BDSColors.blackText,
               fontSize: 12,
               fontWeight: FontWeight.w700,
             ),
@@ -3000,7 +3036,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF15803D), Color(0xFF22C55E)],
+                  colors: [Color(0xFF4ADE80), Color(0xFF86EFAC)],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                 ),
@@ -3009,14 +3045,14 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                 children: [
                   GestureDetector(
                     onTap: widget.onBackHome,
-                    child: const Icon(Icons.arrow_back, color: BDSColors.pureWhite),
+                    child: const Icon(Icons.arrow_back, color: BDSColors.blackText),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(
                     child: Text(
                       'Refer',
                       style: TextStyle(
-                        color: BDSColors.pureWhite,
+                        color: BDSColors.blackText,
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
                       ),
@@ -3024,7 +3060,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                   ),
                   GestureDetector(
                     onTap: _copyLink,
-                    child: const Icon(Icons.share, color: BDSColors.pureWhite),
+                    child: const Icon(Icons.share, color: BDSColors.blackText),
                   ),
                 ],
               ),
@@ -3062,7 +3098,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                               child: const Icon(
                                 Icons.group,
                                 size: 44,
-                                color: Color(0xFF15803D),
+                                color: BDSColors.blackText,
                               ),
                             ),
                             const SizedBox(width: 10),
@@ -3089,7 +3125,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                                     style: TextStyle(
                                       fontSize: 21,
                                       fontWeight: FontWeight.w800,
-                                      color: Color(0xFF15803D),
+                                      color: Color(0xFF22C55E),
                                     ),
                                   ),
                                   SizedBox(height: 6),
@@ -3115,7 +3151,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.link, color: Color(0xFF15803D)),
+                              const Icon(Icons.link, color: BDSColors.blackText),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: SelectableText(
@@ -3129,7 +3165,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                               ),
                               GestureDetector(
                                 onTap: _copyLink,
-                                child: const Icon(Icons.copy, color: Color(0xFF15803D), size: 20),
+                                child: const Icon(Icons.copy, color: BDSColors.blackText, size: 20),
                               ),
                             ],
                           ),
@@ -3146,7 +3182,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF15803D),
+                              backgroundColor: const Color(0xFF4ADE80),
+                              foregroundColor: BDSColors.blackText,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(24),
                               ),
@@ -3159,17 +3196,17 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                           height: 48,
                           child: OutlinedButton.icon(
                             onPressed: _copyLink,
-                            icon: const Icon(Icons.copy, color: Color(0xFF15803D)),
+                            icon: const Icon(Icons.copy, color: BDSColors.blackText),
                             label: const Text(
                               'Copy Download Link',
                               style: TextStyle(
-                                color: Color(0xFF15803D),
+                                color: BDSColors.blackText,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: Color(0xFF15803D), width: 1.5),
+                              side: const BorderSide(color: Color(0xFF4ADE80), width: 1.5),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(24),
                               ),
@@ -3189,14 +3226,14 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                             children: [
                               const Row(
                                 children: [
-                                  Icon(Icons.lightbulb, color: Color(0xFF16A34A), size: 20),
+                                  Icon(Icons.lightbulb, color: Color(0xFF4ADE80), size: 20),
                                   SizedBox(width: 6),
                                   Text(
                                     'How It Works',
                                     style: TextStyle(
                                       fontSize: 17,
                                       fontWeight: FontWeight.w800,
-                                      color: Color(0xFF15803D),
+                                      color: BDSColors.blackText,
                                     ),
                                   ),
                                 ],
@@ -3323,7 +3360,7 @@ class SupportTabScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF15803D), Color(0xFF22C55E)],
+                  colors: [Color(0xFF4ADE80), Color(0xFF86EFAC)],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                 ),
@@ -3332,20 +3369,20 @@ class SupportTabScreen extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: onBackHome,
-                    child: const Icon(Icons.arrow_back, color: BDSColors.pureWhite),
+                    child: const Icon(Icons.arrow_back, color: BDSColors.blackText),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(
                     child: Text(
                       'Support',
                       style: TextStyle(
-                        color: BDSColors.pureWhite,
+                        color: BDSColors.blackText,
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
-                  const Icon(Icons.headset_mic, color: BDSColors.pureWhite),
+                  const Icon(Icons.headset_mic, color: BDSColors.blackText),
                 ],
               ),
             ),
@@ -3394,7 +3431,8 @@ class SupportTabScreen extends StatelessWidget {
                               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF15803D),
+                              backgroundColor: const Color(0xFF4ADE80),
+                              foregroundColor: BDSColors.blackText,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(25),
                               ),
@@ -3407,17 +3445,17 @@ class SupportTabScreen extends StatelessWidget {
                           height: 50,
                           child: OutlinedButton.icon(
                             onPressed: () => openCallDirect(context),
-                            icon: const Icon(Icons.call, color: Color(0xFF15803D)),
+                            icon: const Icon(Icons.call, color: BDSColors.blackText),
                             label: const Text(
                               'Call',
                               style: TextStyle(
-                                color: Color(0xFF15803D),
+                                color: BDSColors.blackText,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: Color(0xFF15803D), width: 1.5),
+                              side: const BorderSide(color: Color(0xFF4ADE80), width: 1.5),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(25),
                               ),
@@ -3438,7 +3476,8 @@ class SupportTabScreen extends StatelessWidget {
                               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF15803D),
+                              backgroundColor: const Color(0xFF4ADE80),
+                              foregroundColor: BDSColors.blackText,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(25),
                               ),
@@ -3448,7 +3487,7 @@ class SupportTabScreen extends StatelessWidget {
                         const SizedBox(height: 18),
                         const Row(
                           children: [
-                            Icon(Icons.info, color: Color(0xFF15803D), size: 20),
+                            Icon(Icons.info, color: Color(0xFF4ADE80), size: 20),
                             SizedBox(width: 6),
                             Text(
                               'Helpful Information',
@@ -3471,9 +3510,9 @@ class SupportTabScreen extends StatelessWidget {
                           child: const Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.bolt, color: Color(0xFF16A34A), size: 28),
+                              Icon(Icons.bolt, color: Color(0xFF4ADE80), size: 28),
                               SizedBox(width: 8),
-                              VerticalDivider(width: 12, thickness: 2, color: Color(0xFF16A34A)),
+                              VerticalDivider(width: 12, thickness: 2, color: Color(0xFF4ADE80)),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -3508,9 +3547,9 @@ class SupportTabScreen extends StatelessWidget {
                           child: const Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.verified_user, color: Color(0xFF16A34A), size: 28),
+                              Icon(Icons.verified_user, color: Color(0xFF4ADE80), size: 28),
                               SizedBox(width: 8),
-                              VerticalDivider(width: 12, thickness: 2, color: Color(0xFF16A34A)),
+                              VerticalDivider(width: 12, thickness: 2, color: Color(0xFF4ADE80)),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -3654,7 +3693,7 @@ class AccountScreen extends StatelessWidget {
                     );
                   }
                 },
-                child: const Text('Change Photo', style: TextStyle(color: BDSColors.primaryGreen)),
+                child: const Text('Change Photo', style: TextStyle(color: BDSColors.blackText)),
               ),
             ],
           ),
@@ -3717,11 +3756,11 @@ class AccountScreen extends StatelessWidget {
                 Navigator.pop(context);
                 onOpenAdmin!();
               },
-              icon: const Icon(Icons.admin_panel_settings, color: BDSColors.primaryGreen),
+              icon: const Icon(Icons.admin_panel_settings, color: BDSColors.blackText),
               style: OutlinedButton.styleFrom(
                 side: const BorderSide(color: BDSColors.primaryGreen, width: 1.4),
               ),
-              label: const Text('Admin Dashboard', style: TextStyle(color: BDSColors.primaryGreen)),
+              label: const Text('Admin Dashboard', style: TextStyle(color: BDSColors.blackText)),
             ),
           ],
           const SizedBox(height: 12),
@@ -4097,13 +4136,13 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               onPressed: _pickPromoMedia,
               icon: Icon(
                 _selectedMediaType == 'video' ? Icons.video_library : Icons.photo_library,
-                color: BDSColors.primaryGreen,
+                color: BDSColors.blackText,
               ),
               label: Text(
                 _selectedMediaPath == null
                     ? 'Pick ${_selectedMediaType == 'video' ? 'Video' : 'Picture'} from Gallery'
                     : 'Selected: ${_selectedMediaPath!.split('/').last}',
-                style: const TextStyle(color: BDSColors.primaryGreen),
+                style: const TextStyle(color: BDSColors.blackText),
               ),
             ),
           ],
@@ -4143,7 +4182,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ...List.generate(
             widget.ads.length,
             (i) => ListTile(
-              leading: Icon(widget.ads[i].icon, color: BDSColors.primaryGreen),
+              leading: Icon(widget.ads[i].icon, color: BDSColors.blackText),
               title: Text(widget.ads[i].title),
               subtitle: Text('${widget.ads[i].mediaType.toUpperCase()} • ${widget.ads[i].subtitle}'),
               trailing: IconButton(
@@ -4209,7 +4248,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     const SnackBar(content: Text('Restored default 68 offers.')),
                   );
                 },
-                child: const Text('Reset 68', style: TextStyle(color: BDSColors.primaryGreen)),
+                child: const Text('Reset 68', style: TextStyle(color: BDSColors.blackText)),
               ),
             ],
           ),
@@ -4238,13 +4277,13 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               ),
               subtitle: Text(
                 '${offer.validity} • ${offer.isVisible ? 'Visible' : 'Hidden'}',
-                style: TextStyle(color: offer.isVisible ? BDSColors.primaryGreen : BDSColors.greyText),
+                style: TextStyle(color: offer.isVisible ? const Color(0xFF22C55E) : BDSColors.greyText),
               ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   IconButton(
-                    icon: const Icon(Icons.edit, color: BDSColors.primaryGreen),
+                    icon: const Icon(Icons.edit, color: BDSColors.blackText),
                     onPressed: () => _showEditOfferDialog(offer),
                   ),
                   IconButton(
