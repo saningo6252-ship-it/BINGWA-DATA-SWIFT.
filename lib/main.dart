@@ -35,28 +35,28 @@ SupabaseClient get supabase => Supabase.instance.client;
 
 class BDSColors {
   static const Color pureWhite = Color(0xFFFFFFFF);
-  static const Color primaryGreen = Color(0xFF4ADE80);
-  static const Color splashGreen = Color(0xFF22C55E);
-  static const Color lightGreenAccent = Color(0xFF86EFAC);
-  static const Color softGreenBg = Color(0xFFECFDF5);
-  static const Color lightGreenBadgeBg = Color(0xFFDCFCE7);
+  static const Color primaryGreen = Color(0xFF004D00);
+  static const Color splashGreen = Color(0xFF004D00);
+  static const Color lightGreenAccent = Color(0xFF14532D);
+  static const Color softGreenBg = Color(0xFFF0F7F0);
+  static const Color lightGreenBadgeBg = Color(0xFFE1EFE1);
   static const Color lightGreyPill = Color(0xFFEEEEEE);
   static const Color blackText = Color(0xFF111111);
   static const Color greyText = Color(0xFF666666);
-  static const Color cardBorder = Color(0xFFD1FAE5);
+  static const Color cardBorder = Color(0xFF14532D);
   static const Color dangerRed = Color(0xFFB91C1C);
   static const Color amberBg = Color(0xFFFEF3C7);
   static const Color amberText = Color(0xFFB45309);
 }
 
 class DataPageColors {
-  static const Color pageBg = Color(0xFFF3F6F4);
+  static const Color pageBg = Color(0xFFF4F6F4);
   static const Color cardBg = Color(0xFFFFFFFF);
-  static const Color cardBorder = Color(0xFFE3EAE5);
-  static const Color buyButtonGreen = Color(0xFF4ADE80);
-  static const Color buyTextWhite = Color(0xFF111111);
-  static const Color badgeGreenBg = Color(0xFFDCFCE7);
-  static const Color badgeGreenText = Color(0xFF111111);
+  static const Color cardBorder = Color(0xFFD1D5DB);
+  static const Color buyButtonGreen = Color(0xFF008000);
+  static const Color buyTextWhite = Color(0xFFFFFFFF);
+  static const Color badgeGreenBg = Color(0xFFE6F2E6);
+  static const Color badgeGreenText = Color(0xFF008000);
   static const Color badgeAmberBg = Color(0xFFFEF3C7);
   static const Color badgeAmberText = Color(0xFFB45309);
   static const Color titleBlack = Color(0xFF111111);
@@ -1036,7 +1036,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
             backgroundColor: BDSColors.primaryGreen,
-            foregroundColor: BDSColors.blackText,
+            foregroundColor: BDSColors.pureWhite,
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
         ),
@@ -2032,12 +2032,12 @@ class HomeTabScreen extends StatelessWidget {
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFFECFDF5), Color(0xFF86EFAC)],
+          colors: [Color(0xFF004D00), Color(0xFF14532D)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: const Color(0xFFBBF7D0)),
+        border: Border.all(color: BDSColors.primaryGreen),
       ),
       child: Row(
         children: [
@@ -2047,7 +2047,7 @@ class HomeTabScreen extends StatelessWidget {
             decoration: BoxDecoration(
               color: BDSColors.pureWhite,
               shape: BoxShape.circle,
-              border: Border.all(color: BDSColors.primaryGreen, width: 1.5),
+              border: Border.all(color: BDSColors.pureWhite, width: 1.5),
             ),
             child: hasImage
                 ? ClipOval(
@@ -2076,7 +2076,7 @@ class HomeTabScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: BDSColors.blackText,
+                    color: BDSColors.pureWhite,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -2087,7 +2087,7 @@ class HomeTabScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w400,
-                    color: Color(0xFF1F2937),
+                    color: BDSColors.pureWhite,
                   ),
                 ),
               ],
@@ -2097,7 +2097,7 @@ class HomeTabScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: const Color(0xFF4ADE80),
+              color: BDSColors.pureWhite,
               borderRadius: BorderRadius.circular(12),
             ),
             child: const Column(
@@ -2106,7 +2106,7 @@ class HomeTabScreen extends StatelessWidget {
                 Text(
                   'STK',
                   style: TextStyle(
-                    color: BDSColors.blackText,
+                    color: BDSColors.primaryGreen,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
@@ -2114,13 +2114,13 @@ class HomeTabScreen extends StatelessWidget {
                 Text(
                   'Push',
                   style: TextStyle(
-                    color: BDSColors.blackText,
+                    color: BDSColors.primaryGreen,
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 SizedBox(height: 4),
-                Icon(Icons.check_circle, color: BDSColors.blackText, size: 18),
+                Icon(Icons.check_circle, color: BDSColors.primaryGreen, size: 18),
               ],
             ),
           ),
@@ -2302,7 +2302,7 @@ class HomeTabScreen extends StatelessWidget {
                                     fontSize: 12,
                                     fontWeight: FontWeight.w500,
                                     fontStyle: FontStyle.italic,
-                                    color: Color(0xFF22C55E),
+                                    color: BDSColors.primaryGreen,
                                   ),
                                 ),
                               ],
@@ -2376,9 +2376,9 @@ class HomeTabScreen extends StatelessWidget {
                           _buildNetworkCard(
                             company: 'SAFARICOM',
                             fallbackText: 'Safaricom',
-                            accentColor: const Color(0xFF22C55E),
-                            buttonBgColor: const Color(0xFF4ADE80),
-                            buttonFgColor: BDSColors.blackText,
+                            accentColor: BDSColors.primaryGreen,
+                            buttonBgColor: BDSColors.primaryGreen,
+                            buttonFgColor: BDSColors.pureWhite,
                             fallbackIcon: Icons.cell_tower,
                             onTap: () => onNetworkTap('SAFARICOM'),
                           ),
@@ -2416,14 +2416,14 @@ class HomeTabScreen extends StatelessWidget {
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFECFDF5),
+                          color: BDSColors.softGreenBg,
                           borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: const Color(0xFFBBF7D0)),
+                          border: Border.all(color: BDSColors.primaryGreen),
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Icon(Icons.verified_user, color: Color(0xFF4ADE80), size: 20),
+                            const Icon(Icons.verified_user, color: BDSColors.primaryGreen, size: 20),
                             const Expanded(
                               child: Text(
                                 'Secure · Instant · Always Connected',
@@ -2499,9 +2499,9 @@ class NetworkOffersScreen extends StatelessWidget {
         leading: Padding(
           padding: const EdgeInsets.only(left: 10),
           child: CircleAvatar(
-            backgroundColor: const Color(0xFFDCFCE7),
+            backgroundColor: DataPageColors.badgeGreenBg,
             child: IconButton(
-              icon: const Icon(Icons.arrow_back, color: BDSColors.blackText),
+              icon: const Icon(Icons.arrow_back, color: DataPageColors.buyButtonGreen),
               onPressed: () => Navigator.pop(context),
             ),
           ),
@@ -2523,7 +2523,7 @@ class NetworkOffersScreen extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 fontStyle: FontStyle.italic,
-                color: Color(0xFF22C55E),
+                color: DataPageColors.buyButtonGreen,
               ),
             ),
           ],
@@ -2535,8 +2535,8 @@ class NetworkOffersScreen extends StatelessWidget {
               label: Text('${visibleOffers.length}'),
               backgroundColor: const Color(0xFFEF4444),
               child: const CircleAvatar(
-                backgroundColor: Color(0xFFDCFCE7),
-                child: Icon(Icons.shopping_cart, color: BDSColors.blackText, size: 20),
+                backgroundColor: DataPageColors.badgeGreenBg,
+                child: Icon(Icons.shopping_cart, color: DataPageColors.buyButtonGreen, size: 20),
               ),
             ),
           ),
@@ -2573,7 +2573,7 @@ class NetworkOffersScreen extends StatelessWidget {
                     color: DataPageColors.cardBg,
                     borderRadius: BorderRadius.circular(16),
                     border: Border.all(
-                      color: DataPageColors.cardBorder,
+                      color: DataPageColors.buyButtonGreen,
                       width: 1,
                     ),
                     boxShadow: [
@@ -2700,7 +2700,7 @@ class NetworkOffersScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => openWhatsAppDirect(context),
         backgroundColor: DataPageColors.buyButtonGreen,
-        foregroundColor: DataPageColors.titleBlack,
+        foregroundColor: DataPageColors.buyTextWhite,
         icon: const Icon(Icons.chat_bubble_outline),
         label: const Text(
           'Chat',
@@ -2864,7 +2864,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                 decoration: BoxDecoration(
                   color: BDSColors.pureWhite,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: BDSColors.cardBorder),
+                  border: Border.all(color: DataPageColors.buyButtonGreen),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -2908,6 +2908,10 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                 height: 48,
                 child: ElevatedButton(
                   onPressed: _isSending ? null : _confirmAndPay,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: DataPageColors.buyButtonGreen,
+                    foregroundColor: DataPageColors.buyTextWhite,
+                  ),
                   child: Text(_isSending ? 'Sending STK Push...' : 'Confirm & Pay'),
                 ),
               ),
@@ -2917,7 +2921,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: BDSColors.softGreenBg,
+                    color: DataPageColors.badgeGreenBg,
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
@@ -2999,11 +3003,11 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
       children: [
         CircleAvatar(
           radius: 13,
-          backgroundColor: const Color(0xFF4ADE80),
+          backgroundColor: BDSColors.primaryGreen,
           child: Text(
             numText,
             style: const TextStyle(
-              color: BDSColors.blackText,
+              color: BDSColors.pureWhite,
               fontSize: 12,
               fontWeight: FontWeight.w700,
             ),
@@ -3027,7 +3031,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF0FDF4),
+      backgroundColor: BDSColors.softGreenBg,
       body: SafeArea(
         child: Column(
           children: [
@@ -3036,7 +3040,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF4ADE80), Color(0xFF86EFAC)],
+                  colors: [Color(0xFF004D00), Color(0xFF14532D)],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                 ),
@@ -3045,14 +3049,14 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                 children: [
                   GestureDetector(
                     onTap: widget.onBackHome,
-                    child: const Icon(Icons.arrow_back, color: BDSColors.blackText),
+                    child: const Icon(Icons.arrow_back, color: BDSColors.pureWhite),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(
                     child: Text(
                       'Refer',
                       style: TextStyle(
-                        color: BDSColors.blackText,
+                        color: BDSColors.pureWhite,
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
                       ),
@@ -3060,7 +3064,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                   ),
                   GestureDetector(
                     onTap: _copyLink,
-                    child: const Icon(Icons.share, color: BDSColors.blackText),
+                    child: const Icon(Icons.share, color: BDSColors.pureWhite),
                   ),
                 ],
               ),
@@ -3092,20 +3096,20 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                               width: 78,
                               height: 78,
                               decoration: BoxDecoration(
-                                color: const Color(0xFFDCFCE7),
+                                color: BDSColors.softGreenBg,
                                 borderRadius: BorderRadius.circular(18),
                               ),
                               child: const Icon(
                                 Icons.group,
                                 size: 44,
-                                color: BDSColors.blackText,
+                                color: BDSColors.primaryGreen,
                               ),
                             ),
                             const SizedBox(width: 10),
                             Container(
                               width: 3,
                               height: 112,
-                              color: const Color(0xFF86EFAC),
+                              color: BDSColors.primaryGreen,
                             ),
                             const SizedBox(width: 10),
                             const Expanded(
@@ -3125,7 +3129,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                                     style: TextStyle(
                                       fontSize: 21,
                                       fontWeight: FontWeight.w800,
-                                      color: Color(0xFF22C55E),
+                                      color: BDSColors.primaryGreen,
                                     ),
                                   ),
                                   SizedBox(height: 6),
@@ -3145,13 +3149,13 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFDCFCE7),
+                            color: BDSColors.softGreenBg,
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(color: const Color(0xFF86EFAC)),
+                            border: Border.all(color: BDSColors.primaryGreen),
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.link, color: BDSColors.blackText),
+                              const Icon(Icons.link, color: BDSColors.primaryGreen),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: SelectableText(
@@ -3165,7 +3169,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                               ),
                               GestureDetector(
                                 onTap: _copyLink,
-                                child: const Icon(Icons.copy, color: BDSColors.blackText, size: 20),
+                                child: const Icon(Icons.copy, color: BDSColors.primaryGreen, size: 20),
                               ),
                             ],
                           ),
@@ -3182,8 +3186,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF4ADE80),
-                              foregroundColor: BDSColors.blackText,
+                              backgroundColor: BDSColors.primaryGreen,
+                              foregroundColor: BDSColors.pureWhite,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(24),
                               ),
@@ -3196,17 +3200,17 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                           height: 48,
                           child: OutlinedButton.icon(
                             onPressed: _copyLink,
-                            icon: const Icon(Icons.copy, color: BDSColors.blackText),
+                            icon: const Icon(Icons.copy, color: BDSColors.primaryGreen),
                             label: const Text(
                               'Copy Download Link',
                               style: TextStyle(
-                                color: BDSColors.blackText,
+                                color: BDSColors.primaryGreen,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: Color(0xFF4ADE80), width: 1.5),
+                              side: const BorderSide(color: BDSColors.primaryGreen, width: 1.5),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(24),
                               ),
@@ -3217,16 +3221,16 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                         Container(
                           padding: const EdgeInsets.all(14),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFF0FDF4),
+                            color: BDSColors.softGreenBg,
                             borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: const Color(0xFFBBF7D0)),
+                            border: Border.all(color: BDSColors.primaryGreen),
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               const Row(
                                 children: [
-                                  Icon(Icons.lightbulb, color: Color(0xFF4ADE80), size: 20),
+                                  Icon(Icons.lightbulb, color: BDSColors.primaryGreen, size: 20),
                                   SizedBox(width: 6),
                                   Text(
                                     'How It Works',
@@ -3351,7 +3355,7 @@ class SupportTabScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF0FDF4),
+      backgroundColor: BDSColors.softGreenBg,
       body: SafeArea(
         child: Column(
           children: [
@@ -3360,7 +3364,7 @@ class SupportTabScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
               decoration: const BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Color(0xFF4ADE80), Color(0xFF86EFAC)],
+                  colors: [Color(0xFF004D00), Color(0xFF14532D)],
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                 ),
@@ -3369,20 +3373,20 @@ class SupportTabScreen extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: onBackHome,
-                    child: const Icon(Icons.arrow_back, color: BDSColors.blackText),
+                    child: const Icon(Icons.arrow_back, color: BDSColors.pureWhite),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(
                     child: Text(
                       'Support',
                       style: TextStyle(
-                        color: BDSColors.blackText,
+                        color: BDSColors.pureWhite,
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                   ),
-                  const Icon(Icons.headset_mic, color: BDSColors.blackText),
+                  const Icon(Icons.headset_mic, color: BDSColors.pureWhite),
                 ],
               ),
             ),
@@ -3431,8 +3435,8 @@ class SupportTabScreen extends StatelessWidget {
                               style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF4ADE80),
-                              foregroundColor: BDSColors.blackText,
+                              backgroundColor: BDSColors.primaryGreen,
+                              foregroundColor: BDSColors.pureWhite,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(25),
                               ),
@@ -3445,17 +3449,17 @@ class SupportTabScreen extends StatelessWidget {
                           height: 50,
                           child: OutlinedButton.icon(
                             onPressed: () => openCallDirect(context),
-                            icon: const Icon(Icons.call, color: BDSColors.blackText),
+                            icon: const Icon(Icons.call, color: BDSColors.primaryGreen),
                             label: const Text(
                               'Call',
                               style: TextStyle(
-                                color: BDSColors.blackText,
+                                color: BDSColors.primaryGreen,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: Color(0xFF4ADE80), width: 1.5),
+                              side: const BorderSide(color: BDSColors.primaryGreen, width: 1.5),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(25),
                               ),
@@ -3476,8 +3480,8 @@ class SupportTabScreen extends StatelessWidget {
                               style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
                             ),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF4ADE80),
-                              foregroundColor: BDSColors.blackText,
+                              backgroundColor: BDSColors.primaryGreen,
+                              foregroundColor: BDSColors.pureWhite,
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(25),
                               ),
@@ -3487,7 +3491,7 @@ class SupportTabScreen extends StatelessWidget {
                         const SizedBox(height: 18),
                         const Row(
                           children: [
-                            Icon(Icons.info, color: Color(0xFF4ADE80), size: 20),
+                            Icon(Icons.info, color: BDSColors.primaryGreen, size: 20),
                             SizedBox(width: 6),
                             Text(
                               'Helpful Information',
@@ -3510,9 +3514,9 @@ class SupportTabScreen extends StatelessWidget {
                           child: const Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.bolt, color: Color(0xFF4ADE80), size: 28),
+                              Icon(Icons.bolt, color: BDSColors.primaryGreen, size: 28),
                               SizedBox(width: 8),
-                              VerticalDivider(width: 12, thickness: 2, color: Color(0xFF4ADE80)),
+                              VerticalDivider(width: 12, thickness: 2, color: BDSColors.primaryGreen),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -3547,9 +3551,9 @@ class SupportTabScreen extends StatelessWidget {
                           child: const Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.verified_user, color: Color(0xFF4ADE80), size: 28),
+                              Icon(Icons.verified_user, color: BDSColors.primaryGreen, size: 28),
                               SizedBox(width: 8),
-                              VerticalDivider(width: 12, thickness: 2, color: Color(0xFF4ADE80)),
+                              VerticalDivider(width: 12, thickness: 2, color: BDSColors.primaryGreen),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -4277,7 +4281,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               ),
               subtitle: Text(
                 '${offer.validity} • ${offer.isVisible ? 'Visible' : 'Hidden'}',
-                style: TextStyle(color: offer.isVisible ? const Color(0xFF22C55E) : BDSColors.greyText),
+                style: TextStyle(color: offer.isVisible ? BDSColors.primaryGreen : BDSColors.greyText),
               ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
