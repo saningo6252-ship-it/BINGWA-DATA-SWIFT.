@@ -35,15 +35,15 @@ SupabaseClient get supabase => Supabase.instance.client;
 
 class BDSColors {
   static const Color pureWhite = Color(0xFFFFFFFF);
-  static const Color primaryGreen = Color(0xFF004D00);
-  static const Color splashGreen = Color(0xFF004D00);
-  static const Color lightGreenAccent = Color(0xFF14532D);
-  static const Color softGreenBg = Color(0xFFF0F7F0);
-  static const Color lightGreenBadgeBg = Color(0xFFE1EFE1);
+  static const Color primaryGreen = Color(0xFF008000);
+  static const Color splashGreen = Color(0xFF008000);
+  static const Color lightGreenAccent = Color(0xFF008000);
+  static const Color softGreenBg = Color(0xFFF2FAF2);
+  static const Color lightGreenBadgeBg = Color(0xFFE6F4E6);
   static const Color lightGreyPill = Color(0xFFEEEEEE);
   static const Color blackText = Color(0xFF111111);
   static const Color greyText = Color(0xFF666666);
-  static const Color cardBorder = Color(0xFF14532D);
+  static const Color cardBorder = Color(0xFF008000);
   static const Color dangerRed = Color(0xFFB91C1C);
   static const Color amberBg = Color(0xFFFEF3C7);
   static const Color amberText = Color(0xFFB45309);
@@ -52,10 +52,10 @@ class BDSColors {
 class DataPageColors {
   static const Color pageBg = Color(0xFFF4F6F4);
   static const Color cardBg = Color(0xFFFFFFFF);
-  static const Color cardBorder = Color(0xFFD1D5DB);
+  static const Color cardBorder = Color(0xFF008000);
   static const Color buyButtonGreen = Color(0xFF008000);
   static const Color buyTextWhite = Color(0xFFFFFFFF);
-  static const Color badgeGreenBg = Color(0xFFE6F2E6);
+  static const Color badgeGreenBg = Color(0xFFE6F4E6);
   static const Color badgeGreenText = Color(0xFF008000);
   static const Color badgeAmberBg = Color(0xFFFEF3C7);
   static const Color badgeAmberText = Color(0xFFB45309);
@@ -2031,11 +2031,7 @@ class HomeTabScreen extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF004D00), Color(0xFF14532D)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: BDSColors.primaryGreen,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: BDSColors.primaryGreen),
       ),
@@ -3038,13 +3034,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF004D00), Color(0xFF14532D)],
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                ),
-              ),
+              color: BDSColors.primaryGreen,
               child: Row(
                 children: [
                   GestureDetector(
@@ -3362,13 +3352,7 @@ class SupportTabScreen extends StatelessWidget {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-              decoration: const BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [Color(0xFF004D00), Color(0xFF14532D)],
-                  begin: Alignment.centerLeft,
-                  end: Alignment.centerRight,
-                ),
-              ),
+              color: BDSColors.primaryGreen,
               child: Row(
                 children: [
                   GestureDetector(
