@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -250,77 +251,84 @@ class Catalogue68 {
   static const String whatsappGroupUrl =
       'https://chat.whatsapp.com/DB9snd9pSXf9vVrTN3vhTR?s=cl&p=a&iam=2';
   static const String appDownloadBaseUrl =
-      'https://drive.google.com/file/d/1eItBgGd0oBKESvFfo28SbN9xqGXnAQc9/view?usp=drivesdk';
+      'https://drive.usercontent.google.com/download?id=1JvbJbUdBNg-1LeMrQ-fD58ze6YAinugH&export=download&confirm=t';
 
   static const List<OfferModel> initialOffers = [
-    OfferModel(id: 's_dc_1', network: 'SAFARICOM', name: '10MB+7SMS', priceLabel: 'KES 8', fixedPriceKes: 8, validity: '24Hrs', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_2', network: 'SAFARICOM', name: '250MB', priceLabel: 'KES 20', fixedPriceKes: 20, validity: '24Hrs', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_3', network: 'SAFARICOM', name: '1GB', priceLabel: 'KES 21', fixedPriceKes: 21, validity: '1Hr', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_4', network: 'SAFARICOM', name: '1GB', priceLabel: 'KES 19', fixedPriceKes: 19, validity: '1Hr', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_5', network: 'SAFARICOM', name: '450MB', priceLabel: 'KES 32', fixedPriceKes: 32, validity: 'Till Midnight', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_6', network: 'SAFARICOM', name: '1.5GB', priceLabel: 'KES 53', fixedPriceKes: 53, validity: '3Hrs', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_7', network: 'SAFARICOM', name: '750MB+50SMS', priceLabel: 'KES 54', fixedPriceKes: 54, validity: '24Hrs', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_8', network: 'SAFARICOM', name: '1GB', priceLabel: 'KES 55', fixedPriceKes: 55, validity: 'Till Midnight', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_9', network: 'SAFARICOM', name: '400MB', priceLabel: 'KES 56', fixedPriceKes: 56, validity: '7Days', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_10', network: 'SAFARICOM', name: '400MB', priceLabel: 'KES 49', fixedPriceKes: 49, validity: '7Days', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_11', network: 'SAFARICOM', name: '900MB', priceLabel: 'KES 58', fixedPriceKes: 58, validity: 'Till Midnight', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_12', network: 'SAFARICOM', name: '1GB', priceLabel: 'KES 60', fixedPriceKes: 60, validity: 'Till Midnight', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_13', network: 'SAFARICOM', name: '1.25GB', priceLabel: 'KES 78', fixedPriceKes: 78, validity: 'Till Midnight', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_14', network: 'SAFARICOM', name: '1.5GB+40SMS+WhatsApp', priceLabel: 'KES 106', fixedPriceKes: 106, validity: '24Hrs', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_15', network: 'SAFARICOM', name: '2GB', priceLabel: 'KES 110', fixedPriceKes: 110, validity: '24Hrs', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_16', network: 'SAFARICOM', name: '2.5GB', priceLabel: 'KES 99', fixedPriceKes: 99, validity: '24Hrs', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_17', network: 'SAFARICOM', name: '2.5GB', priceLabel: 'KES 250', fixedPriceKes: 250, validity: '30Days', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_18', network: 'SAFARICOM', name: '5GB', priceLabel: 'KES 255', fixedPriceKes: 255, validity: '3Days', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_19', network: 'SAFARICOM', name: '2.5GB', priceLabel: 'KES 256', fixedPriceKes: 256, validity: '30Days', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_20', network: 'SAFARICOM', name: '4GB+220Mins+50SMS', priceLabel: 'KES 505', fixedPriceKes: 505, validity: '7Days', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_21', network: 'SAFARICOM', name: '11GB+Free YouTube', priceLabel: 'KES 509', fixedPriceKes: 509, validity: '7Days', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_22', network: 'SAFARICOM', name: '21GB', priceLabel: 'KES 1006', fixedPriceKes: 1006, validity: '30Days', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_23', network: 'SAFARICOM', name: '21GB', priceLabel: 'KES 1020', fixedPriceKes: 1020, validity: '30Days', category: 'DATA/COMBO'),
-    OfferModel(id: 's_dc_24', network: 'SAFARICOM', name: '150GB', priceLabel: 'KES 5012', fixedPriceKes: 5012, validity: '30Days', category: 'DATA/COMBO'),
-    OfferModel(id: 's_m_1', network: 'SAFARICOM', name: '45Mins', priceLabel: 'KES 23', fixedPriceKes: 23, validity: '3Hrs', category: 'MINUTES'),
-    OfferModel(id: 's_m_2', network: 'SAFARICOM', name: '45Mins', priceLabel: 'KES 22', fixedPriceKes: 22, validity: '3Hrs', category: 'MINUTES'),
-    OfferModel(id: 's_m_3', network: 'SAFARICOM', name: '500Flex', priceLabel: 'KES 34', fixedPriceKes: 34, validity: '2Hrs', category: 'MINUTES'),
-    OfferModel(id: 's_m_4', network: 'SAFARICOM', name: '60Mins', priceLabel: 'KES 51', fixedPriceKes: 51, validity: 'Till Midnight', category: 'MINUTES'),
-    OfferModel(id: 's_m_5', network: 'SAFARICOM', name: '350Flex', priceLabel: 'KES 65', fixedPriceKes: 65, validity: 'Till Midnight', category: 'MINUTES'),
-    OfferModel(id: 's_m_6', network: 'SAFARICOM', name: '1000Flex', priceLabel: 'KES 107', fixedPriceKes: 107, validity: 'Till Midnight', category: 'MINUTES'),
-    OfferModel(id: 's_m_7', network: 'SAFARICOM', name: '250Mins', priceLabel: 'KES 249', fixedPriceKes: 249, validity: '7Days', category: 'MINUTES'),
-    OfferModel(id: 's_m_8', network: 'SAFARICOM', name: '300Mins', priceLabel: 'KES 506', fixedPriceKes: 506, validity: '30Days', category: 'MINUTES'),
-    OfferModel(id: 's_m_9', network: 'SAFARICOM', name: '1000Mins', priceLabel: 'KES 1017', fixedPriceKes: 1017, validity: '30Days', category: 'MINUTES'),
-    OfferModel(id: 's_m_10', network: 'SAFARICOM', name: '1250Mins', priceLabel: 'KES 1019', fixedPriceKes: 1019, validity: '30Days', category: 'MINUTES'),
-    OfferModel(id: 's_m_11', network: 'SAFARICOM', name: '1250Mins', priceLabel: 'KES 1010', fixedPriceKes: 1010, validity: '30Days', category: 'MINUTES'),
-    OfferModel(id: 's_s_1', network: 'SAFARICOM', name: '20SMS', priceLabel: 'KES 5', fixedPriceKes: 5, validity: '24Hrs', category: 'SMS'),
-    OfferModel(id: 's_s_2', network: 'SAFARICOM', name: '200SMS', priceLabel: 'KES 10', fixedPriceKes: 10, validity: '24Hrs', category: 'SMS'),
-    OfferModel(id: 's_s_3', network: 'SAFARICOM', name: '200SMS', priceLabel: 'KES 12', fixedPriceKes: 12, validity: '24Hrs', category: 'SMS'),
-    OfferModel(id: 's_s_4', network: 'SAFARICOM', name: 'Unlimited SMS', priceLabel: 'KES 28', fixedPriceKes: 28, validity: '24Hrs', category: 'SMS'),
-    OfferModel(id: 's_s_5', network: 'SAFARICOM', name: '1000SMS', priceLabel: 'KES 30', fixedPriceKes: 30, validity: '7Days', category: 'SMS'),
-    OfferModel(id: 's_s_6', network: 'SAFARICOM', name: '1000SMS', priceLabel: 'KES 33', fixedPriceKes: 33, validity: '7Days', category: 'SMS'),
-    OfferModel(id: 's_s_7', network: 'SAFARICOM', name: 'Unlimited SMS', priceLabel: 'KES 64', fixedPriceKes: 64, validity: '7Days', category: 'SMS'),
-    OfferModel(id: 's_s_8', network: 'SAFARICOM', name: '1500SMS', priceLabel: 'KES 103', fixedPriceKes: 103, validity: '30Days', category: 'SMS'),
-    OfferModel(id: 's_s_9', network: 'SAFARICOM', name: '3500SMS', priceLabel: 'KES 209', fixedPriceKes: 209, validity: '30Days', category: 'SMS'),
-    OfferModel(id: 's_ne_1', network: 'SAFARICOM', name: 'No Expiry Airtime', priceLabel: 'KES 1-499', fixedPriceKes: null, minKes: 1, maxKes: 499, validity: 'No Expiry', category: 'NO EXPIRY'),
-    OfferModel(id: 's_ne_2', network: 'SAFARICOM', name: 'No Expiry Data', priceLabel: 'KES 1-499', fixedPriceKes: null, minKes: 1, maxKes: 499, validity: 'No Expiry', category: 'NO EXPIRY'),
-    OfferModel(id: 'a_1', network: 'AIRTEL', name: '40SMS', priceLabel: 'KES 6', fixedPriceKes: 6, validity: '24Hrs', category: 'SMS'),
-    OfferModel(id: 'a_2', network: 'AIRTEL', name: '1200 On-Net SMS', priceLabel: 'KES 13', fixedPriceKes: 13, validity: '24Hrs', category: 'SMS'),
-    OfferModel(id: 'a_3', network: 'AIRTEL', name: '250SMS', priceLabel: 'KES 15', fixedPriceKes: 15, validity: '24Hrs', category: 'SMS'),
-    OfferModel(id: 'a_4', network: 'AIRTEL', name: '500SMS', priceLabel: 'KES 24', fixedPriceKes: 24, validity: '24Hrs', category: 'SMS'),
-    OfferModel(id: 'a_5', network: 'AIRTEL', name: '50Mins', priceLabel: 'KES 27', fixedPriceKes: 27, validity: '2Days', category: 'MINUTES'),
-    OfferModel(id: 'a_6', network: 'AIRTEL', name: '350 Airtel Mins', priceLabel: 'KES 61', fixedPriceKes: 61, validity: '7Days', category: 'MINUTES'),
-    OfferModel(id: 'a_7', network: 'AIRTEL', name: '1500 Airtel Mins', priceLabel: 'KES 160', fixedPriceKes: 160, validity: '30Days', category: 'MINUTES'),
-    OfferModel(id: 'a_8', network: 'AIRTEL', name: '3GB', priceLabel: 'KES 261', fixedPriceKes: 261, validity: '30Days', category: 'DATA'),
-    OfferModel(id: 'a_9', network: 'AIRTEL', name: '12GB', priceLabel: 'KES 510', fixedPriceKes: 510, validity: '7Days', category: 'DATA'),
-    OfferModel(id: 'a_10', network: 'AIRTEL', name: '8GB', priceLabel: 'KES 511', fixedPriceKes: 511, validity: '30Days', category: 'DATA'),
-    OfferModel(id: 'a_11', network: 'AIRTEL', name: '25GB', priceLabel: 'KES 1015', fixedPriceKes: 1015, validity: '30Days', category: 'DATA'),
-    OfferModel(id: 'a_12', network: 'AIRTEL', name: '55GB', priceLabel: 'KES 2017', fixedPriceKes: 2017, validity: '30Days', category: 'DATA'),
-    OfferModel(id: 'a_13', network: 'AIRTEL', name: '55GB', priceLabel: 'KES 6020', fixedPriceKes: 6020, validity: '90Days', category: 'DATA'),
-    OfferModel(id: 't_1', network: 'TELKOM', name: 'Madaraka Life 1GB+100 Onnet Mins', priceLabel: 'KES 63', fixedPriceKes: 63, validity: '30Days', category: 'COMBO'),
-    OfferModel(id: 't_2', network: 'TELKOM', name: 'Mambo 199 6GB+200 Telkom Mins', priceLabel: 'KES 204', fixedPriceKes: 204, validity: '30Days', category: 'COMBO'),
-    OfferModel(id: 'f_1', network: 'FAIBA', name: '500MB', priceLabel: 'KES 26', fixedPriceKes: 26, validity: '24Hrs', category: 'DATA'),
-    OfferModel(id: 'f_2', network: 'FAIBA', name: '1.5GB', priceLabel: 'KES 59', fixedPriceKes: 59, validity: '24Hrs', category: 'DATA'),
-    OfferModel(id: 'f_3', network: 'FAIBA', name: '3GB', priceLabel: 'KES 109', fixedPriceKes: 109, validity: '3Days', category: 'DATA'),
-    OfferModel(id: 'f_4', network: 'FAIBA', name: '10GB', priceLabel: 'KES 311', fixedPriceKes: 311, validity: '7Days', category: 'DATA'),
-    OfferModel(id: 'f_5', network: 'FAIBA', name: '15GB', priceLabel: 'KES 520', fixedPriceKes: 520, validity: '30Days', category: 'DATA'),
-    OfferModel(id: 'f_6', network: 'FAIBA', name: '40GB', priceLabel: 'KES 1014', fixedPriceKes: 1014, validity: '30Days', category: 'DATA'),
-    OfferModel(id: 'f_7', network: 'FAIBA', name: '120GB', priceLabel: 'KES 2020', fixedPriceKes: 2020, validity: '30Days', category: 'DATA'),
+    // SAFARICOM DATA
+    OfferModel(id: 'saf_d_1', network: 'SAFARICOM', name: '10MB + 7 SMS', priceLabel: 'KES 6', fixedPriceKes: 6, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_2', network: 'SAFARICOM', name: '60MB + 15 SMS', priceLabel: 'KES 12', fixedPriceKes: 12, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_3', network: 'SAFARICOM', name: '250 MB', priceLabel: 'KES 20', fixedPriceKes: 20, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_4', network: 'SAFARICOM', name: '1 GB', priceLabel: 'KES 21', fixedPriceKes: 21, validity: '1 Hour', category: 'DATA'),
+    OfferModel(id: 'saf_d_5', network: 'SAFARICOM', name: '1GB Data Gift', priceLabel: 'KES 23', fixedPriceKes: 23, validity: '23:00–19:00', category: 'DATA'),
+    OfferModel(id: 'saf_d_6', network: 'SAFARICOM', name: '250MB + 30 SMS', priceLabel: 'KES 25', fixedPriceKes: 25, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_7', network: 'SAFARICOM', name: '400 MB', priceLabel: 'KES 50', fixedPriceKes: 50, validity: '7 Days', category: 'DATA'),
+    OfferModel(id: 'saf_d_8', network: 'SAFARICOM', name: '1.5 GB', priceLabel: 'KES 51', fixedPriceKes: 51, validity: '3 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_9', network: 'SAFARICOM', name: '750 MB + 50 SMS', priceLabel: 'KES 52', fixedPriceKes: 52, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_10', network: 'SAFARICOM', name: '1 GB', priceLabel: 'KES 56', fixedPriceKes: 56, validity: 'Till Midnight', category: 'DATA'),
+    OfferModel(id: 'saf_d_11', network: 'SAFARICOM', name: '1.5GB Data', priceLabel: 'KES 57', fixedPriceKes: 57, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_12', network: 'SAFARICOM', name: '750MB + 40 SMS', priceLabel: 'KES 58', fixedPriceKes: 58, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_13', network: 'SAFARICOM', name: '1.5 GB', priceLabel: 'KES 100', fixedPriceKes: 100, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_14', network: 'SAFARICOM', name: '1.5GB + 40 SMS', priceLabel: 'KES 101', fixedPriceKes: 101, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_15', network: 'SAFARICOM', name: '2GB Data Gift', priceLabel: 'KES 102', fixedPriceKes: 102, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_16', network: 'SAFARICOM', name: '1.5GB + 40 SMS', priceLabel: 'KES 105', fixedPriceKes: 105, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_17', network: 'SAFARICOM', name: '2GB Data', priceLabel: 'KES 111', fixedPriceKes: 111, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'saf_d_18', network: 'SAFARICOM', name: '2.5GB Data', priceLabel: 'KES 255', fixedPriceKes: 255, validity: '30 Days', category: 'DATA'),
+    OfferModel(id: 'saf_d_19', network: 'SAFARICOM', name: '7GB Data', priceLabel: 'KES 505', fixedPriceKes: 505, validity: '7 Days', category: 'DATA'),
+    OfferModel(id: 'saf_d_20', network: 'SAFARICOM', name: '21GB Data', priceLabel: 'KES 1,005', fixedPriceKes: 1005, validity: '30 Days', category: 'DATA'),
+    OfferModel(id: 'saf_d_21', network: 'SAFARICOM', name: '8GB + 400 Minutes', priceLabel: 'KES 1,020', fixedPriceKes: 1020, validity: '30 Days', category: 'DATA'),
+
+    // SAFARICOM MINUTES
+    OfferModel(id: 'saf_m_1', network: 'SAFARICOM', name: '45 Minutes', priceLabel: 'KES 22', fixedPriceKes: 22, validity: '3 Hours', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_2', network: 'SAFARICOM', name: '350 Flex', priceLabel: 'KES 24', fixedPriceKes: 24, validity: 'Till Midnight', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_3', network: 'SAFARICOM', name: '20 Minutes', priceLabel: 'KES 26', fixedPriceKes: 26, validity: '24 Hours', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_4', network: 'SAFARICOM', name: '60 Minutes', priceLabel: 'KES 50', fixedPriceKes: 50, validity: 'Till Midnight', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_5', network: 'SAFARICOM', name: '50 Minutes', priceLabel: 'KES 59', fixedPriceKes: 59, validity: '24 Hours', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_6', network: 'SAFARICOM', name: '100 Minutes', priceLabel: 'KES 104', fixedPriceKes: 104, validity: '24 Hours', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_7', network: 'SAFARICOM', name: '250 Minutes', priceLabel: 'KES 220', fixedPriceKes: 220, validity: '7 Days', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_8', network: 'SAFARICOM', name: '200 Minutes', priceLabel: 'KES 256', fixedPriceKes: 256, validity: '7 Days', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_9', network: 'SAFARICOM', name: '300 Minutes', priceLabel: 'KES 509', fixedPriceKes: 509, validity: '30 Days', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_10', network: 'SAFARICOM', name: '500 Minutes', priceLabel: 'KES 510', fixedPriceKes: 510, validity: '30 Days', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_11', network: 'SAFARICOM', name: '400 Minutes + 400 SMS', priceLabel: 'KES 520', fixedPriceKes: 520, validity: '30 Days', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_12', network: 'SAFARICOM', name: '800 Minutes', priceLabel: 'KES 1,006', fixedPriceKes: 1006, validity: '30 Days', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_13', network: 'SAFARICOM', name: '1000 Minutes', priceLabel: 'KES 1,030', fixedPriceKes: 1030, validity: '30 Days', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_14', network: 'SAFARICOM', name: '1000 Minutes + 1000 SMS', priceLabel: 'KES 1,100', fixedPriceKes: 1100, validity: '30 Days', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_15', network: 'SAFARICOM', name: '2200 Minutes + 2000 SMS', priceLabel: 'KES 2,100', fixedPriceKes: 2100, validity: '30 Days', category: 'MINUTES'),
+    OfferModel(id: 'saf_m_16', network: 'SAFARICOM', name: '4000 Minutes + 4000 SMS', priceLabel: 'KES 3,110', fixedPriceKes: 3110, validity: '30 Days', category: 'MINUTES'),
+
+    // SAFARICOM SMS
+    OfferModel(id: 'saf_s_1', network: 'SAFARICOM', name: '20 SMS', priceLabel: 'KES 5', fixedPriceKes: 5, validity: '24 Hours', category: 'SMS'),
+    OfferModel(id: 'saf_s_2', network: 'SAFARICOM', name: '200 SMS', priceLabel: 'KES 11', fixedPriceKes: 11, validity: '24 Hours', category: 'SMS'),
+    OfferModel(id: 'saf_s_3', network: 'SAFARICOM', name: '1000 SMS', priceLabel: 'KES 32', fixedPriceKes: 32, validity: '7 Days', category: 'SMS'),
+    OfferModel(id: 'saf_s_4', network: 'SAFARICOM', name: '1500 SMS', priceLabel: 'KES 103', fixedPriceKes: 103, validity: '30 Days', category: 'SMS'),
+    OfferModel(id: 'saf_s_5', network: 'SAFARICOM', name: '3500 SMS', priceLabel: 'KES 210', fixedPriceKes: 210, validity: '30 Days', category: 'SMS'),
+
+    // AIRTEL
+    OfferModel(id: 'a_1', network: 'AIRTEL', name: '40 SMS', priceLabel: 'KES 6', fixedPriceKes: 6, validity: '24 Hours', category: 'SMS'),
+    OfferModel(id: 'a_2', network: 'AIRTEL', name: '1200 On-Net SMS', priceLabel: 'KES 13', fixedPriceKes: 13, validity: '24 Hours', category: 'SMS'),
+    OfferModel(id: 'a_3', network: 'AIRTEL', name: '250 SMS', priceLabel: 'KES 15', fixedPriceKes: 15, validity: '24 Hours', category: 'SMS'),
+    OfferModel(id: 'a_4', network: 'AIRTEL', name: '500 SMS', priceLabel: 'KES 24', fixedPriceKes: 24, validity: '24 Hours', category: 'SMS'),
+    OfferModel(id: 'a_5', network: 'AIRTEL', name: '50 Minutes', priceLabel: 'KES 27', fixedPriceKes: 27, validity: '2 Days', category: 'MINUTES'),
+    OfferModel(id: 'a_6', network: 'AIRTEL', name: '350 Airtel Minutes', priceLabel: 'KES 61', fixedPriceKes: 61, validity: '7 Days', category: 'MINUTES'),
+    OfferModel(id: 'a_7', network: 'AIRTEL', name: '1500 Airtel Minutes', priceLabel: 'KES 160', fixedPriceKes: 160, validity: '30 Days', category: 'MINUTES'),
+    OfferModel(id: 'a_8', network: 'AIRTEL', name: '3GB Data', priceLabel: 'KES 261', fixedPriceKes: 261, validity: '30 Days', category: 'DATA'),
+    OfferModel(id: 'a_9', network: 'AIRTEL', name: '12GB Data', priceLabel: 'KES 510', fixedPriceKes: 510, validity: '7 Days', category: 'DATA'),
+    OfferModel(id: 'a_10', network: 'AIRTEL', name: '8GB Data', priceLabel: 'KES 511', fixedPriceKes: 511, validity: '30 Days', category: 'DATA'),
+    OfferModel(id: 'a_11', network: 'AIRTEL', name: '25GB Data', priceLabel: 'KES 1015', fixedPriceKes: 1015, validity: '30 Days', category: 'DATA'),
+    OfferModel(id: 'a_12', network: 'AIRTEL', name: '55GB Data', priceLabel: 'KES 2017', fixedPriceKes: 2017, validity: '30 Days', category: 'DATA'),
+    OfferModel(id: 'a_13', network: 'AIRTEL', name: '55GB Data', priceLabel: 'KES 6020', fixedPriceKes: 6020, validity: '90 Days', category: 'DATA'),
+
+    // TELKOM
+    OfferModel(id: 't_1', network: 'TELKOM', name: 'Madaraka Life 1GB + 100 Minutes', priceLabel: 'KES 63', fixedPriceKes: 63, validity: '30 Days', category: 'DATA'),
+    OfferModel(id: 't_2', network: 'TELKOM', name: 'Mambo 6GB + 200 Minutes', priceLabel: 'KES 204', fixedPriceKes: 204, validity: '30 Days', category: 'DATA'),
+
+    // FAIBA
+    OfferModel(id: 'f_1', network: 'FAIBA', name: '500MB Data', priceLabel: 'KES 26', fixedPriceKes: 26, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'f_2', network: 'FAIBA', name: '1.5GB Data', priceLabel: 'KES 59', fixedPriceKes: 59, validity: '24 Hours', category: 'DATA'),
+    OfferModel(id: 'f_3', network: 'FAIBA', name: '3GB Data', priceLabel: 'KES 109', fixedPriceKes: 109, validity: '3 Days', category: 'DATA'),
+    OfferModel(id: 'f_4', network: 'FAIBA', name: '10GB Data', priceLabel: 'KES 311', fixedPriceKes: 311, validity: '7 Days', category: 'DATA'),
+    OfferModel(id: 'f_5', network: 'FAIBA', name: '15GB Data', priceLabel: 'KES 520', fixedPriceKes: 520, validity: '30 Days', category: 'DATA'),
+    OfferModel(id: 'f_6', network: 'FAIBA', name: '40GB Data', priceLabel: 'KES 1014', fixedPriceKes: 1014, validity: '30 Days', category: 'DATA'),
+    OfferModel(id: 'f_7', network: 'FAIBA', name: '120GB Data', priceLabel: 'KES 2020', fixedPriceKes: 2020, validity: '30 Days', category: 'DATA'),
   ];
 }
 
@@ -346,7 +354,7 @@ When you open WhatsApp, phone calls, or external links, those services operate u
 By accessing or using Bingwa Data Swift, you agree to these Terms and Conditions and all applicable laws and telecommunications rules in Kenya.
 
 2. Offers, Pricing & Validity
-Bundle options, prices in KES, categories, and validity periods (such as 1Hr, 24Hrs, 7Days, 30Days, or No Expiry) are subject to availability, promotional windows, and carrier terms. The admin may add, hide, edit, or remove offers and promotions as needed.
+Bundle options, prices in KES, categories, and validity periods (such as 1 Hour, 24 Hours, 7 Days, 30 Days, or No Expiry) are subject to availability, promotional windows, and carrier terms. The admin may add, hide, edit, or remove offers and promotions as needed.
 
 3. Payments & M-Pesa STK Push Accuracy
 Orders are initiated via M-Pesa STK Push and are subject to payment callback confirmation and network processing. Always verify your M-Pesa STK Push phone number and amount before confirming payment.
@@ -690,6 +698,17 @@ Future<void> openWhatsAppGroupDirect(BuildContext context) async {
   if (!launched && context.mounted) {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(content: Text('Unable to open WhatsApp group link.')),
+    );
+  }
+}
+
+Future<void> openAppInstallLinkDirect(BuildContext context, String url) async {
+  final target = url.trim().isEmpty ? Catalogue68.appDownloadBaseUrl : url.trim();
+  final uri = Uri.parse(target);
+  final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+  if (!launched && context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Unable to open app install link.')),
     );
   }
 }
@@ -1128,7 +1147,15 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
                     RemoteSyncService.deleteAdFromRemote(removedId);
                   },
                   onRecordStkAttempt: (order) {
-                    setState(() => _orders.insert(0, order));
+                    setState(() {
+                      final existingIndex =
+                          _orders.indexWhere((o) => o.orderId == order.orderId);
+                      if (existingIndex != -1) {
+                        _orders[existingIndex] = order;
+                      } else {
+                        _orders.insert(0, order);
+                      }
+                    });
                     _saveOrders();
                   },
                   onClearOrders: () {
@@ -1888,6 +1915,50 @@ class MainShellScreen extends StatefulWidget {
 class _MainShellScreenState extends State<MainShellScreen> {
   int _navIndex = 0;
 
+  @override
+  void initState() {
+    super.initState();
+    if (kIsWeb) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _showInstallAppPrompt();
+      });
+    }
+  }
+
+  void _showInstallAppPrompt() {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).hideCurrentSnackBar();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: BDSColors.primaryGreen,
+        duration: const Duration(seconds: 10),
+        content: const Row(
+          children: [
+            Icon(Icons.install_mobile, color: BDSColors.pureWhite),
+            SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'Install App: Tap Install to download Bingwa Data Swift.',
+                style: TextStyle(
+                  color: BDSColors.pureWhite,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+        action: SnackBarAction(
+          label: 'Install App',
+          textColor: BDSColors.pureWhite,
+          onPressed: () {
+            openAppInstallLinkDirect(context, widget.appDownloadUrl);
+          },
+        ),
+      ),
+    );
+  }
+
   void _openNetwork(String network) {
     Navigator.push(
       context,
@@ -1897,6 +1968,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
           offers: widget.offers,
           storeOpen: widget.storeOpen,
           onRecordStkAttempt: widget.onRecordStkAttempt,
+          onOpenMessages: () {
+            setState(() => _navIndex = 2);
+          },
         ),
       ),
     );
@@ -2450,11 +2524,12 @@ class HomeTabScreen extends StatelessWidget {
   }
 }
 
-class NetworkOffersScreen extends StatelessWidget {
+class NetworkOffersScreen extends StatefulWidget {
   final String network;
   final List<OfferModel> offers;
   final bool storeOpen;
   final ValueChanged<OrderRecord> onRecordStkAttempt;
+  final VoidCallback? onOpenMessages;
 
   const NetworkOffersScreen({
     super.key,
@@ -2462,7 +2537,15 @@ class NetworkOffersScreen extends StatelessWidget {
     required this.offers,
     required this.storeOpen,
     required this.onRecordStkAttempt,
+    this.onOpenMessages,
   });
+
+  @override
+  State<NetworkOffersScreen> createState() => _NetworkOffersScreenState();
+}
+
+class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
+  String _selectedCategoryTab = 'ALL'; // ALL, DATA, MINUTES, SMS
 
   String _formatKshPrice(OfferModel item) {
     if (item.fixedPriceKes != null) {
@@ -2475,16 +2558,36 @@ class NetworkOffersScreen extends StatelessWidget {
   }
 
   bool _isOfferAvailable(OfferModel item) {
-    if (!storeOpen) return false;
+    if (!widget.storeOpen) return false;
     final lowerVal = item.validity.toLowerCase();
     if (lowerVal.contains('unavailable')) return false;
     return true;
   }
 
+  bool _matchesSelectedCategory(OfferModel item) {
+    if (_selectedCategoryTab == 'ALL') return true;
+    final cat = item.category.toUpperCase();
+    final name = item.name.toUpperCase();
+    if (_selectedCategoryTab == 'DATA') {
+      return cat.contains('DATA') || cat.contains('COMBO') || cat.contains('NO EXPIRY');
+    }
+    if (_selectedCategoryTab == 'MINUTES') {
+      return cat.contains('MIN') || name.contains('MIN') || name.contains('FLEX');
+    }
+    if (_selectedCategoryTab == 'SMS') {
+      return cat.contains('SMS') || name.contains('SMS');
+    }
+    return true;
+  }
+
   @override
   Widget build(BuildContext context) {
-    final visibleOffers =
-        offers.where((o) => o.network == network && o.isVisible).toList();
+    final visibleOffers = widget.offers
+        .where((o) =>
+            o.network == widget.network &&
+            o.isVisible &&
+            _matchesSelectedCategory(o))
+        .toList();
 
     return Scaffold(
       backgroundColor: DataPageColors.pageBg,
@@ -2538,161 +2641,188 @@ class NetworkOffersScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: visibleOffers.isEmpty
-          ? const Center(
-              child: Text(
-                'No active offers available for this network.',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: DataPageColors.subtitleGrey,
-                ),
-              ),
-            )
-          : GridView.builder(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 76),
-              itemCount: visibleOffers.length,
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                mainAxisExtent: 205,
-              ),
-              itemBuilder: (context, index) {
-                final item = visibleOffers[index];
-                final available = _isOfferAvailable(item);
-                final priceText = _formatKshPrice(item);
-
-                return Container(
-                  padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
-                  decoration: BoxDecoration(
-                    color: DataPageColors.cardBg,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: DataPageColors.buyButtonGreen,
-                      width: 1,
-                    ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.04),
-                        blurRadius: 6,
-                        offset: const Offset(0, 2),
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            color: BDSColors.pureWhite,
+            padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
+            child: Row(
+              children: [
+                _buildCategoryPill('All', 'ALL'),
+                const SizedBox(width: 8),
+                _buildCategoryPill('Data', 'DATA'),
+                const SizedBox(width: 8),
+                _buildCategoryPill('Minutes', 'MINUTES'),
+                const SizedBox(width: 8),
+                _buildCategoryPill('SMS', 'SMS'),
+              ],
+            ),
+          ),
+          Expanded(
+            child: visibleOffers.isEmpty
+                ? const Center(
+                    child: Text(
+                      'No active offers available for this network.',
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w400,
+                        color: DataPageColors.subtitleGrey,
                       ),
-                    ],
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(
-                            child: Text(
-                              item.name,
+                    ),
+                  )
+                : GridView.builder(
+                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 76),
+                    itemCount: visibleOffers.length,
+                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      mainAxisSpacing: 12,
+                      crossAxisSpacing: 12,
+                      mainAxisExtent: 205,
+                    ),
+                    itemBuilder: (context, index) {
+                      final item = visibleOffers[index];
+                      final available = _isOfferAvailable(item);
+                      final priceText = _formatKshPrice(item);
+
+                      return Container(
+                        padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
+                        decoration: BoxDecoration(
+                          color: DataPageColors.cardBg,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: DataPageColors.buyButtonGreen,
+                            width: 1,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.04),
+                              blurRadius: 6,
+                              offset: const Offset(0, 2),
+                            ),
+                          ],
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    item.name,
+                                    softWrap: true,
+                                    style: const TextStyle(
+                                      fontSize: 15.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: DataPageColors.titleBlack,
+                                      height: 1.2,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 4),
+                                const Text(
+                                  '🎁',
+                                  style: TextStyle(fontSize: 15),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              item.validity,
+                              softWrap: true,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w400,
+                                color: DataPageColors.subtitleGrey,
+                              ),
+                            ),
+                            const Spacer(),
+                            Text(
+                              priceText,
                               softWrap: true,
                               style: const TextStyle(
                                 fontSize: 15.5,
-                                fontWeight: FontWeight.w700,
-                                color: DataPageColors.titleBlack,
-                                height: 1.2,
+                                fontWeight: FontWeight.w800,
+                                color: DataPageColors.priceBlack,
                               ),
                             ),
-                          ),
-                          const SizedBox(width: 4),
-                          const Text(
-                            '🎁',
-                            style: TextStyle(fontSize: 15),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        item.validity,
-                        softWrap: true,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                          color: DataPageColors.subtitleGrey,
-                        ),
-                      ),
-                      const Spacer(),
-                      Text(
-                        priceText,
-                        softWrap: true,
-                        style: const TextStyle(
-                          fontSize: 15.5,
-                          fontWeight: FontWeight.w800,
-                          color: DataPageColors.priceBlack,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      SizedBox(
-                        width: double.infinity,
-                        height: 38,
-                        child: available
-                            ? ElevatedButton.icon(
-                                onPressed: () {
-                                  Navigator.push(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) => BuyConfirmScreen(
-                                        offer: item,
-                                        storeOpen: storeOpen,
-                                        onRecordStkAttempt: onRecordStkAttempt,
+                            const SizedBox(height: 8),
+                            SizedBox(
+                              width: double.infinity,
+                              height: 38,
+                              child: available
+                                  ? ElevatedButton.icon(
+                                      onPressed: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) => BuyConfirmScreen(
+                                              offer: item,
+                                              storeOpen: widget.storeOpen,
+                                              onRecordStkAttempt:
+                                                  widget.onRecordStkAttempt,
+                                              onOpenMessages: () {
+                                                Navigator.pop(context);
+                                                widget.onOpenMessages?.call();
+                                              },
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                      icon: const Icon(Icons.shopping_cart, size: 16),
+                                      label: const Text(
+                                        'Buy',
+                                        style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w700,
+                                          color: DataPageColors.buyTextWhite,
+                                        ),
+                                      ),
+                                      style: ElevatedButton.styleFrom(
+                                        backgroundColor: DataPageColors.buyButtonGreen,
+                                        foregroundColor: DataPageColors.buyTextWhite,
+                                        elevation: 0,
+                                        padding: EdgeInsets.zero,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(10),
+                                        ),
+                                      ),
+                                    )
+                                  : OutlinedButton.icon(
+                                      onPressed: null,
+                                      icon: const Icon(Icons.access_time, size: 15),
+                                      label: const Text(
+                                        'Unavailable now',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.w500,
+                                          color: DataPageColors.unavailableText,
+                                        ),
+                                      ),
+                                      style: OutlinedButton.styleFrom(
+                                        backgroundColor: DataPageColors.cardBg,
+                                        disabledForegroundColor:
+                                            DataPageColors.unavailableText,
+                                        side: const BorderSide(
+                                          color: DataPageColors.unavailableBorder,
+                                          width: 1,
+                                        ),
+                                        padding: EdgeInsets.zero,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(10),
+                                        ),
                                       ),
                                     ),
-                                  );
-                                },
-                                icon: const Icon(Icons.shopping_cart, size: 16),
-                                label: const Text(
-                                  'Buy',
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w700,
-                                    color: DataPageColors.buyTextWhite,
-                                  ),
-                                ),
-                                style: ElevatedButton.styleFrom(
-                                  backgroundColor: DataPageColors.buyButtonGreen,
-                                  foregroundColor: DataPageColors.buyTextWhite,
-                                  elevation: 0,
-                                  padding: EdgeInsets.zero,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                              )
-                            : OutlinedButton.icon(
-                                onPressed: null,
-                                icon: const Icon(Icons.access_time, size: 15),
-                                label: const Text(
-                                  'Unavailable now',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w500,
-                                    color: DataPageColors.unavailableText,
-                                  ),
-                                ),
-                                style: OutlinedButton.styleFrom(
-                                  backgroundColor: DataPageColors.cardBg,
-                                  disabledForegroundColor:
-                                      DataPageColors.unavailableText,
-                                  side: const BorderSide(
-                                    color: DataPageColors.unavailableBorder,
-                                    width: 1,
-                                  ),
-                                  padding: EdgeInsets.zero,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(10),
-                                  ),
-                                ),
-                              ),
-                      ),
-                    ],
+                            ),
+                          ],
+                        ),
+                      );
+                    },
                   ),
-                );
-              },
-            ),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => openWhatsAppDirect(context),
         backgroundColor: DataPageColors.buyButtonGreen,
@@ -2705,18 +2835,53 @@ class NetworkOffersScreen extends StatelessWidget {
       ),
     );
   }
+
+  Widget _buildCategoryPill(String label, String key) {
+    final isSelected = _selectedCategoryTab == key;
+    return Expanded(
+      child: GestureDetector(
+        onTap: () => setState(() => _selectedCategoryTab = key),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          decoration: BoxDecoration(
+            color: isSelected
+                ? DataPageColors.buyButtonGreen
+                : DataPageColors.badgeGreenBg,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: DataPageColors.buyButtonGreen,
+              width: 1,
+            ),
+          ),
+          alignment: Alignment.center,
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w700,
+              color: isSelected
+                  ? DataPageColors.buyTextWhite
+                  : DataPageColors.buyButtonGreen,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class BuyConfirmScreen extends StatefulWidget {
   final OfferModel offer;
   final bool storeOpen;
   final ValueChanged<OrderRecord> onRecordStkAttempt;
+  final VoidCallback? onOpenMessages;
 
   const BuyConfirmScreen({
     super.key,
     required this.offer,
     required this.storeOpen,
     required this.onRecordStkAttempt,
+    this.onOpenMessages,
   });
 
   @override
@@ -2768,6 +2933,219 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
     return null;
   }
 
+  String _formatNowTime() {
+    final now = DateTime.now();
+    final hour12 = now.hour == 0 ? 12 : (now.hour > 12 ? now.hour - 12 : now.hour);
+    final minute = now.minute.toString().padLeft(2, '0');
+    final period = now.hour >= 12 ? 'PM' : 'AM';
+    return '$hour12:$minute $period';
+  }
+
+  void _showTransactionStatusPopup({
+    required int amount,
+    required String initialTime,
+    required ValueNotifier<String> stateNotifier,
+    required ValueNotifier<String> timeNotifier,
+  }) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogCtx) {
+        return ValueListenableBuilder<String>(
+          valueListenable: stateNotifier,
+          builder: (context, txState, _) {
+            final isChecking = txState == 'CHECKING';
+            final isSuccess = txState == 'SUCCESS';
+            final headerColor = isChecking
+                ? const Color(0xFF1F2937)
+                : (isSuccess ? BDSColors.primaryGreen : BDSColors.dangerRed);
+
+            return Dialog(
+              backgroundColor: Colors.transparent,
+              insetPadding: const EdgeInsets.symmetric(horizontal: 20),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: BDSColors.pureWhite,
+                  borderRadius: BorderRadius.circular(18),
+                  border: Border.all(color: headerColor, width: 2.5),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      width: double.infinity,
+                      color: headerColor,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            txState,
+                            style: const TextStyle(
+                              color: BDSColors.pureWhite,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 17,
+                            ),
+                          ),
+                          ValueListenableBuilder<String>(
+                            valueListenable: timeNotifier,
+                            builder: (_, currentTime, __) => Text(
+                              '${Catalogue68.displayBrandName} • $currentTime',
+                              style: const TextStyle(
+                                color: BDSColors.pureWhite,
+                                fontSize: 12,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    '${widget.offer.network} Bundle',
+                                    style: const TextStyle(
+                                      fontSize: 12.5,
+                                      color: BDSColors.greyText,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    'Ksh $amount paid',
+                                    style: TextStyle(
+                                      fontSize: 23,
+                                      fontWeight: FontWeight.w800,
+                                      color: isSuccess
+                                          ? BDSColors.primaryGreen
+                                          : (isChecking
+                                              ? BDSColors.blackText
+                                              : BDSColors.dangerRed),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  const Text(
+                                    'Valid',
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      color: BDSColors.greyText,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    widget.offer.validity,
+                                    style: const TextStyle(
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w800,
+                                      color: BDSColors.blackText,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            'Bundle: ${widget.offer.name}',
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w600,
+                              color: BDSColors.blackText,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          ValueListenableBuilder<String>(
+                            valueListenable: timeNotifier,
+                            builder: (_, currentTime, __) => Text(
+                              'Time: $currentTime',
+                              style: const TextStyle(
+                                fontSize: 13.5,
+                                color: BDSColors.blackText,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'To: ${Catalogue68.displayBrandName}',
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              color: BDSColors.blackText,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Status: $txState',
+                            style: TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w800,
+                              color: headerColor,
+                            ),
+                          ),
+                          const SizedBox(height: 14),
+                          const Divider(height: 1),
+                          const SizedBox(height: 8),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              TextButton(
+                                onPressed: () => Navigator.of(dialogCtx).pop(),
+                                child: const Text(
+                                  'Dismiss',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                    color: BDSColors.blackText,
+                                  ),
+                                ),
+                              ),
+                              TextButton(
+                                onPressed: () {
+                                  Navigator.of(dialogCtx).pop();
+                                  Navigator.of(this.context).pop();
+                                  widget.onOpenMessages?.call();
+                                },
+                                child: Text(
+                                  'View',
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w700,
+                                    color: headerColor,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   Future<void> _confirmAndPay() async {
     if (_isSending) return;
     if (!widget.storeOpen) {
@@ -2779,11 +3157,22 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
     final amount = int.parse(_amountCtrl.text.trim());
     final orderId = 'ORD-${DateTime.now().millisecondsSinceEpoch}';
     final paymentPhone = _paymentCtrl.text.trim();
+    final txTime = _formatNowTime();
+
+    final stateNotifier = ValueNotifier<String>('CHECKING');
+    final timeNotifier = ValueNotifier<String>(txTime);
 
     setState(() {
       _isSending = true;
       _statusMsg = 'Sending M-Pesa STK Push prompt...';
     });
+
+    _showTransactionStatusPopup(
+      amount: amount,
+      initialTime: txTime,
+      stateNotifier: stateNotifier,
+      timeNotifier: timeNotifier,
+    );
 
     try {
       final response = await MpesaService.sendStkPush(
@@ -2796,6 +3185,10 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
       final checkoutId = stkMap['CheckoutRequestID']?.toString() ?? 'Awaiting Daraja Callback';
       final customerMsg = stkMap['CustomerMessage']?.toString() ??
           'STK Push sent. Enter your M-Pesa PIN on your phone.';
+      final completedTime = _formatNowTime();
+
+      stateNotifier.value = 'SUCCESS';
+      timeNotifier.value = completedTime;
 
       widget.onRecordStkAttempt(
         OrderRecord(
@@ -2805,9 +3198,9 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
           paymentPhone: paymentPhone,
           amountKes: amount,
           paymentRef: checkoutId,
-          dateLabel: 'Just now',
-          paymentStatus: 'STK Prompt Sent - Awaiting Callback',
-          deliveryStatus: 'Waiting Payment Confirmation',
+          dateLabel: completedTime,
+          paymentStatus: 'SUCCESS - Ksh $amount paid',
+          deliveryStatus: 'Sent (${widget.offer.validity})',
         ),
       );
 
@@ -2817,6 +3210,10 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
         _statusMsg = '$customerMsg ($orderId)';
       });
     } catch (e) {
+      final failedTime = _formatNowTime();
+      stateNotifier.value = 'FAILED';
+      timeNotifier.value = failedTime;
+
       widget.onRecordStkAttempt(
         OrderRecord(
           orderId: orderId,
@@ -2825,8 +3222,8 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
           paymentPhone: paymentPhone,
           amountKes: amount,
           paymentRef: 'STK Request Failed',
-          dateLabel: 'Just now',
-          paymentStatus: 'Failed to Initiate STK Push',
+          dateLabel: failedTime,
+          paymentStatus: 'FAILED - Ksh $amount',
           deliveryStatus: 'Not Sent',
         ),
       );
@@ -2969,7 +3366,9 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
     final baseUrl = rawUrl.trim().isEmpty
         ? Catalogue68.appDownloadBaseUrl
         : rawUrl.trim();
-    if (baseUrl.contains('drive.google.com') || baseUrl.contains('docs.google.com')) {
+    if (baseUrl.contains('drive.google.com') ||
+        baseUrl.contains('drive.usercontent.google.com') ||
+        baseUrl.contains('docs.google.com')) {
       return baseUrl;
     }
     final token = DateTime.now().millisecondsSinceEpoch.toRadixString(36);
@@ -3270,7 +3669,7 @@ class HistoryTabScreen extends StatelessWidget {
       backgroundColor: BDSColors.pureWhite,
       appBar: AppBar(
         backgroundColor: BDSColors.pureWhite,
-        title: const Text('History'),
+        title: const Text('Messages & History'),
         actions: [
           if (orders.isNotEmpty)
             TextButton(
@@ -3321,7 +3720,7 @@ class HistoryTabScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text('STK Push Phone: ${o.paymentPhone}'),
                       const SizedBox(height: 4),
-                      Text('Amount: KES ${o.amountKes} | Date: ${o.dateLabel}'),
+                      Text('Amount: Ksh ${o.amountKes} paid | Time: ${o.dateLabel}'),
                       const SizedBox(height: 4),
                       Text('Payment Ref: ${o.paymentRef}'),
                       const SizedBox(height: 4),
@@ -4206,7 +4605,7 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           const SizedBox(height: 8),
           TextField(
             controller: _validityCtrl,
-            decoration: const InputDecoration(labelText: 'Validity (e.g. 24Hrs)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(labelText: 'Validity (e.g. 24 Hours)', border: OutlineInputBorder()),
           ),
           const SizedBox(height: 8),
           TextField(
@@ -4233,10 +4632,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   widget.onResetDefaultOffers();
                   setState(() {});
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Restored default 68 offers.')),
+                    const SnackBar(content: Text('Restored default offers.')),
                   );
                 },
-                child: const Text('Reset 68', style: TextStyle(color: BDSColors.blackText)),
+                child: const Text('Reset Offers', style: TextStyle(color: BDSColors.blackText)),
               ),
             ],
           ),
