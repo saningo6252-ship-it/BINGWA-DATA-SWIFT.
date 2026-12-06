@@ -59,15 +59,17 @@
       width: 72px;
       height: 72px;
       border-radius: 18px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      font-size: 24px;
+      overflow: hidden;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(10, 102, 194, 0.25);
+      box-shadow: 0 6px 16px rgba(10, 102, 194, 0.2);
+      background: #0b6e28;
+    }
+
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .app-title {
@@ -186,14 +188,16 @@
       width: 40px;
       height: 40px;
       border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--accent));
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
       flex-shrink: 0;
+      background: #0b6e28;
+    }
+
+    .banner-mini-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .banner-text {
@@ -229,7 +233,9 @@
   <main class="container">
     <section class="card">
       <div class="app-header">
-        <div class="app-icon">BD</div>
+        <div class="app-icon">
+          <img src="icon.png" alt="Bingwa Data Swift Icon" />
+        </div>
         <div>
           <h1 class="app-title">Bingwa Data Swift</h1>
           <p class="app-subtitle">Fast &amp; Affordable Data Bundles</p>
@@ -249,7 +255,7 @@
         download="app-release.apk"
         rel="noopener noreferrer"
       >
-        Install app button
+        Install app
       </a>
 
       <div class="features">
@@ -269,7 +275,9 @@
 
   <div class="bottom-banner" role="region" aria-label="App install banner">
     <div class="banner-info">
-      <div class="banner-mini-icon">BD</div>
+      <div class="banner-mini-icon">
+        <img src="icon.png" alt="Bingwa Data Swift Icon" />
+      </div>
       <div class="banner-text">
         <div class="banner-title">Bingwa Data Swift</div>
         <div class="banner-sub">Tap Install to download APK</div>
@@ -299,7 +307,7 @@
       });
     }
 
-    handleInstallClick(mainBtn, "inakuja...", "Install app button");
+    handleInstallClick(mainBtn, "inakuja...", "Install app");
     handleInstallClick(bannerBtn, "inakuja...", "Install");
   </script>
 </body>
