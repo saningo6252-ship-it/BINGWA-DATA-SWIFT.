@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -48,6 +47,42 @@ class BDSColors {
   static const Color dangerRed = Color(0xFFB91C1C);
   static const Color amberBg = Color(0xFFFEF3C7);
   static const Color amberText = Color(0xFFB45309);
+}
+
+class NetworkBrandTheme {
+  final Color primary;
+  final Color softBg;
+
+  const NetworkBrandTheme({
+    required this.primary,
+    required this.softBg,
+  });
+
+  static NetworkBrandTheme forNetwork(String network) {
+    switch (network.toUpperCase()) {
+      case 'AIRTEL':
+        return const NetworkBrandTheme(
+          primary: Color(0xFFDC2626),
+          softBg: Color(0xFFFEF2F2),
+        );
+      case 'TELKOM':
+        return const NetworkBrandTheme(
+          primary: Color(0xFF0284C7),
+          softBg: Color(0xFFF0F9FF),
+        );
+      case 'FAIBA':
+        return const NetworkBrandTheme(
+          primary: Color(0xFFF59E0B),
+          softBg: Color(0xFFFFFBEB),
+        );
+      case 'SAFARICOM':
+      default:
+        return const NetworkBrandTheme(
+          primary: Color(0xFF008000),
+          softBg: Color(0xFFE6F4E6),
+        );
+    }
+  }
 }
 
 class DataPageColors {
@@ -625,11 +660,6 @@ Future<String?> pickImageFromGallery(BuildContext context) async {
     if (picked == null) return null;
     return picked.path;
   } catch (_) {
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Unable to open gallery on this device.')),
-      );
-    }
     return null;
   }
 }
@@ -641,11 +671,6 @@ Future<String?> pickVideoFromGallery(BuildContext context) async {
     if (picked == null) return null;
     return picked.path;
   } catch (_) {
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Unable to open video gallery on this device.')),
-      );
-    }
     return null;
   }
 }
@@ -674,43 +699,17 @@ Future<void> openWhatsAppDirect(BuildContext context) async {
   final digits = Catalogue68.whatsappPhone.replaceAll(RegExp(r'\D'), '');
   final international = digits.startsWith('0') ? '254${digits.substring(1)}' : digits;
   final uri = Uri.parse('https://wa.me/$international');
-  final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-  if (!launched && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Unable to open WhatsApp on this device.')),
-    );
-  }
+  await launchUrl(uri, mode: LaunchMode.externalApplication);
 }
 
 Future<void> openCallDirect(BuildContext context) async {
   final uri = Uri(scheme: 'tel', path: Catalogue68.callPhone);
-  final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-  if (!launched && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Unable to open phone dialer on this device.')),
-    );
-  }
+  await launchUrl(uri, mode: LaunchMode.externalApplication);
 }
 
 Future<void> openWhatsAppGroupDirect(BuildContext context) async {
   final uri = Uri.parse(Catalogue68.whatsappGroupUrl);
-  final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-  if (!launched && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Unable to open WhatsApp group link.')),
-    );
-  }
-}
-
-Future<void> openAppInstallLinkDirect(BuildContext context, String url) async {
-  final target = url.trim().isEmpty ? Catalogue68.appDownloadBaseUrl : url.trim();
-  final uri = Uri.parse(target);
-  final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-  if (!launched && context.mounted) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Unable to open app install link.')),
-    );
-  }
+  await launchUrl(uri, mode: LaunchMode.externalApplication);
 }
 
 class BingwaDataSwiftApp extends StatefulWidget {
@@ -1173,7 +1172,7 @@ class SplashScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: BDSColors.splashGreen,
+      backgroundColor: BDSColors.pureWhite,
       body: Stack(
         children: [
           Positioned(
@@ -1183,7 +1182,7 @@ class SplashScreen extends StatelessWidget {
               width: 210,
               height: 210,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.12),
+                color: BDSColors.primaryGreen.withOpacity(0.12),
                 shape: BoxShape.circle,
               ),
             ),
@@ -1195,7 +1194,7 @@ class SplashScreen extends StatelessWidget {
               width: 240,
               height: 240,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.12),
+                color: BDSColors.primaryGreen.withOpacity(0.12),
                 shape: BoxShape.circle,
               ),
             ),
@@ -1212,7 +1211,7 @@ class SplashScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.w700,
-                      color: BDSColors.pureWhite,
+                      color: BDSColors.primaryGreen,
                     ),
                   ),
                   SizedBox(height: 12),
@@ -1222,7 +1221,7 @@ class SplashScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
-                      color: BDSColors.pureWhite,
+                      color: BDSColors.blackText,
                     ),
                   ),
                   SizedBox(height: 8),
@@ -1232,7 +1231,7 @@ class SplashScreen extends StatelessWidget {
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.normal,
-                      color: BDSColors.pureWhite,
+                      color: BDSColors.greyText,
                     ),
                   ),
                 ],
@@ -1301,9 +1300,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
     final path = await pickImageFromGallery(context);
     if (path != null && mounted) {
       setState(() => _selectedPhotoPath = path);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profile picture selected from gallery.')),
-      );
     }
   }
 
@@ -1330,9 +1326,6 @@ class _RegistrationPageState extends State<RegistrationPage> {
         _sendingOtp = false;
         _otpSent = true;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('OTP sent to $email. Check inbox or spam.')),
-      );
     } on AuthException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -1643,9 +1636,6 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
         _sendingReset = false;
         _resetLinkSent = true;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('OTP sent to $targetEmail.')),
-      );
     } on AuthException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -1915,50 +1905,6 @@ class MainShellScreen extends StatefulWidget {
 class _MainShellScreenState extends State<MainShellScreen> {
   int _navIndex = 0;
 
-  @override
-  void initState() {
-    super.initState();
-    if (kIsWeb) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        _showInstallAppPrompt();
-      });
-    }
-  }
-
-  void _showInstallAppPrompt() {
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).hideCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        behavior: SnackBarBehavior.floating,
-        backgroundColor: BDSColors.primaryGreen,
-        duration: const Duration(seconds: 10),
-        content: const Row(
-          children: [
-            Icon(Icons.install_mobile, color: BDSColors.pureWhite),
-            SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                'Install App: Tap Install to download Bingwa Data Swift.',
-                style: TextStyle(
-                  color: BDSColors.pureWhite,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ),
-          ],
-        ),
-        action: SnackBarAction(
-          label: 'Install App',
-          textColor: BDSColors.pureWhite,
-          onPressed: () {
-            openAppInstallLinkDirect(context, widget.appDownloadUrl);
-          },
-        ),
-      ),
-    );
-  }
-
   void _openNetwork(String network) {
     Navigator.push(
       context,
@@ -2105,9 +2051,16 @@ class HomeTabScreen extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: BDSColors.primaryGreen,
+        color: BDSColors.pureWhite,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: BDSColors.primaryGreen),
+        border: Border.all(color: BDSColors.primaryGreen, width: 1.5),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
       ),
       child: Row(
         children: [
@@ -2115,9 +2068,9 @@ class HomeTabScreen extends StatelessWidget {
             width: 56,
             height: 56,
             decoration: BoxDecoration(
-              color: BDSColors.pureWhite,
+              color: BDSColors.softGreenBg,
               shape: BoxShape.circle,
-              border: Border.all(color: BDSColors.pureWhite, width: 1.5),
+              border: Border.all(color: BDSColors.primaryGreen, width: 1.5),
             ),
             child: hasImage
                 ? ClipOval(
@@ -2146,7 +2099,7 @@ class HomeTabScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,
-                    color: BDSColors.pureWhite,
+                    color: BDSColors.blackText,
                   ),
                 ),
                 const SizedBox(height: 3),
@@ -2157,7 +2110,7 @@ class HomeTabScreen extends StatelessWidget {
                   style: const TextStyle(
                     fontSize: 12.5,
                     fontWeight: FontWeight.w400,
-                    color: BDSColors.pureWhite,
+                    color: BDSColors.greyText,
                   ),
                 ),
               ],
@@ -2167,8 +2120,9 @@ class HomeTabScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
             decoration: BoxDecoration(
-              color: BDSColors.pureWhite,
+              color: BDSColors.softGreenBg,
               borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: BDSColors.primaryGreen, width: 1.2),
             ),
             child: const Column(
               mainAxisSize: MainAxisSize.min,
@@ -2582,6 +2536,7 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final brand = NetworkBrandTheme.forNetwork(widget.network);
     final visibleOffers = widget.offers
         .where((o) =>
             o.network == widget.network &&
@@ -2598,17 +2553,17 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
         leading: Padding(
           padding: const EdgeInsets.only(left: 10),
           child: CircleAvatar(
-            backgroundColor: DataPageColors.badgeGreenBg,
+            backgroundColor: brand.softBg,
             child: IconButton(
-              icon: const Icon(Icons.arrow_back, color: DataPageColors.buyButtonGreen),
+              icon: Icon(Icons.arrow_back, color: brand.primary),
               onPressed: () => Navigator.pop(context),
             ),
           ),
         ),
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            const Text(
               Catalogue68.displayBrandName,
               style: TextStyle(
                 fontSize: 18,
@@ -2617,12 +2572,12 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
               ),
             ),
             Text(
-              Catalogue68.brandSubline,
+              '${widget.network} · ${Catalogue68.brandSubline}',
               style: TextStyle(
                 fontSize: 12,
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
                 fontStyle: FontStyle.italic,
-                color: DataPageColors.buyButtonGreen,
+                color: brand.primary,
               ),
             ),
           ],
@@ -2633,9 +2588,9 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
             child: Badge(
               label: Text('${visibleOffers.length}'),
               backgroundColor: const Color(0xFFEF4444),
-              child: const CircleAvatar(
-                backgroundColor: DataPageColors.badgeGreenBg,
-                child: Icon(Icons.shopping_cart, color: DataPageColors.buyButtonGreen, size: 20),
+              child: CircleAvatar(
+                backgroundColor: brand.softBg,
+                child: Icon(Icons.shopping_cart, color: brand.primary, size: 20),
               ),
             ),
           ),
@@ -2649,13 +2604,13 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
             padding: const EdgeInsets.fromLTRB(12, 8, 12, 10),
             child: Row(
               children: [
-                _buildCategoryPill('All', 'ALL'),
+                _buildCategoryPill('All', 'ALL', brand),
                 const SizedBox(width: 8),
-                _buildCategoryPill('Data', 'DATA'),
+                _buildCategoryPill('Data', 'DATA', brand),
                 const SizedBox(width: 8),
-                _buildCategoryPill('Minutes', 'MINUTES'),
+                _buildCategoryPill('Minutes', 'MINUTES', brand),
                 const SizedBox(width: 8),
-                _buildCategoryPill('SMS', 'SMS'),
+                _buildCategoryPill('SMS', 'SMS', brand),
               ],
             ),
           ),
@@ -2691,8 +2646,8 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
                           color: DataPageColors.cardBg,
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(
-                            color: DataPageColors.buyButtonGreen,
-                            width: 1,
+                            color: brand.primary,
+                            width: 1.2,
                           ),
                           boxShadow: [
                             BoxShadow(
@@ -2780,7 +2735,7 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
                                         ),
                                       ),
                                       style: ElevatedButton.styleFrom(
-                                        backgroundColor: DataPageColors.buyButtonGreen,
+                                        backgroundColor: brand.primary,
                                         foregroundColor: DataPageColors.buyTextWhite,
                                         elevation: 0,
                                         padding: EdgeInsets.zero,
@@ -2825,7 +2780,7 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => openWhatsAppDirect(context),
-        backgroundColor: DataPageColors.buyButtonGreen,
+        backgroundColor: brand.primary,
         foregroundColor: DataPageColors.buyTextWhite,
         icon: const Icon(Icons.chat_bubble_outline),
         label: const Text(
@@ -2836,7 +2791,7 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
     );
   }
 
-  Widget _buildCategoryPill(String label, String key) {
+  Widget _buildCategoryPill(String label, String key, NetworkBrandTheme brand) {
     final isSelected = _selectedCategoryTab == key;
     return Expanded(
       child: GestureDetector(
@@ -2844,12 +2799,10 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
-            color: isSelected
-                ? DataPageColors.buyButtonGreen
-                : DataPageColors.badgeGreenBg,
+            color: isSelected ? brand.primary : brand.softBg,
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: DataPageColors.buyButtonGreen,
+              color: brand.primary,
               width: 1,
             ),
           ),
@@ -2859,9 +2812,7 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
             style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w700,
-              color: isSelected
-                  ? DataPageColors.buyTextWhite
-                  : DataPageColors.buyButtonGreen,
+              color: isSelected ? DataPageColors.buyTextWhite : brand.primary,
             ),
           ),
         ),
@@ -2941,211 +2892,6 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
     return '$hour12:$minute $period';
   }
 
-  void _showTransactionStatusPopup({
-    required int amount,
-    required String initialTime,
-    required ValueNotifier<String> stateNotifier,
-    required ValueNotifier<String> timeNotifier,
-  }) {
-    showDialog(
-      context: context,
-      barrierDismissible: false,
-      builder: (dialogCtx) {
-        return ValueListenableBuilder<String>(
-          valueListenable: stateNotifier,
-          builder: (context, txState, _) {
-            final isChecking = txState == 'CHECKING';
-            final isSuccess = txState == 'SUCCESS';
-            final headerColor = isChecking
-                ? const Color(0xFF1F2937)
-                : (isSuccess ? BDSColors.primaryGreen : BDSColors.dangerRed);
-
-            return Dialog(
-              backgroundColor: Colors.transparent,
-              insetPadding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: BDSColors.pureWhite,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: headerColor, width: 2.5),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: double.infinity,
-                      color: headerColor,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Text(
-                            txState,
-                            style: const TextStyle(
-                              color: BDSColors.pureWhite,
-                              fontWeight: FontWeight.w800,
-                              fontSize: 17,
-                            ),
-                          ),
-                          ValueListenableBuilder<String>(
-                            valueListenable: timeNotifier,
-                            builder: (_, currentTime, __) => Text(
-                              '${Catalogue68.displayBrandName} • $currentTime',
-                              style: const TextStyle(
-                                color: BDSColors.pureWhite,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '${widget.offer.network} Bundle',
-                                    style: const TextStyle(
-                                      fontSize: 12.5,
-                                      color: BDSColors.greyText,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    'Ksh $amount paid',
-                                    style: TextStyle(
-                                      fontSize: 23,
-                                      fontWeight: FontWeight.w800,
-                                      color: isSuccess
-                                          ? BDSColors.primaryGreen
-                                          : (isChecking
-                                              ? BDSColors.blackText
-                                              : BDSColors.dangerRed),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  const Text(
-                                    'Valid',
-                                    style: TextStyle(
-                                      fontSize: 12.5,
-                                      color: BDSColors.greyText,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text(
-                                    widget.offer.validity,
-                                    style: const TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w800,
-                                      color: BDSColors.blackText,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            'Bundle: ${widget.offer.name}',
-                            style: const TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w600,
-                              color: BDSColors.blackText,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          ValueListenableBuilder<String>(
-                            valueListenable: timeNotifier,
-                            builder: (_, currentTime, __) => Text(
-                              'Time: $currentTime',
-                              style: const TextStyle(
-                                fontSize: 13.5,
-                                color: BDSColors.blackText,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            'To: ${Catalogue68.displayBrandName}',
-                            style: const TextStyle(
-                              fontSize: 13.5,
-                              color: BDSColors.blackText,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            'Status: $txState',
-                            style: TextStyle(
-                              fontSize: 13.5,
-                              fontWeight: FontWeight.w800,
-                              color: headerColor,
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          const Divider(height: 1),
-                          const SizedBox(height: 8),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              TextButton(
-                                onPressed: () => Navigator.of(dialogCtx).pop(),
-                                child: const Text(
-                                  'Dismiss',
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
-                                    color: BDSColors.blackText,
-                                  ),
-                                ),
-                              ),
-                              TextButton(
-                                onPressed: () {
-                                  Navigator.of(dialogCtx).pop();
-                                  Navigator.of(this.context).pop();
-                                  widget.onOpenMessages?.call();
-                                },
-                                child: Text(
-                                  'View',
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w700,
-                                    color: headerColor,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      },
-    );
-  }
-
   Future<void> _confirmAndPay() async {
     if (_isSending) return;
     if (!widget.storeOpen) {
@@ -3157,22 +2903,11 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
     final amount = int.parse(_amountCtrl.text.trim());
     final orderId = 'ORD-${DateTime.now().millisecondsSinceEpoch}';
     final paymentPhone = _paymentCtrl.text.trim();
-    final txTime = _formatNowTime();
-
-    final stateNotifier = ValueNotifier<String>('CHECKING');
-    final timeNotifier = ValueNotifier<String>(txTime);
 
     setState(() {
       _isSending = true;
-      _statusMsg = 'Sending M-Pesa STK Push prompt...';
+      _statusMsg = 'CHECKING: Sending M-Pesa STK Push prompt...';
     });
-
-    _showTransactionStatusPopup(
-      amount: amount,
-      initialTime: txTime,
-      stateNotifier: stateNotifier,
-      timeNotifier: timeNotifier,
-    );
 
     try {
       final response = await MpesaService.sendStkPush(
@@ -3186,9 +2921,6 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
       final customerMsg = stkMap['CustomerMessage']?.toString() ??
           'STK Push sent. Enter your M-Pesa PIN on your phone.';
       final completedTime = _formatNowTime();
-
-      stateNotifier.value = 'SUCCESS';
-      timeNotifier.value = completedTime;
 
       widget.onRecordStkAttempt(
         OrderRecord(
@@ -3207,12 +2939,10 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
       if (!mounted) return;
       setState(() {
         _isSending = false;
-        _statusMsg = '$customerMsg ($orderId)';
+        _statusMsg = 'SUCCESS: Ksh $amount paid ($customerMsg • $orderId)';
       });
     } catch (e) {
       final failedTime = _formatNowTime();
-      stateNotifier.value = 'FAILED';
-      timeNotifier.value = failedTime;
 
       widget.onRecordStkAttempt(
         OrderRecord(
@@ -3231,18 +2961,20 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
       if (!mounted) return;
       setState(() {
         _isSending = false;
-        _statusMsg = 'Error: ${e.toString().replaceFirst('Exception: ', '')}';
+        _statusMsg = 'FAILED: ${e.toString().replaceFirst('Exception: ', '')}';
       });
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final brand = NetworkBrandTheme.forNetwork(widget.offer.network);
+
     return Scaffold(
       backgroundColor: BDSColors.pureWhite,
       appBar: AppBar(
         backgroundColor: BDSColors.pureWhite,
-        title: const Text('Buy / Confirm'),
+        title: Text('Buy / Confirm · ${widget.offer.network}'),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
@@ -3257,7 +2989,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                 decoration: BoxDecoration(
                   color: BDSColors.pureWhite,
                   borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: DataPageColors.buyButtonGreen),
+                  border: Border.all(color: brand.primary, width: 1.5),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -3302,7 +3034,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                 child: ElevatedButton(
                   onPressed: _isSending ? null : _confirmAndPay,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: DataPageColors.buyButtonGreen,
+                    backgroundColor: brand.primary,
                     foregroundColor: DataPageColors.buyTextWhite,
                   ),
                   child: Text(_isSending ? 'Sending STK Push...' : 'Confirm & Pay'),
@@ -3314,8 +3046,9 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                   width: double.infinity,
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: DataPageColors.badgeGreenBg,
+                    color: brand.softBg,
                     borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: brand.primary),
                   ),
                   child: Text(
                     _statusMsg,
@@ -3380,16 +3113,10 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
     setState(() {
       _generatedLink = _resolveDownloadLink(widget.appDownloadUrl);
     });
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('App download link ready.')),
-    );
   }
 
   void _copyLink() {
     Clipboard.setData(ClipboardData(text: _generatedLink));
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('App download link copied.')),
-    );
   }
 
   Widget _stepRow(String numText, String desc) {
@@ -4075,9 +3802,6 @@ class AccountScreen extends StatelessWidget {
                   final pickedPath = await pickImageFromGallery(context);
                   if (pickedPath != null && context.mounted) {
                     onUpdateProfilePhoto(pickedPath);
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('Profile picture updated from gallery.')),
-                    );
                   }
                 },
                 child: const Text('Change Photo', style: TextStyle(color: BDSColors.blackText)),
@@ -4106,9 +3830,6 @@ class AccountScreen extends StatelessWidget {
                 onPressed: () {
                   if (pinCtrl.text.trim().length == 4) {
                     onUpdatePin(pinCtrl.text.trim());
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('PIN updated successfully.')),
-                    );
                   }
                 },
                 child: const Text('Save'),
@@ -4250,24 +3971,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     final text = data?.text?.trim() ?? '';
     if (text.isNotEmpty && mounted) {
       setState(() => _downloadLinkCtrl.text = text);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pasted link from clipboard.')),
-      );
     }
   }
 
   void _saveAndBroadcastDownloadLink() {
     final link = _downloadLinkCtrl.text.trim();
     if (!link.startsWith('http://') && !link.startsWith('https://')) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter a valid link starting with https://')),
-      );
       return;
     }
     widget.onUpdateDownloadUrl(link);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Download link updated & synced to all users.')),
-    );
   }
 
   Future<void> _pickPromoMedia() async {
@@ -4307,9 +4019,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     _priceCtrl.clear();
     _validityCtrl.clear();
     setState(() {});
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('New offer added and synced.')),
-    );
   }
 
   void _showEditOfferDialog(OfferModel offer) {
@@ -4387,9 +4096,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 widget.onEditOffer(updated);
                 Navigator.pop(ctx);
                 setState(() {});
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Offer updated and synced.')),
-                );
               },
               child: const Text('Save Changes'),
             ),
@@ -4631,9 +4337,6 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 onPressed: () {
                   widget.onResetDefaultOffers();
                   setState(() {});
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Restored default offers.')),
-                  );
                 },
                 child: const Text('Reset Offers', style: TextStyle(color: BDSColors.blackText)),
               ),
