@@ -17,39 +17,23 @@ jobs:
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
-          java-version: '17'
+          distribution: temurin
+          java-version: "17"
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          channel: 'stable'
+          channel: stable
+          cache: true
 
       - name: Install dependencies
         run: flutter pub get
 
-      - name: Ensure Android project exists
-        run: |
-          if [ ! -f "android/app/src/main/AndroidManifest.xml" ]; then
-            flutter create --platforms=android .
-          fi
-
-      - name: Configure AndroidManifest.xml cleanly
-        run: |
-          python3 -c 'import xml.etree.ElementTree as ET; from pathlib import Path; p = Path("android/app/src/main/AndroidManifest.xml"); ns = "http://schemas.android.com/apk/res/android"; ET.register_namespace("android", ns); tree = ET.parse(p); root = tree.getroot(); perm_attr = f"{{{ns}}}name"; has_net = any(e.tag == "uses-permission" and e.attrib.get(perm_attr) == "android.permission.INTERNET" for e in root.findall("uses-permission")); (root.insert(0, ET.Element("uses-permission", {perm_attr: "android.permission.INTERNET"})) if not has_net else None); app = root.find("application"); (app.set(f"{{{ns}}}label", "Bingwa Data Swift"), app.set(f"{{{ns}}}usesCleartextTraffic", "true")) if app is not None else None; tree.write(p, encoding="utf-8", xml_declaration=True)'
-
-      - name: Prevent lint crash during release build
-        run: |
-          python3 -c 'from pathlib import Path; f = Path("android/app/build.gradle"); txt = f.read_text(encoding="utf-8") if f.exists() else ""; block = "\n    lint {\n        checkReleaseBuilds false\n        abortOnError false\n    }\n"; (f.write_text(txt.replace("android {", "android {" + block, 1), encoding="utf-8") if f.exists() and "checkReleaseBuilds false" not in txt and "android {" in txt else None)'
-
-      - name: Generate app launcher icons
-        run: dart run flutter_launcher_icons
-
       - name: Build Android APK
-        run: flutter build apk --release
+        run: flutter build apk --release --no-tree-shake-icons -x lintVitalAnalyzeRelease
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: bingwa-data-swift-release-apk
+          name: app-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
