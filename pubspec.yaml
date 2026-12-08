@@ -1,4 +1,4 @@
-name: bingwa_data_swift
+name: bingwa_dat
 description: Bingwa Data Swift mobile application.
 publish_to: 'none'
 version: 1.0.0+1
@@ -9,14 +9,25 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  image_picker: ^1.1.2
-  shared_preferences: ^2.3.2
   supabase_flutter: ^2.15.4
+  shared_preferences: ^2.3.2
+  image_picker: ^1.1.2
   url_launcher: ^6.3.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_lints: ^4.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "IMG-20261208-WA1908.jpg"
+  adaptive_icon_background: "#020B24"
+  adaptive_icon_foreground: "IMG-20261208-WA1908.jpg"
 
 flutter:
   uses-material-design: true
+  assets:
+    - IMG-20261208-WA1908.jpg
