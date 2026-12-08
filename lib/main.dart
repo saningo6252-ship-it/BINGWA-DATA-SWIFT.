@@ -255,7 +255,7 @@ class AdItem {
   final String title;
   final String subtitle;
   final int iconCodePoint;
-  final String mediaType; // 'ad' | 'image' | 'video'
+  final String mediaType;
   final String? mediaPath;
 
   const AdItem({
@@ -362,7 +362,6 @@ class Catalogue68 {
       'https://drive.usercontent.google.com/download?id=1JvbJbUdBNg-1LeMrQ-fD58ze6YAinugH&export=download&confirm=t';
 
   static const List<OfferModel> initialOffers = [
-    // SAFARICOM DATA
     OfferModel(id: 'saf_d_1', network: 'SAFARICOM', name: '10MB + 7 SMS', priceLabel: 'KES 6', fixedPriceKes: 6, validity: '24 Hours', category: 'DATA'),
     OfferModel(id: 'saf_d_2', network: 'SAFARICOM', name: '60MB + 15 SMS', priceLabel: 'KES 12', fixedPriceKes: 12, validity: '24 Hours', category: 'DATA'),
     OfferModel(id: 'saf_d_3', network: 'SAFARICOM', name: '250 MB', priceLabel: 'KES 20', fixedPriceKes: 20, validity: '24 Hours', category: 'DATA'),
@@ -384,8 +383,6 @@ class Catalogue68 {
     OfferModel(id: 'saf_d_19', network: 'SAFARICOM', name: '7GB Data', priceLabel: 'KES 505', fixedPriceKes: 505, validity: '7 Days', category: 'DATA'),
     OfferModel(id: 'saf_d_20', network: 'SAFARICOM', name: '21GB Data', priceLabel: 'KES 1,005', fixedPriceKes: 1005, validity: '30 Days', category: 'DATA'),
     OfferModel(id: 'saf_d_21', network: 'SAFARICOM', name: '8GB + 400 Minutes', priceLabel: 'KES 1,020', fixedPriceKes: 1020, validity: '30 Days', category: 'DATA'),
-
-    // SAFARICOM MINUTES
     OfferModel(id: 'saf_m_1', network: 'SAFARICOM', name: '45 Minutes', priceLabel: 'KES 22', fixedPriceKes: 22, validity: '3 Hours', category: 'MINUTES'),
     OfferModel(id: 'saf_m_2', network: 'SAFARICOM', name: '350 Flex', priceLabel: 'KES 24', fixedPriceKes: 24, validity: 'Till Midnight', category: 'MINUTES'),
     OfferModel(id: 'saf_m_3', network: 'SAFARICOM', name: '20 Minutes', priceLabel: 'KES 26', fixedPriceKes: 26, validity: '24 Hours', category: 'MINUTES'),
@@ -402,15 +399,11 @@ class Catalogue68 {
     OfferModel(id: 'saf_m_14', network: 'SAFARICOM', name: '1000 Minutes + 1000 SMS', priceLabel: 'KES 1,100', fixedPriceKes: 1100, validity: '30 Days', category: 'MINUTES'),
     OfferModel(id: 'saf_m_15', network: 'SAFARICOM', name: '2200 Minutes + 2000 SMS', priceLabel: 'KES 2,100', fixedPriceKes: 2100, validity: '30 Days', category: 'MINUTES'),
     OfferModel(id: 'saf_m_16', network: 'SAFARICOM', name: '4000 Minutes + 4000 SMS', priceLabel: 'KES 3,110', fixedPriceKes: 3110, validity: '30 Days', category: 'MINUTES'),
-
-    // SAFARICOM SMS
     OfferModel(id: 'saf_s_1', network: 'SAFARICOM', name: '20 SMS', priceLabel: 'KES 5', fixedPriceKes: 5, validity: '24 Hours', category: 'SMS'),
     OfferModel(id: 'saf_s_2', network: 'SAFARICOM', name: '200 SMS', priceLabel: 'KES 11', fixedPriceKes: 11, validity: '24 Hours', category: 'SMS'),
     OfferModel(id: 'saf_s_3', network: 'SAFARICOM', name: '1000 SMS', priceLabel: 'KES 32', fixedPriceKes: 32, validity: '7 Days', category: 'SMS'),
     OfferModel(id: 'saf_s_4', network: 'SAFARICOM', name: '1500 SMS', priceLabel: 'KES 103', fixedPriceKes: 103, validity: '30 Days', category: 'SMS'),
     OfferModel(id: 'saf_s_5', network: 'SAFARICOM', name: '3500 SMS', priceLabel: 'KES 210', fixedPriceKes: 210, validity: '30 Days', category: 'SMS'),
-
-    // AIRTEL
     OfferModel(id: 'a_1', network: 'AIRTEL', name: '40 SMS', priceLabel: 'KES 6', fixedPriceKes: 6, validity: '24 Hours', category: 'SMS'),
     OfferModel(id: 'a_2', network: 'AIRTEL', name: '1200 On-Net SMS', priceLabel: 'KES 13', fixedPriceKes: 13, validity: '24 Hours', category: 'SMS'),
     OfferModel(id: 'a_3', network: 'AIRTEL', name: '250 SMS', priceLabel: 'KES 15', fixedPriceKes: 15, validity: '24 Hours', category: 'SMS'),
@@ -424,12 +417,8 @@ class Catalogue68 {
     OfferModel(id: 'a_11', network: 'AIRTEL', name: '25GB Data', priceLabel: 'KES 1015', fixedPriceKes: 1015, validity: '30 Days', category: 'DATA'),
     OfferModel(id: 'a_12', network: 'AIRTEL', name: '55GB Data', priceLabel: 'KES 2017', fixedPriceKes: 2017, validity: '30 Days', category: 'DATA'),
     OfferModel(id: 'a_13', network: 'AIRTEL', name: '55GB Data', priceLabel: 'KES 6020', fixedPriceKes: 6020, validity: '90 Days', category: 'DATA'),
-
-    // TELKOM
     OfferModel(id: 't_1', network: 'TELKOM', name: 'Madaraka Life 1GB + 100 Minutes', priceLabel: 'KES 63', fixedPriceKes: 63, validity: '30 Days', category: 'DATA'),
     OfferModel(id: 't_2', network: 'TELKOM', name: 'Mambo 6GB + 200 Minutes', priceLabel: 'KES 204', fixedPriceKes: 204, validity: '30 Days', category: 'DATA'),
-
-    // FAIBA
     OfferModel(id: 'f_1', network: 'FAIBA', name: '500MB Data', priceLabel: 'KES 26', fixedPriceKes: 26, validity: '24 Hours', category: 'DATA'),
     OfferModel(id: 'f_2', network: 'FAIBA', name: '1.5GB Data', priceLabel: 'KES 59', fixedPriceKes: 59, validity: '24 Hours', category: 'DATA'),
     OfferModel(id: 'f_3', network: 'FAIBA', name: '3GB Data', priceLabel: 'KES 109', fixedPriceKes: 109, validity: '3 Days', category: 'DATA'),
@@ -731,8 +720,7 @@ Future<String?> pickImageFromGallery(BuildContext context) async {
       source: ImageSource.gallery,
       imageQuality: 90,
     );
-    if (picked == null) return null;
-    return picked.path;
+    return picked?.path;
   } catch (_) {
     return null;
   }
@@ -742,8 +730,7 @@ Future<String?> pickVideoFromGallery(BuildContext context) async {
   try {
     final picker = ImagePicker();
     final XFile? picked = await picker.pickVideo(source: ImageSource.gallery);
-    if (picked == null) return null;
-    return picked.path;
+    return picked?.path;
   } catch (_) {
     return null;
   }
@@ -2522,7 +2509,7 @@ class NetworkOffersScreen extends StatefulWidget {
 }
 
 class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
-  String _selectedCategoryTab = 'ALL'; // ALL, DATA, MINUTES, SMS
+  String _selectedCategoryTab = 'ALL';
 
   String _formatKshPrice(OfferModel item) {
     if (item.fixedPriceKes != null) {
