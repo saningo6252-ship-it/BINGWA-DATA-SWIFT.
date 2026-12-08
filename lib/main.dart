@@ -13,7 +13,6 @@ import 'mpesa_service.dart';
 const String kSupabaseUrl = 'https://fjorzgowplrsfohozlhd.supabase.co';
 const String kSupabasePublishableKey =
     'sb_publishable_cNCrYuy6BDDTYC2j4gYSYw_P6cnWVVK';
-const String kAppLogoAsset = 'assets/logo.jpg';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -174,11 +173,10 @@ class OfferModel {
             'offer_${DateTime.now().millisecondsSinceEpoch}',
         network: json['network'] as String? ?? 'SAFARICOM',
         name: json['name'] as String? ?? 'Offer',
-        priceLabel: (json['price_label'] ?? json['priceLabel']) as String? ??
-            'KES 10',
-        fixedPriceKes:
-            ((json['fixed_price_kes'] ?? json['fixedPriceKes']) as num?)
-                ?.toInt(),
+        priceLabel:
+            (json['price_label'] ?? json['priceLabel']) as String? ?? 'KES 10',
+        fixedPriceKes: ((json['fixed_price_kes'] ?? json['fixedPriceKes']) as num?)
+            ?.toInt(),
         minKes: ((json['min_kes'] ?? json['minKes']) as num?)?.toInt(),
         maxKes: ((json['max_kes'] ?? json['maxKes']) as num?)?.toInt(),
         validity: json['validity'] as String? ?? '24Hrs',
@@ -222,15 +220,15 @@ class AdItem {
       };
 
   factory AdItem.fromJson(Map<String, dynamic> json) => AdItem(
-        id: json['id'] as String? ?? 'ad_${DateTime.now().millisecondsSinceEpoch}',
+        id: json['id'] as String? ??
+            'ad_${DateTime.now().millisecondsSinceEpoch}',
         title: json['title'] as String? ?? 'Promotion',
         subtitle: json['subtitle'] as String? ?? '',
         iconCodePoint:
             ((json['icon_code_point'] ?? json['iconCodePoint']) as num?)
                     ?.toInt() ??
                 0xe0e8,
-        mediaType:
-            (json['media_type'] ?? json['mediaType']) as String? ?? 'ad',
+        mediaType: (json['media_type'] ?? json['mediaType']) as String? ?? 'ad',
         mediaPath: (json['media_path'] ?? json['mediaPath']) as String?,
       );
 }
@@ -288,6 +286,7 @@ class Catalogue68 {
   static const String displayBrandName = 'Bingwa Data Swift';
   static const String brandSubline = 'Fast · Reliable · Affordable';
   static const String tagline = 'Bundles and airtime that keep you connected.';
+  static const String promoBannerImage = 'assets/images/promo_banner.jpg';
   static const String whatsappPhone = '0794363801';
   static const String callPhone = '0794363801';
   static const String adminEmail = 'Saningo6252@gmail.com';
@@ -685,46 +684,15 @@ Future<String?> pickVideoFromGallery(BuildContext context) async {
   }
 }
 
-Widget buildBrandLogoWidget({
-  required double size,
-  double radius = 14,
-  BoxFit fit = BoxFit.cover,
-}) {
-  return ClipRRect(
-    borderRadius: BorderRadius.circular(radius),
-    child: Image.asset(
-      kAppLogoAsset,
-      width: size,
-      height: size,
-      fit: fit,
-      errorBuilder: (_, __, ___) => Container(
-        width: size,
-        height: size,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: BDSColors.softGreenBg,
-          borderRadius: BorderRadius.circular(radius),
-          border: Border.all(color: BDSColors.primaryGreen, width: 1.5),
-        ),
-        child: const Text(
-          'BDS',
-          style: TextStyle(
-            color: BDSColors.blackText,
-            fontWeight: FontWeight.w800,
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
 Widget buildAvatarWidget({
   required String? imagePath,
   required double radius,
   Color bgColor = BDSColors.softGreenBg,
   Color iconColor = BDSColors.blackText,
 }) {
-  if (imagePath != null && imagePath.isNotEmpty && File(imagePath).existsSync()) {
+  if (imagePath != null &&
+      imagePath.isNotEmpty &&
+      File(imagePath).existsSync()) {
     return CircleAvatar(
       radius: radius,
       backgroundColor: bgColor,
@@ -795,8 +763,8 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
   List<AdItem> _ads = [
     const AdItem(
       id: 'ad_1',
-      title: 'Fast Data & Minutes A...',
-      subtitle: 'Instant M-Pesa STK Push checkout with clear bundle details.',
+      title: 'Tunauza Data, Minutes & Airtime',
+      subtitle: 'Pata bundles za bei nafuu papo hapo kwa M-Pesa STK Push.',
       iconCodePoint: 0xe0e8,
       mediaType: 'ad',
     ),
@@ -961,9 +929,8 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
   }
 
   Future<void> _saveDownloadUrl(String url, {bool syncRemote = true}) async {
-    final cleanUrl = url.trim().isEmpty
-        ? Catalogue68.appDownloadBaseUrl
-        : url.trim();
+    final cleanUrl =
+        url.trim().isEmpty ? Catalogue68.appDownloadBaseUrl : url.trim();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_kAppDownloadUrlKey, cleanUrl);
     if (syncRemote) {
@@ -1197,8 +1164,8 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
                   },
                   onRecordStkAttempt: (order) {
                     setState(() {
-                      final existingIndex =
-                          _orders.indexWhere((o) => o.orderId == order.orderId);
+                      final existingIndex = _orders
+                          .indexWhere((o) => o.orderId == order.orderId);
                       if (existingIndex != -1) {
                         _orders[existingIndex] = order;
                       } else {
@@ -1223,74 +1190,44 @@ class SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: BDSColors.pureWhite,
-      body: Stack(
-        children: [
-          Positioned(
-            top: -70,
-            right: -50,
-            child: Container(
-              width: 210,
-              height: 210,
-              decoration: BoxDecoration(
-                color: BDSColors.primaryGreen.withOpacity(0.12),
-                shape: BoxShape.circle,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: const [
+              Text(
+                'Welcome!',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.w700,
+                  color: BDSColors.primaryGreen,
+                ),
               ),
-            ),
-          ),
-          Positioned(
-            bottom: -80,
-            left: -60,
-            child: Container(
-              width: 240,
-              height: 240,
-              decoration: BoxDecoration(
-                color: BDSColors.primaryGreen.withOpacity(0.12),
-                shape: BoxShape.circle,
+              SizedBox(height: 12),
+              Text(
+                'Welcome to ${Catalogue68.appName}',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: BDSColors.blackText,
+                ),
               ),
-            ),
-          ),
-          Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  buildBrandLogoWidget(size: 112, radius: 24),
-                  const SizedBox(height: 18),
-                  const Text(
-                    'Welcome!',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.w700,
-                      color: BDSColors.primaryGreen,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  const Text(
-                    'Welcome to ${Catalogue68.appName}',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: BDSColors.blackText,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    Catalogue68.tagline,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.normal,
-                      color: BDSColors.greyText,
-                    ),
-                  ),
-                ],
+              SizedBox(height: 8),
+              Text(
+                Catalogue68.tagline,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.normal,
+                  color: BDSColors.greyText,
+                ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -1408,8 +1345,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
       return;
     }
     if (!_otpSent) {
-      setState(
-          () => _error = 'Tap Send OTP first and enter the code sent to your email.');
+      setState(() =>
+          _error = 'Tap Send OTP first and enter the code sent to your email.');
       return;
     }
     if (otp.length < 4) {
@@ -1586,9 +1523,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     child: ElevatedButton(
                       onPressed: _verifying ? null : _registerAccount,
                       child: Text(
-                        _verifying
-                            ? 'Verifying...'
-                            : 'Register & Confirm Email',
+                        _verifying ? 'Verifying...' : 'Register & Confirm Email',
                       ),
                     ),
                   ),
@@ -1849,8 +1784,7 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
                             Text(
                               _error,
                               textAlign: TextAlign.center,
-                              style:
-                                  const TextStyle(color: BDSColors.dangerRed),
+                              style: const TextStyle(color: BDSColors.dangerRed),
                             ),
                           ],
                           const SizedBox(height: 14),
@@ -1879,8 +1813,7 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
                               _forgotPinMode
                                   ? 'Back to PIN Login'
                                   : 'Forgot PIN?',
-                              style:
-                                  const TextStyle(color: BDSColors.blackText),
+                              style: const TextStyle(color: BDSColors.blackText),
                             ),
                           ),
                         ],
@@ -2062,9 +1995,10 @@ class _MainShellScreenState extends State<MainShellScreen> {
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _navIndex,
         type: BottomNavigationBarType.fixed,
-        backgroundColor: const Color(0xFF0B0E11),
+        backgroundColor: BDSColors.pureWhite,
         selectedItemColor: BDSColors.primaryGreen,
-        unselectedItemColor: BDSColors.pureWhite,
+        unselectedItemColor: BDSColors.greyText,
+        elevation: 8,
         onTap: (idx) => setState(() => _navIndex = idx),
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
@@ -2099,122 +2033,122 @@ class HomeTabScreen extends StatelessWidget {
   });
 
   Widget _buildPromoBanner(BuildContext context) {
-    final primaryAd = ads.isNotEmpty
-        ? ads.first
-        : const AdItem(
-            id: 'ad_default',
-            title: 'Fast Data & Minutes A...',
-            subtitle:
-                'Instant M-Pesa STK Push checkout with clear bundle details.',
-            iconCodePoint: 0xe0e8,
-            mediaType: 'ad',
-          );
-
-    final hasImage = primaryAd.mediaType == 'image' &&
-        primaryAd.mediaPath != null &&
-        primaryAd.mediaPath!.isNotEmpty &&
-        File(primaryAd.mediaPath!).existsSync();
+    final customAd = ads.isNotEmpty ? ads.first : null;
+    final hasCustomFile = customAd != null &&
+        customAd.mediaType == 'image' &&
+        customAd.mediaPath != null &&
+        customAd.mediaPath!.isNotEmpty &&
+        File(customAd.mediaPath!).existsSync();
 
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.all(14),
+      clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: BDSColors.pureWhite,
+        gradient: const LinearGradient(
+          colors: [
+            Color(0xFFE9F9EF),
+            Color(0xFFD2F4DF),
+          ],
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+        ),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: BDSColors.primaryGreen, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 10,
+            offset: const Offset(0, 3),
           ),
         ],
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Container(
-            width: 56,
-            height: 56,
-            decoration: BoxDecoration(
-              color: BDSColors.softGreenBg,
-              shape: BoxShape.circle,
-              border: Border.all(color: BDSColors.primaryGreen, width: 1.5),
-            ),
-            child: hasImage
-                ? ClipOval(
-                    child: Image.file(
-                      File(primaryAd.mediaPath!),
-                      fit: BoxFit.cover,
-                    ),
-                  )
-                : Icon(
-                    primaryAd.mediaType == 'video'
-                        ? Icons.play_circle_fill
-                        : Icons.bolt,
-                    color: BDSColors.primaryGreen,
-                    size: 30,
-                  ),
-          ),
-          const SizedBox(width: 12),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  primaryAd.title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w700,
-                    color: BDSColors.blackText,
+            flex: 6,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(14, 12, 8, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: BDSColors.primaryGreen,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Text(
+                      'BINGWA DATA SWIFT',
+                      style: TextStyle(
+                        color: BDSColors.pureWhite,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  primaryAd.subtitle,
-                  maxLines: 3,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w400,
-                    color: BDSColors.greyText,
+                  const SizedBox(height: 6),
+                  Text(
+                    customAd != null && customAd.title.isNotEmpty
+                        ? customAd.title
+                        : 'Tunauza Data, Minutes & Airtime',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w800,
+                      color: BDSColors.blackText,
+                      height: 1.2,
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 4),
+                  Text(
+                    customAd != null && customAd.subtitle.isNotEmpty
+                        ? customAd.subtitle
+                        : 'Pata bundles za bei nafuu papo hapo kwa M-Pesa STK Push.',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w500,
+                      color: Color(0xFF1F2937),
+                      height: 1.25,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
-          const SizedBox(width: 10),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            decoration: BoxDecoration(
-              color: BDSColors.softGreenBg,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: BDSColors.primaryGreen, width: 1.2),
-            ),
-            child: const Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  'STK',
-                  style: TextStyle(
-                    color: BDSColors.primaryGreen,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                Text(
-                  'Push',
-                  style: TextStyle(
-                    color: BDSColors.primaryGreen,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                SizedBox(height: 4),
-                Icon(Icons.check_circle,
-                    color: BDSColors.primaryGreen, size: 18),
-              ],
+          Expanded(
+            flex: 4,
+            child: SizedBox(
+              height: 122,
+              child: hasCustomFile
+                  ? Image.file(
+                      File(customAd.mediaPath!),
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                    )
+                  : Image.asset(
+                      Catalogue68.promoBannerImage,
+                      fit: BoxFit.cover,
+                      alignment: Alignment.topCenter,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          color: BDSColors.primaryGreen.withOpacity(0.12),
+                          child: const Center(
+                            child: Icon(
+                              Icons.sentiment_satisfied_alt_rounded,
+                              color: BDSColors.primaryGreen,
+                              size: 46,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
             ),
           ),
         ],
@@ -2358,7 +2292,26 @@ class HomeTabScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          buildBrandLogoWidget(size: 46, radius: 12),
+                          Container(
+                            width: 46,
+                            height: 46,
+                            decoration: BoxDecoration(
+                              color: BDSColors.pureWhite,
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                  color: BDSColors.primaryGreen, width: 2),
+                            ),
+                            child: const Center(
+                              child: Text(
+                                'BDS',
+                                style: TextStyle(
+                                  color: BDSColors.blackText,
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                          ),
                           const SizedBox(width: 10),
                           const Expanded(
                             child: Column(
@@ -2440,87 +2393,49 @@ class HomeTabScreen extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 28),
-                  Column(
+                  GridView.count(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    crossAxisCount: 2,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                    childAspectRatio: 1.05,
                     children: [
-                      GridView.count(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        crossAxisCount: 2,
-                        mainAxisSpacing: 12,
-                        crossAxisSpacing: 12,
-                        childAspectRatio: 1.05,
-                        children: [
-                          _buildNetworkCard(
-                            company: 'SAFARICOM',
-                            fallbackText: 'Safaricom',
-                            accentColor: BDSColors.primaryGreen,
-                            buttonBgColor: BDSColors.primaryGreen,
-                            buttonFgColor: BDSColors.pureWhite,
-                            fallbackIcon: Icons.cell_tower,
-                            onTap: () => onNetworkTap('SAFARICOM'),
-                          ),
-                          _buildNetworkCard(
-                            company: 'AIRTEL',
-                            fallbackText: 'airtel',
-                            accentColor: const Color(0xFFDC2626),
-                            buttonBgColor: const Color(0xFFDC2626),
-                            buttonFgColor: BDSColors.pureWhite,
-                            fallbackIcon: Icons.signal_cellular_alt,
-                            onTap: () => onNetworkTap('AIRTEL'),
-                          ),
-                          _buildNetworkCard(
-                            company: 'TELKOM',
-                            fallbackText: 'Telkom',
-                            accentColor: const Color(0xFF0284C7),
-                            buttonBgColor: const Color(0xFF0284C7),
-                            buttonFgColor: BDSColors.pureWhite,
-                            fallbackIcon: Icons.network_cell,
-                            onTap: () => onNetworkTap('TELKOM'),
-                          ),
-                          _buildNetworkCard(
-                            company: 'FAIBA',
-                            fallbackText: 'Faiba',
-                            accentColor: const Color(0xFFF59E0B),
-                            buttonBgColor: const Color(0xFFF59E0B),
-                            buttonFgColor: BDSColors.pureWhite,
-                            fallbackIcon: Icons.router,
-                            onTap: () => onNetworkTap('FAIBA'),
-                          ),
-                        ],
+                      _buildNetworkCard(
+                        company: 'SAFARICOM',
+                        fallbackText: 'Safaricom',
+                        accentColor: BDSColors.primaryGreen,
+                        buttonBgColor: BDSColors.primaryGreen,
+                        buttonFgColor: BDSColors.pureWhite,
+                        fallbackIcon: Icons.cell_tower,
+                        onTap: () => onNetworkTap('SAFARICOM'),
                       ),
-                      const SizedBox(height: 22),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 14, vertical: 10),
-                        decoration: BoxDecoration(
-                          color: BDSColors.softGreenBg,
-                          borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: BDSColors.primaryGreen),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Icon(Icons.verified_user,
-                                color: BDSColors.primaryGreen, size: 20),
-                            const Expanded(
-                              child: Text(
-                                'Secure · Instant · Always Connected',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w500,
-                                  color: Color(0xFF111827),
-                                ),
-                              ),
-                            ),
-                            GestureDetector(
-                              onTap: onJumpToSupport,
-                              child: const Icon(Icons.headset_mic,
-                                  color: Color(0xFF111827), size: 20),
-                            ),
-                          ],
-                        ),
+                      _buildNetworkCard(
+                        company: 'AIRTEL',
+                        fallbackText: 'airtel',
+                        accentColor: const Color(0xFFDC2626),
+                        buttonBgColor: const Color(0xFFDC2626),
+                        buttonFgColor: BDSColors.pureWhite,
+                        fallbackIcon: Icons.signal_cellular_alt,
+                        onTap: () => onNetworkTap('AIRTEL'),
+                      ),
+                      _buildNetworkCard(
+                        company: 'TELKOM',
+                        fallbackText: 'Telkom',
+                        accentColor: const Color(0xFF0284C7),
+                        buttonBgColor: const Color(0xFF0284C7),
+                        buttonFgColor: BDSColors.pureWhite,
+                        fallbackIcon: Icons.network_cell,
+                        onTap: () => onNetworkTap('TELKOM'),
+                      ),
+                      _buildNetworkCard(
+                        company: 'FAIBA',
+                        fallbackText: 'Faiba',
+                        accentColor: const Color(0xFFF59E0B),
+                        buttonBgColor: const Color(0xFFF59E0B),
+                        buttonFgColor: BDSColors.pureWhite,
+                        fallbackIcon: Icons.router,
+                        onTap: () => onNetworkTap('FAIBA'),
                       ),
                     ],
                   ),
@@ -2650,8 +2565,8 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
               backgroundColor: const Color(0xFFEF4444),
               child: CircleAvatar(
                 backgroundColor: brand.softBg,
-                child: Icon(Icons.shopping_cart,
-                    color: brand.primary, size: 20),
+                child:
+                    Icon(Icons.shopping_cart, color: brand.primary, size: 20),
               ),
             ),
           ),
@@ -2811,8 +2726,8 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
                                     )
                                   : OutlinedButton.icon(
                                       onPressed: null,
-                                      icon: const Icon(Icons.access_time,
-                                          size: 15),
+                                      icon:
+                                          const Icon(Icons.access_time, size: 15),
                                       label: const Text(
                                         'Unavailable now',
                                         style: TextStyle(
@@ -2859,8 +2774,7 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
     );
   }
 
-  Widget _buildCategoryPill(
-      String label, String key, NetworkBrandTheme brand) {
+  Widget _buildCategoryPill(String label, String key, NetworkBrandTheme brand) {
     final isSelected = _selectedCategoryTab == key;
     return Expanded(
       child: GestureDetector(
@@ -2987,11 +2901,10 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
         orderId: orderId,
       );
 
-      final stkMap = response['stk'] is Map
-          ? response['stk'] as Map
-          : <dynamic, dynamic>{};
-      final checkoutId =
-          stkMap['CheckoutRequestID']?.toString() ?? 'Awaiting Daraja Callback';
+      final stkMap =
+          response['stk'] is Map ? response['stk'] as Map : <dynamic, dynamic>{};
+      final checkoutId = stkMap['CheckoutRequestID']?.toString() ??
+          'Awaiting Daraja Callback';
       final customerMsg = stkMap['CustomerMessage']?.toString() ??
           'STK Push sent. Enter your M-Pesa PIN on your phone.';
       final completedTime = _formatNowTime();
@@ -3013,8 +2926,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
       if (!mounted) return;
       setState(() {
         _isSending = false;
-        _statusMsg =
-            'SUCCESS: Ksh $amount paid ($customerMsg • $orderId)';
+        _statusMsg = 'SUCCESS: Ksh $amount paid ($customerMsg • $orderId)';
       });
     } catch (e) {
       final failedTime = _formatNowTime();
@@ -3115,8 +3027,8 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                     backgroundColor: brand.primary,
                     foregroundColor: DataPageColors.buyTextWhite,
                   ),
-                  child:
-                      Text(_isSending ? 'Sending STK Push...' : 'Confirm & Pay'),
+                  child: Text(
+                      _isSending ? 'Sending STK Push...' : 'Confirm & Pay'),
                 ),
               ),
               if (_statusMsg.isNotEmpty) ...[
@@ -3175,8 +3087,9 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
   }
 
   String _resolveDownloadLink(String rawUrl) {
-    final baseUrl =
-        rawUrl.trim().isEmpty ? Catalogue68.appDownloadBaseUrl : rawUrl.trim();
+    final baseUrl = rawUrl.trim().isEmpty
+        ? Catalogue68.appDownloadBaseUrl
+        : rawUrl.trim();
     if (baseUrl.contains('drive.google.com') ||
         baseUrl.contains('drive.usercontent.google.com') ||
         baseUrl.contains('docs.google.com')) {
@@ -3243,8 +3156,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                 children: [
                   GestureDetector(
                     onTap: widget.onBackHome,
-                    child:
-                        const Icon(Icons.arrow_back, color: BDSColors.pureWhite),
+                    child: const Icon(Icons.arrow_back,
+                        color: BDSColors.pureWhite),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(
@@ -3259,7 +3172,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                   ),
                   GestureDetector(
                     onTap: _copyLink,
-                    child: const Icon(Icons.share, color: BDSColors.pureWhite),
+                    child:
+                        const Icon(Icons.share, color: BDSColors.pureWhite),
                   ),
                 ],
               ),
@@ -3287,7 +3201,19 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            buildBrandLogoWidget(size: 78, radius: 18),
+                            Container(
+                              width: 78,
+                              height: 78,
+                              decoration: BoxDecoration(
+                                color: BDSColors.softGreenBg,
+                                borderRadius: BorderRadius.circular(18),
+                              ),
+                              child: const Icon(
+                                Icons.group,
+                                size: 44,
+                                color: BDSColors.primaryGreen,
+                              ),
+                            ),
                             const SizedBox(width: 10),
                             Container(
                               width: 3,
@@ -3566,8 +3492,8 @@ class SupportTabScreen extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: onBackHome,
-                    child:
-                        const Icon(Icons.arrow_back, color: BDSColors.pureWhite),
+                    child: const Icon(Icons.arrow_back,
+                        color: BDSColors.pureWhite),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(
@@ -3615,8 +3541,8 @@ class SupportTabScreen extends StatelessWidget {
                         const SizedBox(height: 4),
                         const Text(
                           'Need help with an order or bundle request? Reach out directly using the buttons below.',
-                          style: TextStyle(
-                              fontSize: 13, color: Color(0xFF374151)),
+                          style:
+                              TextStyle(fontSize: 13, color: Color(0xFF374151)),
                         ),
                         const SizedBox(height: 16),
                         SizedBox(
@@ -3849,8 +3775,8 @@ class AccountScreen extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Text(
                     body,
-                    style:
-                        const TextStyle(color: BDSColors.greyText, height: 1.55),
+                    style: const TextStyle(
+                        color: BDSColors.greyText, height: 1.55),
                   ),
                 ),
               ),
@@ -3978,8 +3904,7 @@ class AccountScreen extends StatelessWidget {
               icon: const Icon(Icons.admin_panel_settings,
                   color: BDSColors.blackText),
               style: OutlinedButton.styleFrom(
-                side:
-                    const BorderSide(color: BDSColors.primaryGreen, width: 1.4),
+                side: const BorderSide(color: BDSColors.primaryGreen, width: 1.4),
               ),
               label: const Text('Admin Dashboard',
                   style: TextStyle(color: BDSColors.blackText)),
@@ -4311,8 +4236,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           const SizedBox(height: 12),
           SwitchListTile(
-            title: Text(
-                widget.storeOpen ? 'Store Status: Open' : 'Store Status: Closed'),
+            title: Text(widget.storeOpen
+                ? 'Store Status: Open'
+                : 'Store Status: Closed'),
             value: widget.storeOpen,
             activeTrackColor: BDSColors.primaryGreen,
             onChanged: (val) {
@@ -4371,7 +4297,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           TextField(
             controller: _adSubtitleCtrl,
             decoration: const InputDecoration(
-                labelText: 'Ad / Promo Subtitle', border: OutlineInputBorder()),
+                labelText: 'Ad / Promo Subtitle',
+                border: OutlineInputBorder()),
           ),
           const SizedBox(height: 8),
           ElevatedButton(
@@ -4481,8 +4408,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children: ['ALL', 'SAFARICOM', 'AIRTEL', 'TELKOM', 'FAIBA']
-                  .map((net) {
+              children:
+                  ['ALL', 'SAFARICOM', 'AIRTEL', 'TELKOM', 'FAIBA'].map((net) {
                 return Padding(
                   padding: const EdgeInsets.only(right: 6),
                   child: ChoiceChip(
@@ -4520,14 +4447,13 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                         ? Icons.visibility_off
                         : Icons.visibility),
                     onPressed: () {
-                      widget
-                          .onEditOffer(offer.copyWith(isVisible: !offer.isVisible));
+                      widget.onEditOffer(
+                          offer.copyWith(isVisible: !offer.isVisible));
                       setState(() {});
                     },
                   ),
                   IconButton(
-                    icon:
-                        const Icon(Icons.delete, color: BDSColors.dangerRed),
+                    icon: const Icon(Icons.delete, color: BDSColors.dangerRed),
                     onPressed: () => _confirmDelete(offer),
                   ),
                 ],
