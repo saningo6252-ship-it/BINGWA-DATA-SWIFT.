@@ -286,7 +286,7 @@ class Catalogue68 {
   static const String displayBrandName = 'Bingwa Data Swift';
   static const String brandSubline = 'Fast · Reliable · Affordable';
   static const String tagline = 'Bundles and airtime that keep you connected.';
-  static const String promoBannerImage = 'assets/images/promo_banner.jpg';
+  static const String promoBannerImage = 'IMG-20261208-WA1908.jpg';
   static const String whatsappPhone = '0794363801';
   static const String callPhone = '0794363801';
   static const String adminEmail = 'Saningo6252@gmail.com';
