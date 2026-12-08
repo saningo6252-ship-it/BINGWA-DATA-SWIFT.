@@ -47,6 +47,71 @@ class BDSColors {
   static const Color dangerRed = Color(0xFFB91C1C);
   static const Color amberBg = Color(0xFFFEF3C7);
   static const Color amberText = Color(0xFFB45309);
+
+  static ThemeData ultraHdTheme() {
+    return ThemeData(
+      useMaterial3: true,
+      scaffoldBackgroundColor: pureWhite,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: primaryGreen,
+        primary: primaryGreen,
+        surface: pureWhite,
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: primaryGreen,
+          foregroundColor: pureWhite,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        ),
+      ),
+      textTheme: const TextTheme(
+        bodyLarge: TextStyle(fontWeight: FontWeight.normal, color: blackText),
+        bodyMedium: TextStyle(fontWeight: FontWeight.normal, color: blackText),
+        titleMedium: TextStyle(fontWeight: FontWeight.w500, color: blackText),
+      ),
+    );
+  }
+}
+
+class UltraHdCanvas extends StatelessWidget {
+  final Widget child;
+  const UltraHdCanvas({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final dpr = media.devicePixelRatio;
+    final safeTextScale = media.textScaler.scale(1.0).clamp(0.85, 1.25);
+    final cacheMultiplier = dpr >= 3.0 ? dpr : 3.0;
+
+    return MediaQuery(
+      data: media.copyWith(
+        textScaler: TextScaler.linear(safeTextScale),
+      ),
+      child: _UltraHdContext(
+        cacheMultiplier: cacheMultiplier,
+        child: child,
+      ),
+    );
+  }
+}
+
+class _UltraHdContext extends InheritedWidget {
+  final double cacheMultiplier;
+
+  const _UltraHdContext({
+    required this.cacheMultiplier,
+    required super.child,
+  });
+
+  static double of(BuildContext context) {
+    final widget = context.dependOnInheritedWidgetOfExactType<_UltraHdContext>();
+    return widget?.cacheMultiplier ?? 3.0;
+  }
+
+  @override
+  bool updateShouldNotify(_UltraHdContext oldWidget) =>
+      oldWidget.cacheMultiplier != cacheMultiplier;
 }
 
 class NetworkBrandTheme {
@@ -286,7 +351,7 @@ class Catalogue68 {
   static const String displayBrandName = 'Bingwa Data Swift';
   static const String brandSubline = 'Fast · Reliable · Affordable';
   static const String tagline = 'Bundles and airtime that keep you connected.';
-  static const String promoBannerImage = 'IMG-20261208-WA1908.jpg';
+  static const String promoBannerImage = 'app_icon.jpg';
   static const String whatsappPhone = '0794363801';
   static const String callPhone = '0794363801';
   static const String adminEmail = 'Saningo6252@gmail.com';
@@ -664,7 +729,7 @@ Future<String?> pickImageFromGallery(BuildContext context) async {
     final picker = ImagePicker();
     final XFile? picked = await picker.pickImage(
       source: ImageSource.gallery,
-      imageQuality: 85,
+      imageQuality: 90,
     );
     if (picked == null) return null;
     return picked.path;
@@ -1055,30 +1120,9 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: Catalogue68.appName,
-      theme: ThemeData(
-        useMaterial3: true,
-        scaffoldBackgroundColor: BDSColors.pureWhite,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: BDSColors.primaryGreen,
-          primary: BDSColors.primaryGreen,
-          surface: BDSColors.pureWhite,
-        ),
-        elevatedButtonTheme: ElevatedButtonThemeData(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: BDSColors.primaryGreen,
-            foregroundColor: BDSColors.pureWhite,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-          ),
-        ),
-        textTheme: const TextTheme(
-          bodyLarge: TextStyle(
-              fontWeight: FontWeight.normal, color: BDSColors.blackText),
-          bodyMedium: TextStyle(
-              fontWeight: FontWeight.normal, color: BDSColors.blackText),
-          titleMedium: TextStyle(
-              fontWeight: FontWeight.w500, color: BDSColors.blackText),
-        ),
+      theme: BDSColors.ultraHdTheme(),
+      builder: (context, child) => UltraHdCanvas(
+        child: child ?? const SizedBox.shrink(),
       ),
       home: _showSplash
           ? const SplashScreen()
@@ -2033,6 +2077,8 @@ class HomeTabScreen extends StatelessWidget {
   });
 
   Widget _buildPromoBanner(BuildContext context) {
+    final scale = _UltraHdContext.of(context);
+    final bannerPx = (140 * scale).round();
     final customAd = ads.isNotEmpty ? ads.first : null;
     final hasCustomFile = customAd != null &&
         customAd.mediaType == 'image' &&
@@ -2129,11 +2175,17 @@ class HomeTabScreen extends StatelessWidget {
               child: hasCustomFile
                   ? Image.file(
                       File(customAd.mediaPath!),
+                      cacheWidth: bannerPx,
+                      cacheHeight: bannerPx,
+                      filterQuality: FilterQuality.high,
                       fit: BoxFit.cover,
                       alignment: Alignment.topCenter,
                     )
                   : Image.asset(
                       Catalogue68.promoBannerImage,
+                      cacheWidth: bannerPx,
+                      cacheHeight: bannerPx,
+                      filterQuality: FilterQuality.high,
                       fit: BoxFit.cover,
                       alignment: Alignment.topCenter,
                       errorBuilder: (context, error, stackTrace) {
