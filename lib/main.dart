@@ -13,6 +13,7 @@ import 'mpesa_service.dart';
 const String kSupabaseUrl = 'https://fjorzgowplrsfohozlhd.supabase.co';
 const String kSupabasePublishableKey =
     'sb_publishable_cNCrYuy6BDDTYC2j4gYSYw_P6cnWVVK';
+const String kAppLogoAsset = 'assets/logo.jpg';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -169,11 +170,15 @@ class OfferModel {
       };
 
   factory OfferModel.fromJson(Map<String, dynamic> json) => OfferModel(
-        id: json['id'] as String? ?? 'offer_${DateTime.now().millisecondsSinceEpoch}',
+        id: json['id'] as String? ??
+            'offer_${DateTime.now().millisecondsSinceEpoch}',
         network: json['network'] as String? ?? 'SAFARICOM',
         name: json['name'] as String? ?? 'Offer',
-        priceLabel: (json['price_label'] ?? json['priceLabel']) as String? ?? 'KES 10',
-        fixedPriceKes: ((json['fixed_price_kes'] ?? json['fixedPriceKes']) as num?)?.toInt(),
+        priceLabel: (json['price_label'] ?? json['priceLabel']) as String? ??
+            'KES 10',
+        fixedPriceKes:
+            ((json['fixed_price_kes'] ?? json['fixedPriceKes']) as num?)
+                ?.toInt(),
         minKes: ((json['min_kes'] ?? json['minKes']) as num?)?.toInt(),
         maxKes: ((json['max_kes'] ?? json['maxKes']) as num?)?.toInt(),
         validity: json['validity'] as String? ?? '24Hrs',
@@ -220,8 +225,12 @@ class AdItem {
         id: json['id'] as String? ?? 'ad_${DateTime.now().millisecondsSinceEpoch}',
         title: json['title'] as String? ?? 'Promotion',
         subtitle: json['subtitle'] as String? ?? '',
-        iconCodePoint: ((json['icon_code_point'] ?? json['iconCodePoint']) as num?)?.toInt() ?? 0xe0e8,
-        mediaType: (json['media_type'] ?? json['mediaType']) as String? ?? 'ad',
+        iconCodePoint:
+            ((json['icon_code_point'] ?? json['iconCodePoint']) as num?)
+                    ?.toInt() ??
+                0xe0e8,
+        mediaType:
+            (json['media_type'] ?? json['mediaType']) as String? ?? 'ad',
         mediaPath: (json['media_path'] ?? json['mediaPath']) as String?,
       );
 }
@@ -604,7 +613,8 @@ class RemoteSyncService {
       if (res.statusCode >= 200 && res.statusCode < 300) {
         final list = jsonDecode(body) as List<dynamic>;
         if (list.isNotEmpty) {
-          final url = (list.first as Map<String, dynamic>)['app_download_url'] as String?;
+          final url =
+              (list.first as Map<String, dynamic>)['app_download_url'] as String?;
           if (url != null && url.trim().isNotEmpty) {
             return url.trim();
           }
@@ -675,6 +685,39 @@ Future<String?> pickVideoFromGallery(BuildContext context) async {
   }
 }
 
+Widget buildBrandLogoWidget({
+  required double size,
+  double radius = 14,
+  BoxFit fit = BoxFit.cover,
+}) {
+  return ClipRRect(
+    borderRadius: BorderRadius.circular(radius),
+    child: Image.asset(
+      kAppLogoAsset,
+      width: size,
+      height: size,
+      fit: fit,
+      errorBuilder: (_, __, ___) => Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: BDSColors.softGreenBg,
+          borderRadius: BorderRadius.circular(radius),
+          border: Border.all(color: BDSColors.primaryGreen, width: 1.5),
+        ),
+        child: const Text(
+          'BDS',
+          style: TextStyle(
+            color: BDSColors.blackText,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 Widget buildAvatarWidget({
   required String? imagePath,
   required double radius,
@@ -697,7 +740,8 @@ Widget buildAvatarWidget({
 
 Future<void> openWhatsAppDirect(BuildContext context) async {
   final digits = Catalogue68.whatsappPhone.replaceAll(RegExp(r'\D'), '');
-  final international = digits.startsWith('0') ? '254${digits.substring(1)}' : digits;
+  final international =
+      digits.startsWith('0') ? '254${digits.substring(1)}' : digits;
   final uri = Uri.parse('https://wa.me/$international');
   await launchUrl(uri, mode: LaunchMode.externalApplication);
 }
@@ -794,7 +838,8 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
 
       if (!mounted) return;
       setState(() {
-        _hasAccount = savedHasAccount && savedEmail.isNotEmpty && savedPin.isNotEmpty;
+        _hasAccount =
+            savedHasAccount && savedEmail.isNotEmpty && savedPin.isNotEmpty;
         _userEmail = savedEmail;
         _userPhone = savedPhone;
         _userPin = savedPin;
@@ -1055,13 +1100,17 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
           style: ElevatedButton.styleFrom(
             backgroundColor: BDSColors.primaryGreen,
             foregroundColor: BDSColors.pureWhite,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
         ),
         textTheme: const TextTheme(
-          bodyLarge: TextStyle(fontWeight: FontWeight.normal, color: BDSColors.blackText),
-          bodyMedium: TextStyle(fontWeight: FontWeight.normal, color: BDSColors.blackText),
-          titleMedium: TextStyle(fontWeight: FontWeight.w500, color: BDSColors.blackText),
+          bodyLarge: TextStyle(
+              fontWeight: FontWeight.normal, color: BDSColors.blackText),
+          bodyMedium: TextStyle(
+              fontWeight: FontWeight.normal, color: BDSColors.blackText),
+          titleMedium: TextStyle(
+              fontWeight: FontWeight.w500, color: BDSColors.blackText),
         ),
       ),
       home: _showSplash
@@ -1131,7 +1180,8 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
                   },
                   onResetDefaultOffers: () {
                     setState(() {
-                      _offers = List<OfferModel>.from(Catalogue68.initialOffers);
+                      _offers =
+                          List<OfferModel>.from(Catalogue68.initialOffers);
                     });
                     _saveOffers();
                   },
@@ -1204,8 +1254,10 @@ class SplashScreen extends StatelessWidget {
               padding: const EdgeInsets.all(24),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: const [
-                  Text(
+                children: [
+                  buildBrandLogoWidget(size: 112, radius: 24),
+                  const SizedBox(height: 18),
+                  const Text(
                     'Welcome!',
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -1214,8 +1266,8 @@ class SplashScreen extends StatelessWidget {
                       color: BDSColors.primaryGreen,
                     ),
                   ),
-                  SizedBox(height: 12),
-                  Text(
+                  const SizedBox(height: 10),
+                  const Text(
                     'Welcome to ${Catalogue68.appName}',
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -1224,8 +1276,8 @@ class SplashScreen extends StatelessWidget {
                       color: BDSColors.blackText,
                     ),
                   ),
-                  SizedBox(height: 8),
-                  Text(
+                  const SizedBox(height: 8),
+                  const Text(
                     Catalogue68.tagline,
                     textAlign: TextAlign.center,
                     style: TextStyle(
@@ -1356,7 +1408,8 @@ class _RegistrationPageState extends State<RegistrationPage> {
       return;
     }
     if (!_otpSent) {
-      setState(() => _error = 'Tap Send OTP first and enter the code sent to your email.');
+      setState(
+          () => _error = 'Tap Send OTP first and enter the code sent to your email.');
       return;
     }
     if (otp.length < 4) {
@@ -1533,7 +1586,9 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     child: ElevatedButton(
                       onPressed: _verifying ? null : _registerAccount,
                       child: Text(
-                        _verifying ? 'Verifying...' : 'Register & Confirm Email',
+                        _verifying
+                            ? 'Verifying...'
+                            : 'Register & Confirm Email',
                       ),
                     ),
                   ),
@@ -1617,7 +1672,8 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
     if (_sendingReset) return;
     final targetEmail = widget.savedEmail.trim();
     if (targetEmail.isEmpty || !targetEmail.contains('@')) {
-      setState(() => _error = 'No registered email found. Register an account first.');
+      setState(
+          () => _error = 'No registered email found. Register an account first.');
       return;
     }
 
@@ -1719,13 +1775,15 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
                           const Text(
                             Catalogue68.appName,
                             textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                            style: TextStyle(
+                                fontSize: 18, fontWeight: FontWeight.w500),
                           ),
                           const SizedBox(height: 16),
                           Text(
                             _forgotPinMode ? 'Forgot PIN' : 'Welcome Back',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 21, fontWeight: FontWeight.w500),
+                            style: const TextStyle(
+                                fontSize: 21, fontWeight: FontWeight.w500),
                           ),
                           const SizedBox(height: 6),
                           Text(
@@ -1733,7 +1791,8 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
                                 ? 'We send a new PIN reset link & OTP to your registered email.'
                                 : 'Enter your PIN to login directly.',
                             textAlign: TextAlign.center,
-                            style: const TextStyle(fontSize: 13, color: BDSColors.greyText),
+                            style: const TextStyle(
+                                fontSize: 13, color: BDSColors.greyText),
                           ),
                           const SizedBox(height: 22),
                           if (!_forgotPinMode) ...[
@@ -1751,7 +1810,8 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
                             ),
                           ] else ...[
                             ElevatedButton.icon(
-                              onPressed: _sendingReset ? null : _sendForgotPinEmail,
+                              onPressed:
+                                  _sendingReset ? null : _sendForgotPinEmail,
                               icon: const Icon(Icons.mark_email_read),
                               label: Text(
                                 _sendingReset
@@ -1789,7 +1849,8 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
                             Text(
                               _error,
                               textAlign: TextAlign.center,
-                              style: const TextStyle(color: BDSColors.dangerRed),
+                              style:
+                                  const TextStyle(color: BDSColors.dangerRed),
                             ),
                           ],
                           const SizedBox(height: 14),
@@ -1815,8 +1876,11 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
                               _error = '';
                             }),
                             child: Text(
-                              _forgotPinMode ? 'Back to PIN Login' : 'Forgot PIN?',
-                              style: const TextStyle(color: BDSColors.blackText),
+                              _forgotPinMode
+                                  ? 'Back to PIN Login'
+                                  : 'Forgot PIN?',
+                              style:
+                                  const TextStyle(color: BDSColors.blackText),
                             ),
                           ),
                         ],
@@ -1832,8 +1896,10 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
                   onPressed: widget.onRegisterAccountTap,
                   style: OutlinedButton.styleFrom(
                     foregroundColor: BDSColors.blackText,
-                    side: const BorderSide(color: BDSColors.primaryGreen, width: 1.4),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                    side: const BorderSide(
+                        color: BDSColors.primaryGreen, width: 1.4),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12)),
                   ),
                   child: const Text('Register Account'),
                 ),
@@ -2004,7 +2070,8 @@ class _MainShellScreenState extends State<MainShellScreen> {
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.link), label: 'Refer'),
           BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
-          BottomNavigationBarItem(icon: Icon(Icons.support_agent), label: 'Support'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.support_agent), label: 'Support'),
         ],
       ),
     );
@@ -2037,7 +2104,8 @@ class HomeTabScreen extends StatelessWidget {
         : const AdItem(
             id: 'ad_default',
             title: 'Fast Data & Minutes A...',
-            subtitle: 'Instant M-Pesa STK Push checkout with clear bundle details.',
+            subtitle:
+                'Instant M-Pesa STK Push checkout with clear bundle details.',
             iconCodePoint: 0xe0e8,
             mediaType: 'ad',
           );
@@ -2144,7 +2212,8 @@ class HomeTabScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: 4),
-                Icon(Icons.check_circle, color: BDSColors.primaryGreen, size: 18),
+                Icon(Icons.check_circle,
+                    color: BDSColors.primaryGreen, size: 18),
               ],
             ),
           ),
@@ -2278,7 +2347,8 @@ class HomeTabScreen extends StatelessWidget {
           return SingleChildScrollView(
             padding: const EdgeInsets.fromLTRB(16, 12, 16, 18),
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight - 30),
+              constraints:
+                  BoxConstraints(minHeight: constraints.maxHeight - 30),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -2288,25 +2358,7 @@ class HomeTabScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Container(
-                            width: 46,
-                            height: 46,
-                            decoration: BoxDecoration(
-                              color: BDSColors.pureWhite,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: BDSColors.primaryGreen, width: 2),
-                            ),
-                            child: const Center(
-                              child: Text(
-                                'BDS',
-                                style: TextStyle(
-                                  color: BDSColors.blackText,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ),
-                          ),
+                          buildBrandLogoWidget(size: 46, radius: 12),
                           const SizedBox(width: 10),
                           const Expanded(
                             child: Column(
@@ -2378,7 +2430,8 @@ class HomeTabScreen extends StatelessWidget {
                           ),
                           child: const Text(
                             'Store Closed: Browse only. No orders right now.',
-                            style: TextStyle(color: BDSColors.amberText, fontSize: 13),
+                            style: TextStyle(
+                                color: BDSColors.amberText, fontSize: 13),
                           ),
                         ),
                       ],
@@ -2438,7 +2491,8 @@ class HomeTabScreen extends StatelessWidget {
                       const SizedBox(height: 22),
                       Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 14, vertical: 10),
                         decoration: BoxDecoration(
                           color: BDSColors.softGreenBg,
                           borderRadius: BorderRadius.circular(24),
@@ -2447,7 +2501,8 @@ class HomeTabScreen extends StatelessWidget {
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            const Icon(Icons.verified_user, color: BDSColors.primaryGreen, size: 20),
+                            const Icon(Icons.verified_user,
+                                color: BDSColors.primaryGreen, size: 20),
                             const Expanded(
                               child: Text(
                                 'Secure · Instant · Always Connected',
@@ -2461,7 +2516,8 @@ class HomeTabScreen extends StatelessWidget {
                             ),
                             GestureDetector(
                               onTap: onJumpToSupport,
-                              child: const Icon(Icons.headset_mic, color: Color(0xFF111827), size: 20),
+                              child: const Icon(Icons.headset_mic,
+                                  color: Color(0xFF111827), size: 20),
                             ),
                           ],
                         ),
@@ -2523,10 +2579,14 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
     final cat = item.category.toUpperCase();
     final name = item.name.toUpperCase();
     if (_selectedCategoryTab == 'DATA') {
-      return cat.contains('DATA') || cat.contains('COMBO') || cat.contains('NO EXPIRY');
+      return cat.contains('DATA') ||
+          cat.contains('COMBO') ||
+          cat.contains('NO EXPIRY');
     }
     if (_selectedCategoryTab == 'MINUTES') {
-      return cat.contains('MIN') || name.contains('MIN') || name.contains('FLEX');
+      return cat.contains('MIN') ||
+          name.contains('MIN') ||
+          name.contains('FLEX');
     }
     if (_selectedCategoryTab == 'SMS') {
       return cat.contains('SMS') || name.contains('SMS');
@@ -2590,7 +2650,8 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
               backgroundColor: const Color(0xFFEF4444),
               child: CircleAvatar(
                 backgroundColor: brand.softBg,
-                child: Icon(Icons.shopping_cart, color: brand.primary, size: 20),
+                child: Icon(Icons.shopping_cart,
+                    color: brand.primary, size: 20),
               ),
             ),
           ),
@@ -2629,7 +2690,8 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
                 : GridView.builder(
                     padding: const EdgeInsets.fromLTRB(12, 10, 12, 76),
                     itemCount: visibleOffers.length,
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       mainAxisSpacing: 12,
                       crossAxisSpacing: 12,
@@ -2725,7 +2787,8 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
                                           ),
                                         );
                                       },
-                                      icon: const Icon(Icons.shopping_cart, size: 16),
+                                      icon: const Icon(Icons.shopping_cart,
+                                          size: 16),
                                       label: const Text(
                                         'Buy',
                                         style: TextStyle(
@@ -2736,17 +2799,20 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
                                       ),
                                       style: ElevatedButton.styleFrom(
                                         backgroundColor: brand.primary,
-                                        foregroundColor: DataPageColors.buyTextWhite,
+                                        foregroundColor:
+                                            DataPageColors.buyTextWhite,
                                         elevation: 0,
                                         padding: EdgeInsets.zero,
                                         shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10),
+                                          borderRadius:
+                                              BorderRadius.circular(10),
                                         ),
                                       ),
                                     )
                                   : OutlinedButton.icon(
                                       onPressed: null,
-                                      icon: const Icon(Icons.access_time, size: 15),
+                                      icon: const Icon(Icons.access_time,
+                                          size: 15),
                                       label: const Text(
                                         'Unavailable now',
                                         style: TextStyle(
@@ -2760,12 +2826,14 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
                                         disabledForegroundColor:
                                             DataPageColors.unavailableText,
                                         side: const BorderSide(
-                                          color: DataPageColors.unavailableBorder,
+                                          color:
+                                              DataPageColors.unavailableBorder,
                                           width: 1,
                                         ),
                                         padding: EdgeInsets.zero,
                                         shape: RoundedRectangleBorder(
-                                          borderRadius: BorderRadius.circular(10),
+                                          borderRadius:
+                                              BorderRadius.circular(10),
                                         ),
                                       ),
                                     ),
@@ -2791,7 +2859,8 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
     );
   }
 
-  Widget _buildCategoryPill(String label, String key, NetworkBrandTheme brand) {
+  Widget _buildCategoryPill(
+      String label, String key, NetworkBrandTheme brand) {
     final isSelected = _selectedCategoryTab == key;
     return Expanded(
       child: GestureDetector(
@@ -2886,7 +2955,8 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
 
   String _formatNowTime() {
     final now = DateTime.now();
-    final hour12 = now.hour == 0 ? 12 : (now.hour > 12 ? now.hour - 12 : now.hour);
+    final hour12 =
+        now.hour == 0 ? 12 : (now.hour > 12 ? now.hour - 12 : now.hour);
     final minute = now.minute.toString().padLeft(2, '0');
     final period = now.hour >= 12 ? 'PM' : 'AM';
     return '$hour12:$minute $period';
@@ -2895,7 +2965,8 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
   Future<void> _confirmAndPay() async {
     if (_isSending) return;
     if (!widget.storeOpen) {
-      setState(() => _statusMsg = 'Store is currently closed. Orders are disabled.');
+      setState(
+          () => _statusMsg = 'Store is currently closed. Orders are disabled.');
       return;
     }
     if (!_formKey.currentState!.validate()) return;
@@ -2916,8 +2987,11 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
         orderId: orderId,
       );
 
-      final stkMap = response['stk'] is Map ? response['stk'] as Map : <dynamic, dynamic>{};
-      final checkoutId = stkMap['CheckoutRequestID']?.toString() ?? 'Awaiting Daraja Callback';
+      final stkMap = response['stk'] is Map
+          ? response['stk'] as Map
+          : <dynamic, dynamic>{};
+      final checkoutId =
+          stkMap['CheckoutRequestID']?.toString() ?? 'Awaiting Daraja Callback';
       final customerMsg = stkMap['CustomerMessage']?.toString() ??
           'STK Push sent. Enter your M-Pesa PIN on your phone.';
       final completedTime = _formatNowTime();
@@ -2939,7 +3013,8 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
       if (!mounted) return;
       setState(() {
         _isSending = false;
-        _statusMsg = 'SUCCESS: Ksh $amount paid ($customerMsg • $orderId)';
+        _statusMsg =
+            'SUCCESS: Ksh $amount paid ($customerMsg • $orderId)';
       });
     } catch (e) {
       final failedTime = _formatNowTime();
@@ -2961,7 +3036,8 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
       if (!mounted) return;
       setState(() {
         _isSending = false;
-        _statusMsg = 'FAILED: ${e.toString().replaceFirst('Exception: ', '')}';
+        _statusMsg =
+            'FAILED: ${e.toString().replaceFirst('Exception: ', '')}';
       });
     }
   }
@@ -3000,7 +3076,9 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                     const SizedBox(height: 6),
                     Text(
                       'Price: ${widget.offer.priceLabel} (${widget.offer.validity})',
-                      style: const TextStyle(color: BDSColors.blackText, fontWeight: FontWeight.w600),
+                      style: const TextStyle(
+                          color: BDSColors.blackText,
+                          fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
@@ -3037,7 +3115,8 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                     backgroundColor: brand.primary,
                     foregroundColor: DataPageColors.buyTextWhite,
                   ),
-                  child: Text(_isSending ? 'Sending STK Push...' : 'Confirm & Pay'),
+                  child:
+                      Text(_isSending ? 'Sending STK Push...' : 'Confirm & Pay'),
                 ),
               ),
               if (_statusMsg.isNotEmpty) ...[
@@ -3096,9 +3175,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
   }
 
   String _resolveDownloadLink(String rawUrl) {
-    final baseUrl = rawUrl.trim().isEmpty
-        ? Catalogue68.appDownloadBaseUrl
-        : rawUrl.trim();
+    final baseUrl =
+        rawUrl.trim().isEmpty ? Catalogue68.appDownloadBaseUrl : rawUrl.trim();
     if (baseUrl.contains('drive.google.com') ||
         baseUrl.contains('drive.usercontent.google.com') ||
         baseUrl.contains('docs.google.com')) {
@@ -3165,7 +3243,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                 children: [
                   GestureDetector(
                     onTap: widget.onBackHome,
-                    child: const Icon(Icons.arrow_back, color: BDSColors.pureWhite),
+                    child:
+                        const Icon(Icons.arrow_back, color: BDSColors.pureWhite),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(
@@ -3208,19 +3287,7 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              width: 78,
-                              height: 78,
-                              decoration: BoxDecoration(
-                                color: BDSColors.softGreenBg,
-                                borderRadius: BorderRadius.circular(18),
-                              ),
-                              child: const Icon(
-                                Icons.group,
-                                size: 44,
-                                color: BDSColors.primaryGreen,
-                              ),
-                            ),
+                            buildBrandLogoWidget(size: 78, radius: 18),
                             const SizedBox(width: 10),
                             Container(
                               width: 3,
@@ -3263,7 +3330,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                         ),
                         const SizedBox(height: 16),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 12),
                           decoration: BoxDecoration(
                             color: BDSColors.softGreenBg,
                             borderRadius: BorderRadius.circular(14),
@@ -3271,7 +3339,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.link, color: BDSColors.primaryGreen),
+                              const Icon(Icons.link,
+                                  color: BDSColors.primaryGreen),
                               const SizedBox(width: 8),
                               Expanded(
                                 child: SelectableText(
@@ -3285,7 +3354,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                               ),
                               GestureDetector(
                                 onTap: _copyLink,
-                                child: const Icon(Icons.copy, color: BDSColors.primaryGreen, size: 20),
+                                child: const Icon(Icons.copy,
+                                    color: BDSColors.primaryGreen, size: 20),
                               ),
                             ],
                           ),
@@ -3299,7 +3369,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                             icon: const Icon(Icons.refresh),
                             label: const Text(
                               'Generate Download Link',
-                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                              style: TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.w700),
                             ),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: BDSColors.primaryGreen,
@@ -3316,7 +3387,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                           height: 48,
                           child: OutlinedButton.icon(
                             onPressed: _copyLink,
-                            icon: const Icon(Icons.copy, color: BDSColors.primaryGreen),
+                            icon: const Icon(Icons.copy,
+                                color: BDSColors.primaryGreen),
                             label: const Text(
                               'Copy Download Link',
                               style: TextStyle(
@@ -3326,7 +3398,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: BDSColors.primaryGreen, width: 1.5),
+                              side: const BorderSide(
+                                  color: BDSColors.primaryGreen, width: 1.5),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(24),
                               ),
@@ -3346,7 +3419,8 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                             children: [
                               const Row(
                                 children: [
-                                  Icon(Icons.lightbulb, color: BDSColors.primaryGreen, size: 20),
+                                  Icon(Icons.lightbulb,
+                                      color: BDSColors.primaryGreen, size: 20),
                                   SizedBox(width: 6),
                                   Text(
                                     'How It Works',
@@ -3359,11 +3433,14 @@ class _ReferTabScreenState extends State<ReferTabScreen> {
                                 ],
                               ),
                               const SizedBox(height: 10),
-                              _stepRow('1', 'Tap Generate Download Link to create a fresh app download link.'),
+                              _stepRow('1',
+                                  'Tap Generate Download Link to create a fresh app download link.'),
                               const SizedBox(height: 8),
-                              _stepRow('2', 'Tap Copy Download Link and paste it in your chats.'),
+                              _stepRow('2',
+                                  'Tap Copy Download Link and paste it in your chats.'),
                               const SizedBox(height: 8),
-                              _stepRow('3', 'Friends open the link directly to download Bingwa Data Swift.'),
+                              _stepRow('3',
+                                  'Friends open the link directly to download Bingwa Data Swift.'),
                             ],
                           ),
                         ),
@@ -3401,7 +3478,8 @@ class HistoryTabScreen extends StatelessWidget {
           if (orders.isNotEmpty)
             TextButton(
               onPressed: onClearOrders,
-              child: const Text('Clear', style: TextStyle(color: BDSColors.dangerRed)),
+              child: const Text('Clear',
+                  style: TextStyle(color: BDSColors.dangerRed)),
             ),
         ],
       ),
@@ -3412,9 +3490,11 @@ class HistoryTabScreen extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: const [
-                    Icon(Icons.receipt_long, size: 48, color: BDSColors.greyText),
+                    Icon(Icons.receipt_long,
+                        size: 48, color: BDSColors.greyText),
                     SizedBox(height: 12),
-                    Text('No orders recorded yet.', style: TextStyle(fontSize: 16)),
+                    Text('No orders recorded yet.',
+                        style: TextStyle(fontSize: 16)),
                     SizedBox(height: 6),
                     Text(
                       'Your M-Pesa STK Push order history, payment status, and delivery status will appear here.',
@@ -3447,13 +3527,16 @@ class HistoryTabScreen extends StatelessWidget {
                       const SizedBox(height: 4),
                       Text('STK Push Phone: ${o.paymentPhone}'),
                       const SizedBox(height: 4),
-                      Text('Amount: Ksh ${o.amountKes} paid | Time: ${o.dateLabel}'),
+                      Text(
+                          'Amount: Ksh ${o.amountKes} paid | Time: ${o.dateLabel}'),
                       const SizedBox(height: 4),
                       Text('Payment Ref: ${o.paymentRef}'),
                       const SizedBox(height: 4),
-                      Text('Payment Status: ${o.paymentStatus}', style: const TextStyle(color: BDSColors.amberText)),
+                      Text('Payment Status: ${o.paymentStatus}',
+                          style: const TextStyle(color: BDSColors.amberText)),
                       const SizedBox(height: 4),
-                      Text('Delivery Status: ${o.deliveryStatus}', style: const TextStyle(color: BDSColors.greyText)),
+                      Text('Delivery Status: ${o.deliveryStatus}',
+                          style: const TextStyle(color: BDSColors.greyText)),
                     ],
                   ),
                 );
@@ -3483,7 +3566,8 @@ class SupportTabScreen extends StatelessWidget {
                 children: [
                   GestureDetector(
                     onTap: onBackHome,
-                    child: const Icon(Icons.arrow_back, color: BDSColors.pureWhite),
+                    child:
+                        const Icon(Icons.arrow_back, color: BDSColors.pureWhite),
                   ),
                   const SizedBox(width: 14),
                   const Expanded(
@@ -3531,7 +3615,8 @@ class SupportTabScreen extends StatelessWidget {
                         const SizedBox(height: 4),
                         const Text(
                           'Need help with an order or bundle request? Reach out directly using the buttons below.',
-                          style: TextStyle(fontSize: 13, color: Color(0xFF374151)),
+                          style: TextStyle(
+                              fontSize: 13, color: Color(0xFF374151)),
                         ),
                         const SizedBox(height: 16),
                         SizedBox(
@@ -3542,7 +3627,8 @@ class SupportTabScreen extends StatelessWidget {
                             icon: const Icon(Icons.chat),
                             label: const Text(
                               'WhatsApp',
-                              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                              style: TextStyle(
+                                  fontSize: 15, fontWeight: FontWeight.w700),
                             ),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: BDSColors.primaryGreen,
@@ -3559,7 +3645,8 @@ class SupportTabScreen extends StatelessWidget {
                           height: 50,
                           child: OutlinedButton.icon(
                             onPressed: () => openCallDirect(context),
-                            icon: const Icon(Icons.call, color: BDSColors.primaryGreen),
+                            icon: const Icon(Icons.call,
+                                color: BDSColors.primaryGreen),
                             label: const Text(
                               'Call',
                               style: TextStyle(
@@ -3569,7 +3656,8 @@ class SupportTabScreen extends StatelessWidget {
                               ),
                             ),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: BDSColors.primaryGreen, width: 1.5),
+                              side: const BorderSide(
+                                  color: BDSColors.primaryGreen, width: 1.5),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(25),
                               ),
@@ -3587,7 +3675,8 @@ class SupportTabScreen extends StatelessWidget {
                               'Join Bingwa Data Swift WhatsApp Group',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
+                              style: TextStyle(
+                                  fontSize: 14, fontWeight: FontWeight.w700),
                             ),
                             style: ElevatedButton.styleFrom(
                               backgroundColor: BDSColors.primaryGreen,
@@ -3601,7 +3690,8 @@ class SupportTabScreen extends StatelessWidget {
                         const SizedBox(height: 18),
                         const Row(
                           children: [
-                            Icon(Icons.info, color: BDSColors.primaryGreen, size: 20),
+                            Icon(Icons.info,
+                                color: BDSColors.primaryGreen, size: 20),
                             SizedBox(width: 6),
                             Text(
                               'Helpful Information',
@@ -3624,9 +3714,13 @@ class SupportTabScreen extends StatelessWidget {
                           child: const Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.bolt, color: BDSColors.primaryGreen, size: 28),
+                              Icon(Icons.bolt,
+                                  color: BDSColors.primaryGreen, size: 28),
                               SizedBox(width: 8),
-                              VerticalDivider(width: 12, thickness: 2, color: BDSColors.primaryGreen),
+                              VerticalDivider(
+                                  width: 12,
+                                  thickness: 2,
+                                  color: BDSColors.primaryGreen),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -3642,7 +3736,9 @@ class SupportTabScreen extends StatelessWidget {
                                     SizedBox(height: 3),
                                     Text(
                                       'Payments are initiated via M-Pesa STK Push and verified through server callback confirmation.',
-                                      style: TextStyle(color: Color(0xFF374151), fontSize: 12.5),
+                                      style: TextStyle(
+                                          color: Color(0xFF374151),
+                                          fontSize: 12.5),
                                     ),
                                   ],
                                 ),
@@ -3661,9 +3757,13 @@ class SupportTabScreen extends StatelessWidget {
                           child: const Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Icon(Icons.verified_user, color: BDSColors.primaryGreen, size: 28),
+                              Icon(Icons.verified_user,
+                                  color: BDSColors.primaryGreen, size: 28),
                               SizedBox(width: 8),
-                              VerticalDivider(width: 12, thickness: 2, color: BDSColors.primaryGreen),
+                              VerticalDivider(
+                                  width: 12,
+                                  thickness: 2,
+                                  color: BDSColors.primaryGreen),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -3679,7 +3779,9 @@ class SupportTabScreen extends StatelessWidget {
                                     SizedBox(height: 3),
                                     Text(
                                       'Confirm your M-Pesa STK Push phone number carefully before approving your PIN prompt.',
-                                      style: TextStyle(color: Color(0xFF374151), fontSize: 12.5),
+                                      style: TextStyle(
+                                          color: Color(0xFF374151),
+                                          fontSize: 12.5),
                                     ),
                                   ],
                                 ),
@@ -3739,13 +3841,16 @@ class AccountScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500)),
+              Text(title,
+                  style: const TextStyle(
+                      fontSize: 18, fontWeight: FontWeight.w500)),
               const Divider(height: 20),
               Expanded(
                 child: SingleChildScrollView(
                   child: Text(
                     body,
-                    style: const TextStyle(color: BDSColors.greyText, height: 1.55),
+                    style:
+                        const TextStyle(color: BDSColors.greyText, height: 1.55),
                   ),
                 ),
               ),
@@ -3788,10 +3893,14 @@ class AccountScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Name: $userName', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
+                    Text('Name: $userName',
+                        style: const TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w500)),
                     const SizedBox(height: 4),
                     Text(
-                      userEmail.isNotEmpty ? 'Email: $userEmail' : 'Phone: $userPhone',
+                      userEmail.isNotEmpty
+                          ? 'Email: $userEmail'
+                          : 'Phone: $userPhone',
                       style: const TextStyle(color: BDSColors.greyText),
                     ),
                   ],
@@ -3804,12 +3913,14 @@ class AccountScreen extends StatelessWidget {
                     onUpdateProfilePhoto(pickedPath);
                   }
                 },
-                child: const Text('Change Photo', style: TextStyle(color: BDSColors.blackText)),
+                child: const Text('Change Photo',
+                    style: TextStyle(color: BDSColors.blackText)),
               ),
             ],
           ),
           const SizedBox(height: 20),
-          const Text('Change 4-Digit PIN', style: TextStyle(fontWeight: FontWeight.w500)),
+          const Text('Change 4-Digit PIN',
+              style: TextStyle(fontWeight: FontWeight.w500)),
           const SizedBox(height: 8),
           Row(
             children: [
@@ -3864,11 +3975,14 @@ class AccountScreen extends StatelessWidget {
                 Navigator.pop(context);
                 onOpenAdmin!();
               },
-              icon: const Icon(Icons.admin_panel_settings, color: BDSColors.blackText),
+              icon: const Icon(Icons.admin_panel_settings,
+                  color: BDSColors.blackText),
               style: OutlinedButton.styleFrom(
-                side: const BorderSide(color: BDSColors.primaryGreen, width: 1.4),
+                side:
+                    const BorderSide(color: BDSColors.primaryGreen, width: 1.4),
               ),
-              label: const Text('Admin Dashboard', style: TextStyle(color: BDSColors.blackText)),
+              label: const Text('Admin Dashboard',
+                  style: TextStyle(color: BDSColors.blackText)),
             ),
           ],
           const SizedBox(height: 12),
@@ -4044,7 +4158,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   items: const ['SAFARICOM', 'AIRTEL', 'TELKOM', 'FAIBA']
                       .map((n) => DropdownMenuItem(value: n, child: Text(n)))
                       .toList(),
-                  onChanged: (v) => setDialogState(() => editNetwork = v ?? offer.network),
+                  onChanged: (v) =>
+                      setDialogState(() => editNetwork = v ?? offer.network),
                   decoration: const InputDecoration(labelText: 'Network'),
                 ),
                 const SizedBox(height: 8),
@@ -4056,7 +4171,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 TextField(
                   controller: editPriceCtrl,
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(labelText: 'Fixed Price (KES)'),
+                  decoration:
+                      const InputDecoration(labelText: 'Fixed Price (KES)'),
                 ),
                 const SizedBox(height: 8),
                 TextField(
@@ -4086,7 +4202,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                 final updated = offer.copyWith(
                   network: editNetwork,
                   name: newName,
-                  priceLabel: newPrice != null ? 'KES $newPrice' : offer.priceLabel,
+                  priceLabel:
+                      newPrice != null ? 'KES $newPrice' : offer.priceLabel,
                   fixedPriceKes: newPrice ?? offer.fixedPriceKes,
                   validity: newValidity,
                   category: editCategoryCtrl.text.trim().isEmpty
@@ -4122,7 +4239,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               Navigator.pop(ctx);
               setState(() {});
             },
-            child: const Text('Delete', style: TextStyle(color: BDSColors.dangerRed)),
+            child: const Text('Delete',
+                style: TextStyle(color: BDSColors.dangerRed)),
           ),
         ],
       ),
@@ -4193,7 +4311,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           ),
           const SizedBox(height: 12),
           SwitchListTile(
-            title: Text(widget.storeOpen ? 'Store Status: Open' : 'Store Status: Closed'),
+            title: Text(
+                widget.storeOpen ? 'Store Status: Open' : 'Store Status: Closed'),
             value: widget.storeOpen,
             activeTrackColor: BDSColors.primaryGreen,
             onChanged: (val) {
@@ -4223,12 +4342,15 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               border: OutlineInputBorder(),
             ),
           ),
-          if (_selectedMediaType == 'image' || _selectedMediaType == 'video') ...[
+          if (_selectedMediaType == 'image' ||
+              _selectedMediaType == 'video') ...[
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _pickPromoMedia,
               icon: Icon(
-                _selectedMediaType == 'video' ? Icons.video_library : Icons.photo_library,
+                _selectedMediaType == 'video'
+                    ? Icons.video_library
+                    : Icons.photo_library,
                 color: BDSColors.blackText,
               ),
               label: Text(
@@ -4242,12 +4364,14 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           const SizedBox(height: 8),
           TextField(
             controller: _adTitleCtrl,
-            decoration: const InputDecoration(labelText: 'Ad / Promo Title', border: OutlineInputBorder()),
+            decoration: const InputDecoration(
+                labelText: 'Ad / Promo Title', border: OutlineInputBorder()),
           ),
           const SizedBox(height: 8),
           TextField(
             controller: _adSubtitleCtrl,
-            decoration: const InputDecoration(labelText: 'Ad / Promo Subtitle', border: OutlineInputBorder()),
+            decoration: const InputDecoration(
+                labelText: 'Ad / Promo Subtitle', border: OutlineInputBorder()),
           ),
           const SizedBox(height: 8),
           ElevatedButton(
@@ -4277,7 +4401,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             (i) => ListTile(
               leading: Icon(widget.ads[i].icon, color: BDSColors.blackText),
               title: Text(widget.ads[i].title),
-              subtitle: Text('${widget.ads[i].mediaType.toUpperCase()} • ${widget.ads[i].subtitle}'),
+              subtitle: Text(
+                  '${widget.ads[i].mediaType.toUpperCase()} • ${widget.ads[i].subtitle}'),
               trailing: IconButton(
                 icon: const Icon(Icons.delete, color: BDSColors.dangerRed),
                 onPressed: () {
@@ -4288,7 +4413,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
             ),
           ),
           const Divider(height: 24),
-          const Text('Add New Offer', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
+          const Text('Add New Offer',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
           const SizedBox(height: 8),
           DropdownButtonFormField<String>(
             value: _selectedNet,
@@ -4300,23 +4426,31 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           const SizedBox(height: 8),
           TextField(
             controller: _nameCtrl,
-            decoration: const InputDecoration(labelText: 'Offer Name (e.g. 2GB)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(
+                labelText: 'Offer Name (e.g. 2GB)',
+                border: OutlineInputBorder()),
           ),
           const SizedBox(height: 8),
           TextField(
             controller: _priceCtrl,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(labelText: 'Price in KES (e.g. 110)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(
+                labelText: 'Price in KES (e.g. 110)',
+                border: OutlineInputBorder()),
           ),
           const SizedBox(height: 8),
           TextField(
             controller: _validityCtrl,
-            decoration: const InputDecoration(labelText: 'Validity (e.g. 24 Hours)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(
+                labelText: 'Validity (e.g. 24 Hours)',
+                border: OutlineInputBorder()),
           ),
           const SizedBox(height: 8),
           TextField(
             controller: _categoryCtrl,
-            decoration: const InputDecoration(labelText: 'Category (e.g. DATA, MINUTES, SMS)', border: OutlineInputBorder()),
+            decoration: const InputDecoration(
+                labelText: 'Category (e.g. DATA, MINUTES, SMS)',
+                border: OutlineInputBorder()),
           ),
           const SizedBox(height: 10),
           ElevatedButton(
@@ -4338,7 +4472,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   widget.onResetDefaultOffers();
                   setState(() {});
                 },
-                child: const Text('Reset Offers', style: TextStyle(color: BDSColors.blackText)),
+                child: const Text('Reset Offers',
+                    style: TextStyle(color: BDSColors.blackText)),
               ),
             ],
           ),
@@ -4346,7 +4481,8 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
-              children: ['ALL', 'SAFARICOM', 'AIRTEL', 'TELKOM', 'FAIBA'].map((net) {
+              children: ['ALL', 'SAFARICOM', 'AIRTEL', 'TELKOM', 'FAIBA']
+                  .map((net) {
                 return Padding(
                   padding: const EdgeInsets.only(right: 6),
                   child: ChoiceChip(
@@ -4367,7 +4503,10 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
               ),
               subtitle: Text(
                 '${offer.validity} • ${offer.isVisible ? 'Visible' : 'Hidden'}',
-                style: TextStyle(color: offer.isVisible ? BDSColors.primaryGreen : BDSColors.greyText),
+                style: TextStyle(
+                    color: offer.isVisible
+                        ? BDSColors.primaryGreen
+                        : BDSColors.greyText),
               ),
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -4377,14 +4516,18 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                     onPressed: () => _showEditOfferDialog(offer),
                   ),
                   IconButton(
-                    icon: Icon(offer.isVisible ? Icons.visibility_off : Icons.visibility),
+                    icon: Icon(offer.isVisible
+                        ? Icons.visibility_off
+                        : Icons.visibility),
                     onPressed: () {
-                      widget.onEditOffer(offer.copyWith(isVisible: !offer.isVisible));
+                      widget
+                          .onEditOffer(offer.copyWith(isVisible: !offer.isVisible));
                       setState(() {});
                     },
                   ),
                   IconButton(
-                    icon: const Icon(Icons.delete, color: BDSColors.dangerRed),
+                    icon:
+                        const Icon(Icons.delete, color: BDSColors.dangerRed),
                     onPressed: () => _confirmDelete(offer),
                   ),
                 ],
