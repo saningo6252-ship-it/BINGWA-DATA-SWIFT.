@@ -34,28 +34,35 @@ jobs:
             flutter create --platforms=android .
           fi
 
-      - name: Set app label to Bingwa Data Swift
+      - name: Configure AndroidManifest.xml cleanly
         run: |
-          python3 -c '
+          python3 - <<'EOF'
+          import xml.etree.ElementTree as ET
           from pathlib import Path
-          import re
 
-          p = Path("android/app/src/main/AndroidManifest.xml")
-          txt = p.read_text(encoding="utf-8")
-          if "android.permission.INTERNET" not in txt:
-              txt = txt.replace("<manifest ", "<manifest ", 1)
-              txt = re.sub(
-                  r"(<manifest[^>]*>)",
-                  r"\1\n    <uses-permission android:name=\"android.permission.INTERNET\" />",
-                  txt,
-                  count=1,
-              )
-          if "android:label=\"" in txt:
-              txt = re.sub(r"android:label=\"[^\"]*\"", "android:label=\"Bingwa Data Swift\"", txt, count=1)
-          else:
-              txt = txt.replace("<application", "<application\n        android:label=\"Bingwa Data Swift\"", 1)
-          p.write_text(txt, encoding="utf-8")
-          '
+          manifest_path = Path("android/app/src/main/AndroidManifest.xml")
+          android_ns = "http://schemas.android.com/apk/res/android"
+          ET.register_namespace("android", android_ns)
+
+          tree = ET.parse(manifest_path)
+          root = tree.getroot()
+
+          internet_perm = f"{{{android_ns}}}name"
+          has_internet = any(
+              elem.tag == "uses-permission" and elem.attrib.get(internet_perm) == "android.permission.INTERNET"
+              for elem in root.findall("uses-permission")
+          )
+          if not has_internet:
+              perm_elem = ET.Element("uses-permission", {internet_perm: "android.permission.INTERNET"})
+              root.insert(0, perm_elem)
+
+          app_elem = root.find("application")
+          if app_elem is not None:
+              app_elem.set(f"{{{android_ns}}}label", "Bingwa Data Swift")
+              app_elem.set(f"{{{android_ns}}}usesCleartextTraffic", "true")
+
+          tree.write(manifest_path, encoding="utf-8", xml_declaration=True)
+          EOF
 
       - name: Generate app launcher icons
         run: dart run flutter_launcher_icons
