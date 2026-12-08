@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-      - master
   workflow_dispatch:
 
 jobs:
@@ -15,82 +14,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.24.5'
-          channel: stable
+          channel: 'stable'
           cache: true
 
-      - name: Prepare Android project & dependencies
-        run: |
-          rm -rf android
-          flutter create --platforms=android --project-name bingwa_data_swift --org com.bingwadataswift.app .
-          flutter pub get
-          sed -i 's/android:label="[^"]*"/android:label="Bingwa Data Swift"/' android/app/src/main/AndroidManifest.xml || true
-          sed -i 's/<manifest\b\([^>]*\)>/<manifest\1>\n    <uses-permission android:name="android.permission.INTERNET"\/>\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"\/>/' android/app/src/main/AndroidManifest.xml || true
-          sed -i 's/compileSdk\s*=\s*.*/compileSdk = 35/' android/app/build.gradle || true
-          sed -i 's/compileSdkVersion\s\+\S\+/compileSdkVersion 35/' android/app/build.gradle || true
-          sed -i 's/targetSdk\s*=\s*.*/targetSdk = 35/' android/app/build.gradle || true
-          sed -i 's/targetSdkVersion\s\+\S\+/targetSdkVersion 35/' android/app/build.gradle || true
+      - name: Install dependencies
+        run: flutter pub get
 
-      - name: Apply app_icon.png as Android launcher icon
-        run: |
-          if [ -f "app_icon.png" ]; then
-            cat << 'EOF' > /tmp/MakeIcon.java
-          import javax.imageio.ImageIO;
-          import java.awt.Graphics2D;
-          import java.awt.RenderingHints;
-          import java.awt.image.BufferedImage;
-          import java.io.File;
+      - name: Generate App Launcher Icons
+        run: dart run flutter_launcher_icons
 
-          public class MakeIcon {
-              public static void main(String[] args) throws Exception {
-                  BufferedImage src = ImageIO.read(new File(args[0]));
-                  if (src == null) {
-                      throw new RuntimeException("Could not read image: " + args[0]);
-                  }
-                  int size = Integer.parseInt(args[1]);
-                  BufferedImage out = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
-                  Graphics2D g = out.createGraphics();
-                  g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-                  g.drawImage(src, 0, 0, size, size, null);
-                  g.dispose();
-                  ImageIO.write(out, "png", new File(args[2]));
-              }
-          }
-          EOF
-            javac /tmp/MakeIcon.java
-            for dir in android/app/src/main/res/mipmap-*; do
-              [ -d "$dir" ] || continue
-              rm -f "$dir"/ic_launcher.*
-              java -cp /tmp MakeIcon app_icon.png 192 "$dir/ic_launcher.png"
-            done
-          fi
-
-      - name: Patch app_links Gradle file
-        run: |
-          for f in /home/runner/.pub-cache/hosted/pub.dev/app_links-*/android/build.gradle; do
-            [ -f "$f" ] || continue
-            sed -i 's/flutter\.compileSdkVersion/35/g' "$f"
-            sed -i 's/flutter\.targetSdkVersion/35/g' "$f"
-            sed -i 's/flutter\.minSdkVersion/21/g' "$f"
-            sed -i 's/compileSdk\s*=\s*flutter\.compileSdkVersion/compileSdk = 35/g' "$f"
-            sed -i 's/compileSdkVersion\s\+\S\+/compileSdkVersion 35/g' "$f"
-            grep -q 'compileSdk' "$f" || sed -i 's/android\s*{/android {\n    compileSdk = 35/' "$f"
-          done
-
-      - name: Build release APK
+      - name: Build Release APK
         run: flutter build apk --release
 
-      - name: Upload release APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: app-release
+          name: bingwa-data-swift-release-apk
           path: build/app/outputs/flutter-apk/app-release.apk
