@@ -25,6 +25,29 @@ jobs:
         with:
           channel: 'stable'
 
+      - name: Ensure Android project exists
+        run: |
+          if [ ! -d "android" ]; then
+            flutter create --platforms=android .
+          fi
+
+      - name: Set app label to Bingwa Data Swift
+        run: |
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if [ -f "$MANIFEST" ]; then
+            python3 - <<'EOF'
+          from pathlib import Path
+          import re
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          txt = p.read_text(encoding="utf-8")
+          if 'android:label="' in txt:
+              txt = re.sub(r'android:label="[^"]*"', 'android:label="Bingwa Data Swift"', txt, count=1)
+          else:
+              txt = txt.replace('<application', '<application\n        android:label="Bingwa Data Swift"', 1)
+          p.write_text(txt, encoding="utf-8")
+          EOF
+          fi
+
       - name: Install dependencies
         run: flutter pub get
 
