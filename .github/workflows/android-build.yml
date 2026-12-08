@@ -25,31 +25,62 @@ jobs:
         with:
           channel: 'stable'
 
-      - name: Ensure Android project exists
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Ensure Android files exist
         run: |
-          if [ ! -d "android" ]; then
+          if [ ! -f "android/app/src/main/AndroidManifest.xml" ]; then
             flutter create --platforms=android .
           fi
 
       - name: Set app label to Bingwa Data Swift
         run: |
-          MANIFEST="android/app/src/main/AndroidManifest.xml"
-          if [ -f "$MANIFEST" ]; then
-            python3 - <<'EOF'
+          python3 - <<'EOF'
           from pathlib import Path
           import re
-          p = Path("android/app/src/main/AndroidManifest.xml")
-          txt = p.read_text(encoding="utf-8")
-          if 'android:label="' in txt:
-              txt = re.sub(r'android:label="[^"]*"', 'android:label="Bingwa Data Swift"', txt, count=1)
-          else:
-              txt = txt.replace('<application', '<application\n        android:label="Bingwa Data Swift"', 1)
-          p.write_text(txt, encoding="utf-8")
-          EOF
-          fi
 
-      - name: Install dependencies
-        run: flutter pub get
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          manifest.parent.mkdir(parents=True, exist_ok=True)
+          if not manifest.exists():
+              manifest.write_text('''<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application
+        android:label="Bingwa Data Swift"
+        android:name="${applicationName}"
+        android:icon="@mipmap/launcher_icon"
+        android:usesCleartextTraffic="true">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenLayout|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data
+                android:name="io.flutter.embedding.android.NormalTheme"
+                android:resource="@style/NormalTheme" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+</manifest>
+''', encoding="utf-8")
+          else:
+              txt = manifest.read_text(encoding="utf-8")
+              if 'android:label="' in txt:
+                  txt = re.sub(r'android:label="[^"]*"', 'android:label="Bingwa Data Swift"', txt, count=1)
+              else:
+                  txt = txt.replace('<application', '<application\n        android:label="Bingwa Data Swift"', 1)
+              manifest.write_text(txt, encoding="utf-8")
+          EOF
 
       - name: Generate app launcher icons
         run: dart run flutter_launcher_icons
