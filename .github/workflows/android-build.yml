@@ -22,7 +22,7 @@ jobs:
           cache: true
 
       - name: Repair Android Gradle project files
-        run: flutter create . --platforms=android
+        run: flutter create --project-name bingwa_data_swift --platforms=android .
 
       - name: Install dependencies
         run: flutter pub get
