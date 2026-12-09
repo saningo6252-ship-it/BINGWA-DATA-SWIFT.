@@ -75,6 +75,9 @@ jobs:
             fi
           done
           if [ -n "$ICON_SRC" ]; then
+            if ! command -v ffmpeg >/dev/null 2>&1; then
+              sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+            fi
             ICON_SRC="$ICON_SRC" python3 - <<'PYEOF'
           import glob, os, shutil, struct, subprocess, zlib
 
@@ -128,21 +131,9 @@ jobs:
                   shutil.copyfile(src, png_target)
                   continue
 
-              converted = False
-              try:
-                  from PIL import Image
-                  img = Image.open(src).convert("RGBA")
-                  img.save(png_target, format="PNG")
-                  if os.path.exists(webp_target):
-                      os.remove(webp_target)
-                  converted = True
-              except Exception:
-                  converted = False
-
-              if not converted:
-                  converted = convert_with_ffmpeg(src, png_target)
-                  if converted and os.path.exists(webp_target):
-                      os.remove(webp_target)
+              converted = convert_with_ffmpeg(src, png_target)
+              if converted and os.path.exists(webp_target):
+                  os.remove(webp_target)
 
               if not converted:
                   if os.path.exists(webp_target):
