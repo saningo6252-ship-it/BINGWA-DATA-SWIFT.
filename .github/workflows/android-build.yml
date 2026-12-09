@@ -58,7 +58,7 @@ jobs:
                           android:resource="@style/NormalTheme" />
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN"/>
-                          <category android:name="android:name.LAUNCHER"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
                       </intent-filter>
                   </activity>
                   <meta-data
@@ -76,7 +76,7 @@ jobs:
           done
           if [ -n "$ICON_SRC" ]; then
             ICON_SRC="$ICON_SRC" python3 - <<'PYEOF'
-          import glob, os, shutil, struct, zlib
+          import glob, os, shutil, struct, subprocess, zlib
 
           def make_solid_png(path, size=192, rgba=(0, 128, 0, 255)):
               r, g, b, a = rgba
@@ -98,6 +98,17 @@ jobs:
               with open(path, "wb") as f:
                   f.write(png_bytes)
 
+          def convert_with_ffmpeg(src_path, dst_path, size=192):
+              if shutil.which("ffmpeg") is None:
+                  return False
+              cmd = [
+                  "ffmpeg", "-y", "-i", src_path,
+                  "-vf", f"scale={size}:{size}:force_original_aspect_ratio=decrease,pad={size}:{size}:(ow-iw)/2:(oh-ih)/2:color=white",
+                  "-frames:v", "1", dst_path
+              ]
+              res = subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+              return res.returncode == 0 and os.path.exists(dst_path) and os.path.getsize(dst_path) > 0
+
           src = os.environ.get("ICON_SRC", "")
           is_real_png = False
           if src and os.path.exists(src):
@@ -115,23 +126,29 @@ jobs:
                   if os.path.exists(webp_target):
                       os.remove(webp_target)
                   shutil.copyfile(src, png_target)
-              else:
-                  pil_ok = False
-                  try:
-                      from PIL import Image
-                      img = Image.open(src).convert("RGBA")
-                      img.save(png_target, format="PNG")
-                      if os.path.exists(webp_target):
-                          os.remove(webp_target)
-                      pil_ok = True
-                  except Exception:
-                      pil_ok = False
-                  if not pil_ok:
-                      if os.path.exists(webp_target):
-                          # Keep valid default webp so mipmap/ic_launcher always resolves
-                          pass
-                      else:
-                          make_solid_png(png_target)
+                  continue
+
+              converted = False
+              try:
+                  from PIL import Image
+                  img = Image.open(src).convert("RGBA")
+                  img.save(png_target, format="PNG")
+                  if os.path.exists(webp_target):
+                      os.remove(webp_target)
+                  converted = True
+              except Exception:
+                  converted = False
+
+              if not converted:
+                  converted = convert_with_ffmpeg(src, png_target)
+                  if converted and os.path.exists(webp_target):
+                      os.remove(webp_target)
+
+              if not converted:
+                  if os.path.exists(webp_target):
+                      pass
+                  else:
+                      make_solid_png(png_target)
           PYEOF
           fi
           cd android
