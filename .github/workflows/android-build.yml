@@ -75,11 +75,32 @@ jobs:
             fi
           done
           if [ -n "$ICON_SRC" ]; then
-            for dir in android/app/src/main/res/mipmap-*; do
-              mkdir -p "$dir"
-              rm -f "$dir/ic_launcher.png" "$dir/ic_launcher.webp"
-              cp "$ICON_SRC" "$dir/ic_launcher.png"
-            done
+            ICON_SRC="$ICON_SRC" python3 - <<'PYEOF'
+          import glob, os, shutil
+
+          src = os.environ.get("ICON_SRC", "")
+          for d in glob.glob("android/app/src/main/res/mipmap-*"):
+              if not os.path.isdir(d):
+                  continue
+              png_target = os.path.join(d, "ic_launcher.png")
+              webp_target = os.path.join(d, "ic_launcher.webp")
+              with open(src, "rb") as f:
+                  header = f.read(8)
+              if header == b"\x89PNG\r\n\x1a\n":
+                  if os.path.exists(webp_target):
+                      os.remove(webp_target)
+                  shutil.copyfile(src, png_target)
+              else:
+                  try:
+                      from PIL import Image
+                      if os.path.exists(webp_target):
+                          os.remove(webp_target)
+                      img = Image.open(src).convert("RGBA")
+                      img.save(png_target, format="PNG")
+                  except Exception:
+                      if os.path.exists(png_target):
+                          os.remove(png_target)
+          PYEOF
           fi
           cd android
           chmod +x gradlew
