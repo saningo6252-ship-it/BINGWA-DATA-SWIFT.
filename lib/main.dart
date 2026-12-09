@@ -447,7 +447,7 @@ class MpesaService {
     return digits;
   }
 
-  static Future> sendStkPush({
+  static Future<dynamic> sendStkPush({
     required String phone,
     required int amount,
     required String orderId,
