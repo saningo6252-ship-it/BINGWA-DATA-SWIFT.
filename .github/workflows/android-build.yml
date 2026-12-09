@@ -58,7 +58,7 @@ jobs:
                           android:resource="@style/NormalTheme" />
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN"/>
-                          <category android:name="android.intent.category.LAUNCHER"/>
+                          <category android:name="android:name.LAUNCHER"/>
                       </intent-filter>
                   </activity>
                   <meta-data
@@ -76,30 +76,62 @@ jobs:
           done
           if [ -n "$ICON_SRC" ]; then
             ICON_SRC="$ICON_SRC" python3 - <<'PYEOF'
-          import glob, os, shutil
+          import glob, os, shutil, struct, zlib
+
+          def make_solid_png(path, size=192, rgba=(0, 128, 0, 255)):
+              r, g, b, a = rgba
+              row = bytes([r, g, b, a]) * size
+              raw = b"".join(b"\x00" + row for _ in range(size))
+
+              def chunk(tag, data):
+                  crc = zlib.crc32(tag + data) & 0xFFFFFFFF
+                  return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", crc)
+
+              ihdr = struct.pack("!IIBBBBB", size, size, 8, 6, 0, 0, 0)
+              idat = zlib.compress(raw, level=9)
+              png_bytes = (
+                  b"\x89PNG\r\n\x1a\n"
+                  + chunk(b"IHDR", ihdr)
+                  + chunk(b"IDAT", idat)
+                  + chunk(b"IEND", b"")
+              )
+              with open(path, "wb") as f:
+                  f.write(png_bytes)
 
           src = os.environ.get("ICON_SRC", "")
+          is_real_png = False
+          if src and os.path.exists(src):
+              with open(src, "rb") as f:
+                  is_real_png = (f.read(8) == b"\x89PNG\r\n\x1a\n")
+
           for d in glob.glob("android/app/src/main/res/mipmap-*"):
               if not os.path.isdir(d):
                   continue
               png_target = os.path.join(d, "ic_launcher.png")
               webp_target = os.path.join(d, "ic_launcher.webp")
-              with open(src, "rb") as f:
-                  header = f.read(8)
-              if header == b"\x89PNG\r\n\x1a\n":
+              if os.path.exists(png_target):
+                  os.remove(png_target)
+              if is_real_png:
                   if os.path.exists(webp_target):
                       os.remove(webp_target)
                   shutil.copyfile(src, png_target)
               else:
+                  pil_ok = False
                   try:
                       from PIL import Image
-                      if os.path.exists(webp_target):
-                          os.remove(webp_target)
                       img = Image.open(src).convert("RGBA")
                       img.save(png_target, format="PNG")
+                      if os.path.exists(webp_target):
+                          os.remove(webp_target)
+                      pil_ok = True
                   except Exception:
-                      if os.path.exists(png_target):
-                          os.remove(png_target)
+                      pil_ok = False
+                  if not pil_ok:
+                      if os.path.exists(webp_target):
+                          # Keep valid default webp so mipmap/ic_launcher always resolves
+                          pass
+                      else:
+                          make_solid_png(png_target)
           PYEOF
           fi
           cd android
