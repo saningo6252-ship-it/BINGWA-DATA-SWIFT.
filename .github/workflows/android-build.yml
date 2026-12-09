@@ -67,6 +67,20 @@ jobs:
               </application>
           </manifest>
           EOF
+          ICON_SRC=""
+          for candidate in "app_icon.jpg" "assets/app_icon.jpg" "app_icon.png" "assets/app_icon.png"; do
+            if [ -f "$candidate" ]; then
+              ICON_SRC="$candidate"
+              break
+            fi
+          done
+          if [ -n "$ICON_SRC" ]; then
+            for dir in android/app/src/main/res/mipmap-*; do
+              mkdir -p "$dir"
+              rm -f "$dir/ic_launcher.png" "$dir/ic_launcher.webp"
+              cp "$ICON_SRC" "$dir/ic_launcher.png"
+            done
+          fi
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease -x lintVitalAnalyzeRelease
