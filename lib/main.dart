@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -427,6 +428,128 @@ class Catalogue68 {
   ];
 }
 
+class MpesaService {
+  static const String stkEndpointUrl =
+      '$kSupabaseUrl/functions/v1/mpesa-callback';
+
+  static String formatKenyanPhone(String rawPhone) {
+    final digits = rawPhone.replaceAll(RegExp(r'\D'), '');
+    if (digits.startsWith('0') && digits.length == 10) {
+      return '254${digits.substring(1)}';
+    }
+    if (digits.startsWith('254') && digits.length == 12) {
+      return digits;
+    }
+    if (digits.length == 9 &&
+        (digits.startsWith('7') || digits.startsWith('1'))) {
+      return '254$digits';
+    }
+    return digits;
+  }
+
+  static Future> sendStkPush({
+    required String phone,
+    required int amount,
+    required String orderId,
+    String? offerId,
+    String? bundleName,
+    String? network,
+    String? category,
+  }) async {
+    final formattedPhone = formatKenyanPhone(phone);
+    final uri = Uri.parse(stkEndpointUrl);
+
+    final client = HttpClient();
+    try {
+      final request = await client.postUrl(uri);
+      request.headers.set('Content-Type', 'application/json');
+      request.headers.set('apikey', kSupabasePublishableKey);
+      request.headers.set('Authorization', 'Bearer $kSupabasePublishableKey');
+
+      request.write(
+        jsonEncode({
+          'phone': formattedPhone,
+          'amount': amount,
+          'order_id': orderId,
+          'offer_id': offerId,
+          'bundle_name': bundleName,
+          'network': network,
+          'category': category,
+          'account_reference': 'BingwaDataSwift',
+          'transaction_desc': 'Bingwa Data Swift Bundle',
+        }),
+      );
+
+      final response = await request.close();
+      final responseBody = await response.transform(utf8.decoder).join();
+
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        throw Exception(
+          'STK Push failed (${response.statusCode}): $responseBody',
+        );
+      }
+
+      if (responseBody.trim().isEmpty) {
+        return {
+          'CheckoutRequestID': orderId,
+          'CustomerMessage':
+              'STK Push sent to $formattedPhone. Enter your M-Pesa PIN.',
+        };
+      }
+
+      final decoded = jsonDecode(responseBody);
+      if (decoded is Map<String, dynamic>) {
+        if (decoded['stk'] is Map) {
+          return Map<String, dynamic>.from(decoded['stk'] as Map);
+        }
+        return decoded;
+      }
+
+      return {
+        'CheckoutRequestID': orderId,
+        'CustomerMessage': responseBody,
+      };
+    } finally {
+      client.close();
+    }
+  }
+}
+
+Widget buildBingwaLogoBox({
+  required double size,
+  double radius = 12,
+  Color backgroundColor = const Color(0xFF040D26),
+  Color borderColor = BDSColors.primaryGreen,
+}) {
+  return Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      color: backgroundColor,
+      borderRadius: BorderRadius.circular(radius),
+      border: Border.all(color: borderColor, width: 1.5),
+    ),
+    padding: EdgeInsets.all(size * 0.05),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(radius * 0.7),
+      child: Image.asset(
+        Catalogue68.promoBannerImage,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.high,
+        errorBuilder: (_, __, ___) => const Center(
+          child: Text(
+            'BDS',
+            style: TextStyle(
+              color: BDSColors.pureWhite,
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
 class LegalContent {
   static const String privacyPolicy = '''
 1. Information We Collect & Use
@@ -813,7 +936,7 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
   List<AdItem> _ads = [
     const AdItem(
       id: 'ad_1',
-      title: 'Tunauza Data, Minutes & Airtime',
+      title: 'Tunauza Data 🎁, SMS 🎁 & Minutes 🎁',
       subtitle: 'Pata bundles za bei nafuu papo hapo kwa M-Pesa STK Push.',
       iconCodePoint: 0xe0e8,
       mediaType: 'ad',
@@ -1933,12 +2056,13 @@ class MainShellScreen extends StatefulWidget {
 class _MainShellScreenState extends State<MainShellScreen> {
   int _navIndex = 0;
 
-  void _openNetwork(String network) {
+  void _openNetwork(String network, {String initialCategory = 'ALL'}) {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => NetworkOffersScreen(
           network: network,
+          initialCategory: initialCategory,
           offers: widget.offers,
           storeOpen: widget.storeOpen,
           onRecordStkAttempt: widget.onRecordStkAttempt,
@@ -2002,7 +2126,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
         storeOpen: widget.storeOpen,
         ads: widget.ads,
         onProfileTap: _openAccount,
-        onNetworkTap: _openNetwork,
+        onNetworkTap: (net) => _openNetwork(net),
+        onCategoryShortcutTap: (category) =>
+            _openNetwork('SAFARICOM', initialCategory: category),
         onJumpToSupport: () => setState(() => _navIndex = 3),
       ),
       ReferTabScreen(
@@ -2048,6 +2174,7 @@ class HomeTabScreen extends StatelessWidget {
   final List<AdItem> ads;
   final VoidCallback onProfileTap;
   final ValueChanged<String> onNetworkTap;
+  final ValueChanged<String> onCategoryShortcutTap;
   final VoidCallback onJumpToSupport;
 
   const HomeTabScreen({
@@ -2058,6 +2185,7 @@ class HomeTabScreen extends StatelessWidget {
     required this.ads,
     required this.onProfileTap,
     required this.onNetworkTap,
+    required this.onCategoryShortcutTap,
     required this.onJumpToSupport,
   });
 
@@ -2125,11 +2253,11 @@ class HomeTabScreen extends StatelessWidget {
                   Text(
                     customAd != null && customAd.title.isNotEmpty
                         ? customAd.title
-                        : 'Tunauza Data, Minutes & Airtime',
+                        : 'Tunauza Data 🎁, SMS 🎁 & Minutes 🎁',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      fontSize: 15,
+                      fontSize: 14.5,
                       fontWeight: FontWeight.w800,
                       color: BDSColors.blackText,
                       height: 1.2,
@@ -2153,43 +2281,147 @@ class HomeTabScreen extends StatelessWidget {
               ),
             ),
           ),
-          Expanded(
-            flex: 4,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(4, 10, 12, 10),
             child: SizedBox(
-              height: 122,
+              width: 112,
+              height: 112,
               child: hasCustomFile
-                  ? Image.file(
-                      File(customAd.mediaPath!),
-                      cacheWidth: bannerPx,
-                      cacheHeight: bannerPx,
-                      filterQuality: FilterQuality.high,
-                      fit: BoxFit.cover,
-                      alignment: Alignment.topCenter,
+                  ? Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF040D26),
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(
+                            color: BDSColors.primaryGreen, width: 1.5),
+                      ),
+                      padding: const EdgeInsets.all(4),
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(10),
+                        child: Image.file(
+                          File(customAd.mediaPath!),
+                          cacheWidth: bannerPx,
+                          cacheHeight: bannerPx,
+                          filterQuality: FilterQuality.high,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
                     )
-                  : Image.asset(
-                      Catalogue68.promoBannerImage,
-                      cacheWidth: bannerPx,
-                      cacheHeight: bannerPx,
-                      filterQuality: FilterQuality.high,
-                      fit: BoxFit.cover,
-                      alignment: Alignment.topCenter,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          color: BDSColors.primaryGreen.withOpacity(0.12),
-                          child: const Center(
-                            child: Icon(
-                              Icons.sentiment_satisfied_alt_rounded,
-                              color: BDSColors.primaryGreen,
-                              size: 46,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+                  : buildBingwaLogoBox(size: 112, radius: 14),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildMiddleHighlightsRow() {
+    return Row(
+      children: [
+        Expanded(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => onCategoryShortcutTap('DATA'),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+              decoration: BoxDecoration(
+                color: BDSColors.softGreenBg,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: BDSColors.primaryGreen, width: 1.1),
+              ),
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.wifi_rounded,
+                      size: 16, color: BDSColors.primaryGreen),
+                  SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      'Data 🎁',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: BDSColors.blackText,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => onCategoryShortcutTap('SMS'),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+              decoration: BoxDecoration(
+                color: BDSColors.amberBg,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: BDSColors.amberText, width: 1.1),
+              ),
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.sms_rounded,
+                      size: 16, color: BDSColors.amberText),
+                  SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      'SMS 🎁',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: BDSColors.blackText,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () => onCategoryShortcutTap('MINUTES'),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 8),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF0F9FF),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: const Color(0xFF0284C7), width: 1.1),
+              ),
+              child: const Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(Icons.call_rounded,
+                      size: 16, color: Color(0xFF0284C7)),
+                  SizedBox(width: 4),
+                  Flexible(
+                    child: Text(
+                      'Minutes 🎁',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: BDSColors.blackText,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -2329,26 +2561,7 @@ class HomeTabScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Container(
-                            width: 46,
-                            height: 46,
-                            decoration: BoxDecoration(
-                              color: BDSColors.pureWhite,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                  color: BDSColors.primaryGreen, width: 2),
-                            ),
-                            child: const Center(
-                              child: Text(
-                                'BDS',
-                                style: TextStyle(
-                                  color: BDSColors.blackText,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ),
-                          ),
+                          buildBingwaLogoBox(size: 46, radius: 12),
                           const SizedBox(width: 10),
                           const Expanded(
                             child: Column(
@@ -2427,9 +2640,11 @@ class HomeTabScreen extends StatelessWidget {
                       ],
                       const SizedBox(height: 14),
                       _buildPromoBanner(context),
+                      const SizedBox(height: 12),
+                      _buildMiddleHighlightsRow(),
                     ],
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 18),
                   GridView.count(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -2488,6 +2703,7 @@ class HomeTabScreen extends StatelessWidget {
 
 class NetworkOffersScreen extends StatefulWidget {
   final String network;
+  final String initialCategory;
   final List<OfferModel> offers;
   final bool storeOpen;
   final ValueChanged<OrderRecord> onRecordStkAttempt;
@@ -2496,6 +2712,7 @@ class NetworkOffersScreen extends StatefulWidget {
   const NetworkOffersScreen({
     super.key,
     required this.network,
+    this.initialCategory = 'ALL',
     required this.offers,
     required this.storeOpen,
     required this.onRecordStkAttempt,
@@ -2507,7 +2724,13 @@ class NetworkOffersScreen extends StatefulWidget {
 }
 
 class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
-  String _selectedCategoryTab = 'ALL';
+  late String _selectedCategoryTab;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedCategoryTab = widget.initialCategory;
+  }
 
   String _formatKshPrice(OfferModel item) {
     if (item.fixedPriceKes != null) {
@@ -2618,12 +2841,12 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
             child: Row(
               children: [
                 _buildCategoryPill('All', 'ALL', brand),
-                const SizedBox(width: 8),
-                _buildCategoryPill('Data', 'DATA', brand),
-                const SizedBox(width: 8),
-                _buildCategoryPill('Minutes', 'MINUTES', brand),
-                const SizedBox(width: 8),
-                _buildCategoryPill('SMS', 'SMS', brand),
+                const SizedBox(width: 6),
+                _buildCategoryPill('Data 🎁', 'DATA', brand),
+                const SizedBox(width: 6),
+                _buildCategoryPill('Minutes 🎁', 'MINUTES', brand),
+                const SizedBox(width: 6),
+                _buildCategoryPill('SMS 🎁', 'SMS', brand),
               ],
             ),
           ),
@@ -2817,7 +3040,7 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
       child: GestureDetector(
         onTap: () => setState(() => _selectedCategoryTab = key),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
           decoration: BoxDecoration(
             color: isSelected ? brand.primary : brand.softBg,
             borderRadius: BorderRadius.circular(10),
@@ -2829,8 +3052,10 @@ class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
           alignment: Alignment.center,
           child: Text(
             label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 12.5,
+              fontSize: 12,
               fontWeight: FontWeight.w700,
               color: isSelected ? DataPageColors.buyTextWhite : brand.primary,
             ),
@@ -2924,36 +3149,76 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
 
     final amount = int.parse(_amountCtrl.text.trim());
     final orderId = 'ORD-${DateTime.now().millisecondsSinceEpoch}';
-    final paymentPhone = _paymentCtrl.text.trim();
+    final paymentPhone =
+        MpesaService.formatKenyanPhone(_paymentCtrl.text.trim());
 
     setState(() {
       _isSending = true;
-      _statusMsg = 'CHECKING: Preparing order & M-Pesa STK Push prompt...';
+      _statusMsg = 'SENDING STK PUSH: Requesting M-Pesa prompt...';
     });
 
-    await Future.delayed(const Duration(milliseconds: 600));
     final completedTime = _formatNowTime();
 
-    widget.onRecordStkAttempt(
-      OrderRecord(
+    try {
+      final resp = await MpesaService.sendStkPush(
+        phone: paymentPhone,
+        amount: amount,
+        orderId: orderId,
+        offerId: widget.offer.id,
+        bundleName: widget.offer.name,
+        network: widget.offer.network,
+        category: widget.offer.category,
+      );
+
+      final checkoutRef = (resp['CheckoutRequestID'] ??
+              resp['checkout_request_id'] ??
+              'STK-INIT-$orderId')
+          .toString();
+      final customerMsg = (resp['CustomerMessage'] ??
+              resp['message'] ??
+              'STK Push sent to $paymentPhone. Enter your M-Pesa PIN.')
+          .toString();
+
+      final orderRecord = OrderRecord(
         orderId: orderId,
         network: widget.offer.network,
         bundleName: widget.offer.name,
         paymentPhone: paymentPhone,
         amountKes: amount,
-        paymentRef: 'STK-INIT-$orderId',
+        paymentRef: checkoutRef,
         dateLabel: completedTime,
-        paymentStatus: 'PENDING - Ksh $amount STK prompt',
-        deliveryStatus: 'Queued (${widget.offer.validity})',
-      ),
-    );
+        paymentStatus: 'STK SENT - Ksh $amount ($customerMsg)',
+        deliveryStatus: 'Processing (${widget.offer.validity})',
+      );
 
-    if (!mounted) return;
-    setState(() {
-      _isSending = false;
-      _statusMsg =
-          'ORDER LOGGED: Ksh $amount for ${widget.offer.name} ($paymentPhone • $orderId). Check History tab.';
-    });
+      widget.onRecordStkAttempt(orderRecord);
+
+      try {
+        await supabase.from('orders').insert({
+          'order_id': orderId,
+          'network': widget.offer.network,
+          'bundle_name': widget.offer.name,
+          'phone': paymentPhone,
+          'amount': amount,
+          'payment_ref': checkoutRef,
+          'status': 'STK_SENT',
+          'created_at': DateTime.now().toIso8601String(),
+        });
+      } catch (_) {}
+
+      if (!mounted) return;
+      setState(() {
+        _isSending = false;
+        _statusMsg =
+            '$customerMsg\nOrder: $orderId ($paymentPhone). Check History tab.';
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _isSending = false;
+        _statusMsg = 'STK Push error: $e';
+      });
+    }
   }
 
   @override
