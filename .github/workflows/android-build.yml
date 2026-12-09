@@ -31,8 +31,12 @@ jobs:
 
       - name: Build Android APK
         run: |
+          mkdir -p android
           echo "sdk.dir=$ANDROID_HOME" > android/local.properties
           echo "flutter.sdk=$FLUTTER_ROOT" >> android/local.properties
+          if [ ! -f "android/gradlew" ]; then
+            flutter create --platforms=android .
+          fi
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease -x lintVitalAnalyzeRelease
