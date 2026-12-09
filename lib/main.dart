@@ -8,8 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'mpesa_service.dart';
-
 const String kSupabaseUrl = 'https://fjorzgowplrsfohozlhd.supabase.co';
 const String kSupabasePublishableKey =
     'sb_publishable_cNCrYuy6BDDTYC2j4gYSYw_P6cnWVVK';
@@ -2930,67 +2928,32 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
 
     setState(() {
       _isSending = true;
-      _statusMsg = 'CHECKING: Sending M-Pesa STK Push prompt...';
+      _statusMsg = 'CHECKING: Preparing order & M-Pesa STK Push prompt...';
     });
 
-    try {
-      final response = await MpesaService.sendStkPush(
-        phone: paymentPhone,
-        amount: amount,
+    await Future.delayed(const Duration(milliseconds: 600));
+    final completedTime = _formatNowTime();
+
+    widget.onRecordStkAttempt(
+      OrderRecord(
         orderId: orderId,
-      );
+        network: widget.offer.network,
+        bundleName: widget.offer.name,
+        paymentPhone: paymentPhone,
+        amountKes: amount,
+        paymentRef: 'STK-INIT-$orderId',
+        dateLabel: completedTime,
+        paymentStatus: 'PENDING - Ksh $amount STK prompt',
+        deliveryStatus: 'Queued (${widget.offer.validity})',
+      ),
+    );
 
-      final stkMap =
-          response['stk'] is Map ? response['stk'] as Map : <dynamic, dynamic>{};
-      final checkoutId = stkMap['CheckoutRequestID']?.toString() ??
-          'Awaiting Daraja Callback';
-      final customerMsg = stkMap['CustomerMessage']?.toString() ??
-          'STK Push sent. Enter your M-Pesa PIN on your phone.';
-      final completedTime = _formatNowTime();
-
-      widget.onRecordStkAttempt(
-        OrderRecord(
-          orderId: orderId,
-          network: widget.offer.network,
-          bundleName: widget.offer.name,
-          paymentPhone: paymentPhone,
-          amountKes: amount,
-          paymentRef: checkoutId,
-          dateLabel: completedTime,
-          paymentStatus: 'SUCCESS - Ksh $amount paid',
-          deliveryStatus: 'Sent (${widget.offer.validity})',
-        ),
-      );
-
-      if (!mounted) return;
-      setState(() {
-        _isSending = false;
-        _statusMsg = 'SUCCESS: Ksh $amount paid ($customerMsg • $orderId)';
-      });
-    } catch (e) {
-      final failedTime = _formatNowTime();
-
-      widget.onRecordStkAttempt(
-        OrderRecord(
-          orderId: orderId,
-          network: widget.offer.network,
-          bundleName: widget.offer.name,
-          paymentPhone: paymentPhone,
-          amountKes: amount,
-          paymentRef: 'STK Request Failed',
-          dateLabel: failedTime,
-          paymentStatus: 'FAILED - Ksh $amount',
-          deliveryStatus: 'Not Sent',
-        ),
-      );
-
-      if (!mounted) return;
-      setState(() {
-        _isSending = false;
-        _statusMsg =
-            'FAILED: ${e.toString().replaceFirst('Exception: ', '')}';
-      });
-    }
+    if (!mounted) return;
+    setState(() {
+      _isSending = false;
+      _statusMsg =
+          'ORDER LOGGED: Ksh $amount for ${widget.offer.name} ($paymentPhone • $orderId). Check History tab.';
+    });
   }
 
   @override
@@ -3067,7 +3030,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
                     foregroundColor: DataPageColors.buyTextWhite,
                   ),
                   child: Text(
-                      _isSending ? 'Sending STK Push...' : 'Confirm & Pay'),
+                      _isSending ? 'Processing...' : 'Confirm & Pay'),
                 ),
               ),
               if (_statusMsg.isNotEmpty) ...[
