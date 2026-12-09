@@ -1,3 +1,16 @@
+Flutter failed to read file at "/home/runner/work/BINGWA-DATA-SWIFT./BINGWA-DATA-SWIFT./android/app/build.gradle". The file or directory could not be found.
+PathNotFoundException: Cannot open file, path = '.../android/app/build.gradle' (OS Error: No such file or directory, errno = 2)
+```[span_0](start_span)[span_0](end_span)
+
+### Sababu ya Kosa
+* Flutter haikupata `android/app/build.gradle` (kwa sababu project yako inawezekana inatumia **`android/app/build.gradle.kts`**—Kotlin DSL—au folder ya `android` haipo kwenye root ya repo)[span_1](start_span)[span_1](end_span).
+* Pia `--config-only` kwenye Flutter inajaribu kusoma `android/app/build.gradle`, na ikikosa inasimama kabla hata ya kufika kwenye `./gradlew`[span_2](start_span)[span_2](end_span).
+
+### Suluhisho la Haraka Ndani ya `.github/workflows/android-build.yml`
+
+Badala ya kutegemea `flutter build apk --config-only` peke yake, tunaweza kutengeneza `android/local.properties` moja kwa moja kisha kuendesha `./gradlew assembleRelease -x lintVitalAnalyzeRelease` (na kama `build.gradle` haipo lakini `build.gradle.kts` ipo, `./gradlew` itajenga kawaida):
+
+```yaml
 name: Build Release APK
 
 on:
@@ -31,7 +44,8 @@ jobs:
 
       - name: Build Android APK
         run: |
-          flutter build apk --release --no-tree-shake-icons --config-only
+          echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+          echo "flutter.sdk=$FLUTTER_ROOT" >> android/local.properties
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease -x lintVitalAnalyzeRelease
