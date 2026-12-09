@@ -430,7 +430,7 @@ class Catalogue68 {
 
 class MpesaService {
   static const String stkEndpointUrl =
-      '$kSupabaseUrl/functions/v1/mpesa-callback';
+      '$kSupabaseUrl/functions/v1/mpesa-stk';
 
   static String formatKenyanPhone(String rawPhone) {
     final digits = rawPhone.replaceAll(RegExp(r'\D'), '');
