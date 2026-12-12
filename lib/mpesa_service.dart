@@ -23,7 +23,7 @@ class MpesaService {
     return digits;
   }
 
-  static Future> sendStkPush({
+  static Future sendStkPush({
     required String phone,
     required int amount,
     required String orderId,
@@ -57,8 +57,7 @@ class MpesaService {
     }
 
     if (response.statusCode >= 200 && response.statusCode < 300) {
-      if (decoded is Map<String, dynamic>) return decoded;
-      if (decoded is Map) return Map<String, dynamic>.from(decoded);
+      if (decoded is Map) return decoded;
       return {'data': decoded};
     }
 
