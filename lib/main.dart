@@ -288,6 +288,7 @@ class Catalogue68 {
   static const String displayBrandName = 'Bingwa Data Swift';
   static const String brandSubline = 'Fast · Reliable · Affordable';
   static const String tagline = 'Bundles and airtime that keep you connected.';
+  static const String appLogoAsset = 'assets/images/logo.png';
   static const String promoBannerImage = 'IMG-20261208-WA1908.jpg';
   static const String whatsappPhone = '0794363801';
   static const String callPhone = '0794363801';
@@ -684,6 +685,69 @@ Future<String?> pickVideoFromGallery(BuildContext context) async {
   } catch (_) {
     return null;
   }
+}
+
+Widget buildBrandLogoBadge({double size = 46, double radius = 12}) {
+  return ClipRRect(
+    borderRadius: BorderRadius.circular(radius),
+    child: Container(
+      width: size,
+      height: size,
+      color: const Color(0xFF030B3C),
+      child: Image.asset(
+        Catalogue68.appLogoAsset,
+        width: size,
+        height: size,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) {
+          return Container(
+            padding: const EdgeInsets.all(4),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                colors: [Color(0xFF040D4A), Color(0xFF010626)],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.bolt_rounded,
+                  color: const Color(0xFF16E022),
+                  size: size * 0.42,
+                ),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: const Text(
+                    'BINGWA',
+                    style: TextStyle(
+                      color: BDSColors.pureWhite,
+                      fontSize: 9,
+                      fontWeight: FontWeight.w900,
+                      height: 1.0,
+                    ),
+                  ),
+                ),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: const Text(
+                    'DATA SWIFT',
+                    style: TextStyle(
+                      color: Color(0xFF16E022),
+                      fontSize: 6.5,
+                      fontWeight: FontWeight.w800,
+                      height: 1.05,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
+  );
 }
 
 Widget buildAvatarWidget({
@@ -1197,8 +1261,10 @@ class SplashScreen extends StatelessWidget {
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
-            children: const [
-              Text(
+            children: [
+              buildBrandLogoBadge(size: 86, radius: 20),
+              const SizedBox(height: 18),
+              const Text(
                 'Welcome!',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -1207,8 +1273,8 @@ class SplashScreen extends StatelessWidget {
                   color: BDSColors.primaryGreen,
                 ),
               ),
-              SizedBox(height: 12),
-              Text(
+              const SizedBox(height: 10),
+              const Text(
                 'Welcome to ${Catalogue68.appName}',
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -1217,8 +1283,8 @@ class SplashScreen extends StatelessWidget {
                   color: BDSColors.blackText,
                 ),
               ),
-              SizedBox(height: 8),
-              Text(
+              const SizedBox(height: 8),
+              const Text(
                 Catalogue68.tagline,
                 textAlign: TextAlign.center,
                 style: TextStyle(
@@ -1906,12 +1972,13 @@ class MainShellScreen extends StatefulWidget {
 class _MainShellScreenState extends State<MainShellScreen> {
   int _navIndex = 0;
 
-  void _openNetwork(String network) {
+  void _openNetwork(String network, {String initialCategory = 'ALL'}) {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (_) => NetworkOffersScreen(
           network: network,
+          initialCategory: initialCategory,
           offers: widget.offers,
           storeOpen: widget.storeOpen,
           onRecordStkAttempt: widget.onRecordStkAttempt,
@@ -1975,7 +2042,9 @@ class _MainShellScreenState extends State<MainShellScreen> {
         storeOpen: widget.storeOpen,
         ads: widget.ads,
         onProfileTap: _openAccount,
-        onNetworkTap: _openNetwork,
+        onNetworkTap: (net) => _openNetwork(net),
+        onCategoryShortcutTap: (category) =>
+            _openNetwork('SAFARICOM', initialCategory: category),
         onJumpToSupport: () => setState(() => _navIndex = 3),
       ),
       ReferTabScreen(
@@ -2021,6 +2090,7 @@ class HomeTabScreen extends StatelessWidget {
   final List<AdItem> ads;
   final VoidCallback onProfileTap;
   final ValueChanged<String> onNetworkTap;
+  final ValueChanged<String> onCategoryShortcutTap;
   final VoidCallback onJumpToSupport;
 
   const HomeTabScreen({
@@ -2031,6 +2101,7 @@ class HomeTabScreen extends StatelessWidget {
     required this.ads,
     required this.onProfileTap,
     required this.onNetworkTap,
+    required this.onCategoryShortcutTap,
     required this.onJumpToSupport,
   });
 
@@ -2046,19 +2117,12 @@ class HomeTabScreen extends StatelessWidget {
       width: double.infinity,
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [
-            Color(0xFFE9F9EF),
-            Color(0xFFD2F4DF),
-          ],
-          begin: Alignment.centerLeft,
-          end: Alignment.centerRight,
-        ),
+        color: BDSColors.pureWhite,
         borderRadius: BorderRadius.circular(18),
         border: Border.all(color: BDSColors.primaryGreen, width: 1.5),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.06),
+            color: Colors.black.withOpacity(0.05),
             blurRadius: 10,
             offset: const Offset(0, 3),
           ),
@@ -2126,34 +2190,68 @@ class HomeTabScreen extends StatelessWidget {
           ),
           Expanded(
             flex: 4,
-            child: SizedBox(
+            child: Container(
               height: 122,
-              child: hasCustomFile
-                  ? Image.file(
-                      File(customAd.mediaPath!),
-                      fit: BoxFit.cover,
-                      alignment: Alignment.topCenter,
-                    )
-                  : Image.asset(
-                      Catalogue68.promoBannerImage,
-                      fit: BoxFit.cover,
-                      alignment: Alignment.topCenter,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Container(
-                          color: BDSColors.primaryGreen.withOpacity(0.12),
-                          child: const Center(
-                            child: Icon(
-                              Icons.sentiment_satisfied_alt_rounded,
-                              color: BDSColors.primaryGreen,
-                              size: 46,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
+              color: BDSColors.pureWhite,
+              padding: const EdgeInsets.all(10),
+              child: Center(
+                child: hasCustomFile
+                    ? ClipRRect(
+                        borderRadius: BorderRadius.circular(14),
+                        child: Image.file(
+                          File(customAd.mediaPath!),
+                          width: 96,
+                          height: 96,
+                          fit: BoxFit.cover,
+                        ),
+                      )
+                    : buildBrandLogoBadge(size: 96, radius: 18),
+              ),
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildCategoryBox({
+    required String label,
+    required String categoryKey,
+  }) {
+    return Expanded(
+      child: GestureDetector(
+        onTap: () => onCategoryShortcutTap(categoryKey),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
+          decoration: BoxDecoration(
+            color: BDSColors.softGreenBg,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: BDSColors.primaryGreen.withOpacity(0.35),
+              width: 1,
+            ),
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                '🎁',
+                style: TextStyle(fontSize: 22),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w700,
+                  color: BDSColors.blackText,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -2253,20 +2351,14 @@ class HomeTabScreen extends StatelessWidget {
                 color: buttonBgColor,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    'Open',
-                    style: TextStyle(
-                      color: buttonFgColor,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  const SizedBox(width: 4),
-                  Icon(Icons.arrow_forward, color: buttonFgColor, size: 15),
-                ],
+              alignment: Alignment.center,
+              child: Text(
+                'Open',
+                style: TextStyle(
+                  color: buttonFgColor,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ),
           ],
@@ -2294,26 +2386,7 @@ class HomeTabScreen extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Container(
-                            width: 46,
-                            height: 46,
-                            decoration: BoxDecoration(
-                              color: BDSColors.pureWhite,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                  color: BDSColors.primaryGreen, width: 2),
-                            ),
-                            child: const Center(
-                              child: Text(
-                                'BDS',
-                                style: TextStyle(
-                                  color: BDSColors.blackText,
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                            ),
-                          ),
+                          buildBrandLogoBadge(size: 46, radius: 12),
                           const SizedBox(width: 10),
                           const Expanded(
                             child: Column(
@@ -2392,9 +2465,28 @@ class HomeTabScreen extends StatelessWidget {
                       ],
                       const SizedBox(height: 14),
                       _buildPromoBanner(context),
+                      const SizedBox(height: 14),
+                      Row(
+                        children: [
+                          _buildCategoryBox(
+                            label: 'Data',
+                            categoryKey: 'DATA',
+                          ),
+                          const SizedBox(width: 10),
+                          _buildCategoryBox(
+                            label: 'Minutes',
+                            categoryKey: 'MINUTES',
+                          ),
+                          const SizedBox(width: 10),
+                          _buildCategoryBox(
+                            label: 'SMS',
+                            categoryKey: 'SMS',
+                          ),
+                        ],
+                      ),
                     ],
                   ),
-                  const SizedBox(height: 28),
+                  const SizedBox(height: 16),
                   GridView.count(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -2453,6 +2545,7 @@ class HomeTabScreen extends StatelessWidget {
 
 class NetworkOffersScreen extends StatefulWidget {
   final String network;
+  final String initialCategory;
   final List<OfferModel> offers;
   final bool storeOpen;
   final ValueChanged<OrderRecord> onRecordStkAttempt;
@@ -2461,6 +2554,7 @@ class NetworkOffersScreen extends StatefulWidget {
   const NetworkOffersScreen({
     super.key,
     required this.network,
+    this.initialCategory = 'ALL',
     required this.offers,
     required this.storeOpen,
     required this.onRecordStkAttempt,
@@ -2472,7 +2566,13 @@ class NetworkOffersScreen extends StatefulWidget {
 }
 
 class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
-  String _selectedCategoryTab = 'ALL'; // ALL, DATA, MINUTES, SMS
+  late String _selectedCategoryTab; // ALL, DATA, MINUTES, SMS
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedCategoryTab = widget.initialCategory;
+  }
 
   String _formatKshPrice(OfferModel item) {
     if (item.fixedPriceKes != null) {
@@ -2846,6 +2946,21 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
     super.dispose();
   }
 
+  String _normalizeKenyanPhone(String input) {
+    final digits = input.replaceAll(RegExp(r'\D'), '');
+    if (digits.startsWith('0') && digits.length == 10) {
+      return '254${digits.substring(1)}';
+    }
+    if ((digits.startsWith('7') || digits.startsWith('1')) &&
+        digits.length == 9) {
+      return '254$digits';
+    }
+    if (digits.startsWith('254') && digits.length == 12) {
+      return digits;
+    }
+    return digits;
+  }
+
   String? _validatePhone(String? v) {
     final clean = (v ?? '').replaceAll(RegExp(r'\s+'), '');
     if (!RegExp(r'^(?:\+254|254|0)(?:7\d{8}|1\d{8})$').hasMatch(clean)) {
@@ -2897,7 +3012,8 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
 
     final amount = int.parse(_amountCtrl.text.trim());
     final orderId = 'ORD-${DateTime.now().millisecondsSinceEpoch}';
-    final paymentPhone = _paymentCtrl.text.trim();
+    final rawPhone = _paymentCtrl.text.trim();
+    final normalizedPhone = _normalizeKenyanPhone(rawPhone);
 
     setState(() {
       _isSending = true;
@@ -2906,7 +3022,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
 
     try {
       final response = await MpesaService.sendStkPush(
-        phone: paymentPhone,
+        phone: normalizedPhone,
         amount: amount,
         orderId: orderId,
       );
@@ -2924,7 +3040,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
           orderId: orderId,
           network: widget.offer.network,
           bundleName: widget.offer.name,
-          paymentPhone: paymentPhone,
+          paymentPhone: rawPhone,
           amountKes: amount,
           paymentRef: checkoutId,
           dateLabel: completedTime,
@@ -2946,7 +3062,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
           orderId: orderId,
           network: widget.offer.network,
           bundleName: widget.offer.name,
-          paymentPhone: paymentPhone,
+          paymentPhone: rawPhone,
           amountKes: amount,
           paymentRef: 'STK Request Failed',
           dateLabel: failedTime,
