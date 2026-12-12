@@ -288,7 +288,7 @@ class Catalogue68 {
   static const String displayBrandName = 'Bingwa Data Swift';
   static const String brandSubline = 'Fast · Reliable · Affordable';
   static const String tagline = 'Bundles and airtime that keep you connected.';
-  static const String appLogoAsset = 'assets/images/logo.png';
+  static const String appLogoAsset = 'assets/images/bingwa_icon.png';
   static const String promoBannerImage = 'IMG-20261208-WA1908.jpg';
   static const String whatsappPhone = '0794363801';
   static const String callPhone = '0794363801';
@@ -687,13 +687,68 @@ Future<String?> pickVideoFromGallery(BuildContext context) async {
   }
 }
 
+class _BingwaSwooshPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..shader = const LinearGradient(
+        colors: [Color(0xFF39FF4A), Color(0xFF00C818)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
+      ..style = PaintingStyle.fill;
+
+    final path = Path()
+      ..moveTo(size.width * 0.14, size.height * 0.72)
+      ..cubicTo(
+        size.width * 0.04,
+        size.height * 0.56,
+        size.width * 0.18,
+        size.height * 0.24,
+        size.width * 0.36,
+        size.height * 0.16,
+      )
+      ..cubicTo(
+        size.width * 0.31,
+        size.height * 0.32,
+        size.width * 0.33,
+        size.height * 0.44,
+        size.width * 0.44,
+        size.height * 0.45,
+      )
+      ..lineTo(size.width * 0.92, size.height * 0.14)
+      ..cubicTo(
+        size.width * 0.74,
+        size.height * 0.36,
+        size.width * 0.54,
+        size.height * 0.62,
+        size.width * 0.34,
+        size.height * 0.76,
+      )
+      ..cubicTo(
+        size.width * 0.24,
+        size.height * 0.82,
+        size.width * 0.18,
+        size.height * 0.78,
+        size.width * 0.14,
+        size.height * 0.72,
+      )
+      ..close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
 Widget buildBrandLogoBadge({double size = 46, double radius = 12}) {
   return ClipRRect(
     borderRadius: BorderRadius.circular(radius),
     child: Container(
       width: size,
       height: size,
-      color: const Color(0xFF030B3C),
+      color: const Color(0xFF020936),
       child: Image.asset(
         Catalogue68.appLogoAsset,
         width: size,
@@ -701,10 +756,10 @@ Widget buildBrandLogoBadge({double size = 46, double radius = 12}) {
         fit: BoxFit.cover,
         errorBuilder: (_, __, ___) {
           return Container(
-            padding: const EdgeInsets.all(4),
+            padding: EdgeInsets.all(size * 0.08),
             decoration: const BoxDecoration(
               gradient: LinearGradient(
-                colors: [Color(0xFF040D4A), Color(0xFF010626)],
+                colors: [Color(0xFF051363), Color(0xFF010524)],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               ),
@@ -712,32 +767,38 @@ Widget buildBrandLogoBadge({double size = 46, double radius = 12}) {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  Icons.bolt_rounded,
-                  color: const Color(0xFF16E022),
-                  size: size * 0.42,
-                ),
-                FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: const Text(
-                    'BINGWA',
-                    style: TextStyle(
-                      color: BDSColors.pureWhite,
-                      fontSize: 9,
-                      fontWeight: FontWeight.w900,
-                      height: 1.0,
+                Expanded(
+                  flex: 5,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: CustomPaint(
+                      painter: _BingwaSwooshPainter(),
                     ),
                   ),
                 ),
                 FittedBox(
                   fit: BoxFit.scaleDown,
-                  child: const Text(
-                    'DATA SWIFT',
+                  child: Text(
+                    'BINGWA',
                     style: TextStyle(
-                      color: Color(0xFF16E022),
-                      fontSize: 6.5,
-                      fontWeight: FontWeight.w800,
+                      color: BDSColors.pureWhite,
+                      fontSize: size * 0.18,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.3,
                       height: 1.05,
+                    ),
+                  ),
+                ),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    '— DATA SWIFT —',
+                    style: TextStyle(
+                      color: const Color(0xFF22E530),
+                      fontSize: size * 0.115,
+                      fontWeight: FontWeight.w900,
+                      fontStyle: FontStyle.italic,
+                      height: 1.1,
                     ),
                   ),
                 ),
