@@ -8,8 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'mpesa_service.dart';
-
 const String kSupabaseUrl = 'https://fjorzgowplrsfohozlhd.supabase.co';
 const String kSupabasePublishableKey =
     'sb_publishable_cNCrYuy6BDDTYC2j4gYSYw_P6cnWVVK';
@@ -192,7 +190,7 @@ class AdItem {
   final String title;
   final String subtitle;
   final int iconCodePoint;
-  final String mediaType; // 'ad' | 'image' | 'video'
+  final String mediaType;
   final String? mediaPath;
 
   const AdItem({
@@ -300,7 +298,6 @@ class Catalogue68 {
       'https://drive.usercontent.google.com/download?id=1JvbJbUdBNg-1LeMrQ-fD58ze6YAinugH&export=download&confirm=t';
 
   static const List<OfferModel> initialOffers = [
-    // SAFARICOM DATA
     OfferModel(id: 'saf_d_1', network: 'SAFARICOM', name: '10MB + 7 SMS', priceLabel: 'KES 6', fixedPriceKes: 6, validity: '24 Hours', category: 'DATA'),
     OfferModel(id: 'saf_d_2', network: 'SAFARICOM', name: '60MB + 15 SMS', priceLabel: 'KES 12', fixedPriceKes: 12, validity: '24 Hours', category: 'DATA'),
     OfferModel(id: 'saf_d_3', network: 'SAFARICOM', name: '250 MB', priceLabel: 'KES 20', fixedPriceKes: 20, validity: '24 Hours', category: 'DATA'),
@@ -322,8 +319,6 @@ class Catalogue68 {
     OfferModel(id: 'saf_d_19', network: 'SAFARICOM', name: '7GB Data', priceLabel: 'KES 505', fixedPriceKes: 505, validity: '7 Days', category: 'DATA'),
     OfferModel(id: 'saf_d_20', network: 'SAFARICOM', name: '21GB Data', priceLabel: 'KES 1,005', fixedPriceKes: 1005, validity: '30 Days', category: 'DATA'),
     OfferModel(id: 'saf_d_21', network: 'SAFARICOM', name: '8GB + 400 Minutes', priceLabel: 'KES 1,020', fixedPriceKes: 1020, validity: '30 Days', category: 'DATA'),
-
-    // SAFARICOM MINUTES
     OfferModel(id: 'saf_m_1', network: 'SAFARICOM', name: '45 Minutes', priceLabel: 'KES 22', fixedPriceKes: 22, validity: '3 Hours', category: 'MINUTES'),
     OfferModel(id: 'saf_m_2', network: 'SAFARICOM', name: '350 Flex', priceLabel: 'KES 24', fixedPriceKes: 24, validity: 'Till Midnight', category: 'MINUTES'),
     OfferModel(id: 'saf_m_3', network: 'SAFARICOM', name: '20 Minutes', priceLabel: 'KES 26', fixedPriceKes: 26, validity: '24 Hours', category: 'MINUTES'),
@@ -340,15 +335,11 @@ class Catalogue68 {
     OfferModel(id: 'saf_m_14', network: 'SAFARICOM', name: '1000 Minutes + 1000 SMS', priceLabel: 'KES 1,100', fixedPriceKes: 1100, validity: '30 Days', category: 'MINUTES'),
     OfferModel(id: 'saf_m_15', network: 'SAFARICOM', name: '2200 Minutes + 2000 SMS', priceLabel: 'KES 2,100', fixedPriceKes: 2100, validity: '30 Days', category: 'MINUTES'),
     OfferModel(id: 'saf_m_16', network: 'SAFARICOM', name: '4000 Minutes + 4000 SMS', priceLabel: 'KES 3,110', fixedPriceKes: 3110, validity: '30 Days', category: 'MINUTES'),
-
-    // SAFARICOM SMS
     OfferModel(id: 'saf_s_1', network: 'SAFARICOM', name: '20 SMS', priceLabel: 'KES 5', fixedPriceKes: 5, validity: '24 Hours', category: 'SMS'),
     OfferModel(id: 'saf_s_2', network: 'SAFARICOM', name: '200 SMS', priceLabel: 'KES 11', fixedPriceKes: 11, validity: '24 Hours', category: 'SMS'),
     OfferModel(id: 'saf_s_3', network: 'SAFARICOM', name: '1000 SMS', priceLabel: 'KES 32', fixedPriceKes: 32, validity: '7 Days', category: 'SMS'),
     OfferModel(id: 'saf_s_4', network: 'SAFARICOM', name: '1500 SMS', priceLabel: 'KES 103', fixedPriceKes: 103, validity: '30 Days', category: 'SMS'),
     OfferModel(id: 'saf_s_5', network: 'SAFARICOM', name: '3500 SMS', priceLabel: 'KES 210', fixedPriceKes: 210, validity: '30 Days', category: 'SMS'),
-
-    // AIRTEL
     OfferModel(id: 'a_1', network: 'AIRTEL', name: '40 SMS', priceLabel: 'KES 6', fixedPriceKes: 6, validity: '24 Hours', category: 'SMS'),
     OfferModel(id: 'a_2', network: 'AIRTEL', name: '1200 On-Net SMS', priceLabel: 'KES 13', fixedPriceKes: 13, validity: '24 Hours', category: 'SMS'),
     OfferModel(id: 'a_3', network: 'AIRTEL', name: '250 SMS', priceLabel: 'KES 15', fixedPriceKes: 15, validity: '24 Hours', category: 'SMS'),
@@ -362,12 +353,8 @@ class Catalogue68 {
     OfferModel(id: 'a_11', network: 'AIRTEL', name: '25GB Data', priceLabel: 'KES 1015', fixedPriceKes: 1015, validity: '30 Days', category: 'DATA'),
     OfferModel(id: 'a_12', network: 'AIRTEL', name: '55GB Data', priceLabel: 'KES 2017', fixedPriceKes: 2017, validity: '30 Days', category: 'DATA'),
     OfferModel(id: 'a_13', network: 'AIRTEL', name: '55GB Data', priceLabel: 'KES 6020', fixedPriceKes: 6020, validity: '90 Days', category: 'DATA'),
-
-    // TELKOM
     OfferModel(id: 't_1', network: 'TELKOM', name: 'Madaraka Life 1GB + 100 Minutes', priceLabel: 'KES 63', fixedPriceKes: 63, validity: '30 Days', category: 'DATA'),
     OfferModel(id: 't_2', network: 'TELKOM', name: 'Mambo 6GB + 200 Minutes', priceLabel: 'KES 204', fixedPriceKes: 204, validity: '30 Days', category: 'DATA'),
-
-    // FAIBA
     OfferModel(id: 'f_1', network: 'FAIBA', name: '500MB Data', priceLabel: 'KES 26', fixedPriceKes: 26, validity: '24 Hours', category: 'DATA'),
     OfferModel(id: 'f_2', network: 'FAIBA', name: '1.5GB Data', priceLabel: 'KES 59', fixedPriceKes: 59, validity: '24 Hours', category: 'DATA'),
     OfferModel(id: 'f_3', network: 'FAIBA', name: '3GB Data', priceLabel: 'KES 109', fixedPriceKes: 109, validity: '3 Days', category: 'DATA'),
@@ -2710,7 +2697,7 @@ class NetworkOffersScreen extends StatefulWidget {
 }
 
 class _NetworkOffersScreenState extends State<NetworkOffersScreen> {
-  late String _selectedCategoryTab; // ALL, DATA, MINUTES, SMS
+  late String _selectedCategoryTab;
 
   @override
   void initState() {
@@ -3095,8 +3082,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
     if (digits.startsWith('0') && digits.length == 10) {
       return '254${digits.substring(1)}';
     }
-    if ((digits.startsWith('7') || digits.startsWith('1')) &&
-        digits.length == 9) {
+    if ((digits.startsWith('7') || digits.length == 9 && digits.startsWith('1'))) {
       return '254$digits';
     }
     if (digits.startsWith('254') && digits.length == 12) {
@@ -3137,14 +3123,6 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
     return '$hour12:$minute $period';
   }
 
-  String _formatStkError(Object e) {
-    final raw = e.toString().replaceFirst('Exception: ', '');
-    if (raw.contains('Invalid CallBackURL')) {
-      return 'Invalid CallBackURL in MpesaService. Use exact URL: $kMpesaCallbackUrl';
-    }
-    return raw;
-  }
-
   Future<void> _confirmAndPay() async {
     if (_isSending) return;
     if (!widget.storeOpen) {
@@ -3161,22 +3139,40 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
 
     setState(() {
       _isSending = true;
-      _statusMsg = 'CHECKING: Sending M-Pesa STK Push prompt...';
+      _statusMsg = '';
     });
 
     try {
-      final response = await MpesaService.sendStkPush(
-        phone: normalizedPhone,
-        amount: amount,
-        orderId: orderId,
+      final res = await supabase.functions.invoke(
+        'mpesa-stk',
+        body: {
+          'phone': normalizedPhone,
+          'amount': amount,
+          'accountReference': orderId,
+          'transactionDesc': widget.offer.name,
+        },
       );
 
-      final stkMap =
-          response['stk'] is Map ? response['stk'] as Map : <dynamic, dynamic>{};
-      final checkoutId = stkMap['CheckoutRequestID']?.toString() ??
-          'Awaiting Daraja Callback';
-      final customerMsg = stkMap['CustomerMessage']?.toString() ??
-          'STK Push sent. Enter your M-Pesa PIN on your phone.';
+      final data = res.data is Map
+          ? Map<String, dynamic>.from(res.data as Map)
+          : <String, dynamic>{};
+
+      final isSuccess = res.status >= 200 &&
+          res.status < 300 &&
+          (data['success'] == true || data['ResponseCode'] == '0');
+
+      if (!isSuccess) {
+        throw Exception(
+          data['error'] ??
+              data['ResponseDescription'] ??
+              'STK Push failed. Please try again.',
+        );
+      }
+
+      final checkoutId = (data['checkoutRequestId'] ??
+              data['CheckoutRequestID'] ??
+              'Awaiting Daraja Callback')
+          .toString();
       final completedTime = _formatNowTime();
 
       widget.onRecordStkAttempt(
@@ -3188,17 +3184,17 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
           amountKes: amount,
           paymentRef: checkoutId,
           dateLabel: completedTime,
-          paymentStatus: 'SUCCESS - Ksh $amount paid',
-          deliveryStatus: 'Sent (${widget.offer.validity})',
+          paymentStatus: 'PENDING - Awaiting PIN',
+          deliveryStatus: 'Pending Confirmation (${widget.offer.validity})',
         ),
       );
 
       if (!mounted) return;
       setState(() {
         _isSending = false;
-        _statusMsg = 'SUCCESS: Ksh $amount paid ($customerMsg • $orderId)';
+        _statusMsg = 'STK Push sent. Enter your M-Pesa PIN on your phone.';
       });
-    } catch (e) {
+    } catch (_) {
       final failedTime = _formatNowTime();
 
       widget.onRecordStkAttempt(
@@ -3218,7 +3214,7 @@ class _BuyConfirmScreenState extends State<BuyConfirmScreen> {
       if (!mounted) return;
       setState(() {
         _isSending = false;
-        _statusMsg = 'FAILED: ${_formatStkError(e)}';
+        _statusMsg = 'STK Push failed. Please try again.';
       });
     }
   }
@@ -3723,7 +3719,7 @@ class HistoryTabScreen extends StatelessWidget {
                       Text('STK Push Phone: ${o.paymentPhone}'),
                       const SizedBox(height: 4),
                       Text(
-                          'Amount: Ksh ${o.amountKes} paid | Time: ${o.dateLabel}'),
+                          'Amount: Ksh ${o.amountKes} | Time: ${o.dateLabel}'),
                       const SizedBox(height: 4),
                       Text('Payment Ref: ${o.paymentRef}'),
                       const SizedBox(height: 4),
