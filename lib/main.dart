@@ -871,8 +871,11 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
   static const String _kSavedPhoneKey = 'bds_saved_phone_v1';
   static const String _kSavedPinKey = 'bds_saved_pin_v1';
   static const String _kSavedNameKey = 'bds_saved_name_v1';
+  static const String _kDraftOtpSentKey = 'bds_draft_reg_otp_sent_v1';
 
-  bool _showSplash = true;
+  static bool _hasShownInitialSplash = false;
+
+  bool _showSplash = false;
   bool _isAuthenticated = false;
   bool _hasAccount = false;
   bool _forceRegisterScreen = false;
@@ -908,12 +911,16 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
   @override
   void initState() {
     super.initState();
+    _showSplash = !_hasShownInitialSplash;
     _loadPersistedData();
-    Future.delayed(const Duration(seconds: 2), () {
-      if (mounted) {
-        setState(() => _showSplash = false);
-      }
-    });
+    if (_showSplash) {
+      Future.delayed(const Duration(seconds: 2), () {
+        _hasShownInitialSplash = true;
+        if (mounted) {
+          setState(() => _showSplash = false);
+        }
+      });
+    }
   }
 
   Future<void> _loadPersistedData() async {
@@ -930,11 +937,15 @@ class _BingwaDataSwiftAppState extends State<BingwaDataSwiftApp> {
       final savedPhone = prefs.getString(_kSavedPhoneKey) ?? '07XXXXXXXX';
       final savedPin = prefs.getString(_kSavedPinKey) ?? '';
       final savedName = prefs.getString(_kSavedNameKey) ?? '';
+      final draftOtpSent = prefs.getBool(_kDraftOtpSentKey) ?? false;
 
       if (!mounted) return;
       setState(() {
         _hasAccount =
             savedHasAccount && savedEmail.isNotEmpty && savedPin.isNotEmpty;
+        if (!_hasAccount && draftOtpSent) {
+          _forceRegisterScreen = true;
+        }
         _userEmail = savedEmail;
         _userPhone = savedPhone;
         _userPin = savedPin;
@@ -1384,7 +1395,13 @@ class RegistrationPage extends StatefulWidget {
   State<RegistrationPage> createState() => _RegistrationPageState();
 }
 
-class _RegistrationPageState extends State<RegistrationPage> {
+class _RegistrationPageState extends State<RegistrationPage>
+    with WidgetsBindingObserver {
+  static const String _kDraftEmailKey = 'bds_draft_reg_email_v1';
+  static const String _kDraftOtpSentKey = 'bds_draft_reg_otp_sent_v1';
+  static const String _kDraftNameKey = 'bds_draft_reg_name_v1';
+  static const String _kDraftPhoneKey = 'bds_draft_reg_phone_v1';
+
   late final TextEditingController _nameCtrl;
   late final TextEditingController _emailCtrl;
   final _phoneCtrl = TextEditingController();
@@ -1400,18 +1417,67 @@ class _RegistrationPageState extends State<RegistrationPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _nameCtrl = TextEditingController();
     _emailCtrl = TextEditingController(text: widget.initialEmail);
+    _restoreOtpDraft();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _nameCtrl.dispose();
     _emailCtrl.dispose();
     _phoneCtrl.dispose();
     _pinCtrl.dispose();
     _otpCtrl.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _restoreOtpDraft();
+    }
+  }
+
+  Future<void> _saveOtpDraft(String email, bool sent) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_kDraftEmailKey, email.trim());
+    await prefs.setBool(_kDraftOtpSentKey, sent);
+    await prefs.setString(_kDraftNameKey, _nameCtrl.text.trim());
+    await prefs.setString(_kDraftPhoneKey, _phoneCtrl.text.trim());
+  }
+
+  Future<void> _clearOtpDraft() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_kDraftEmailKey);
+    await prefs.setBool(_kDraftOtpSentKey, false);
+    await prefs.remove(_kDraftNameKey);
+    await prefs.remove(_kDraftPhoneKey);
+  }
+
+  Future<void> _restoreOtpDraft() async {
+    final prefs = await SharedPreferences.getInstance();
+    final draftEmail = prefs.getString(_kDraftEmailKey) ?? '';
+    final draftSent = prefs.getBool(_kDraftOtpSentKey) ?? false;
+    final draftName = prefs.getString(_kDraftNameKey) ?? '';
+    final draftPhone = prefs.getString(_kDraftPhoneKey) ?? '';
+    if (!mounted) return;
+    setState(() {
+      if (_emailCtrl.text.trim().isEmpty && draftEmail.isNotEmpty) {
+        _emailCtrl.text = draftEmail;
+      }
+      if (_nameCtrl.text.trim().isEmpty && draftName.isNotEmpty) {
+        _nameCtrl.text = draftName;
+      }
+      if (_phoneCtrl.text.trim().isEmpty && draftPhone.isNotEmpty) {
+        _phoneCtrl.text = draftPhone;
+      }
+      if (draftSent) {
+        _otpSent = true;
+      }
+    });
   }
 
   Future<void> _uploadProfilePicture() async {
@@ -1439,6 +1505,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
         email: email,
         shouldCreateUser: true,
       );
+      await _saveOtpDraft(email, true);
       if (!mounted) return;
       setState(() {
         _sendingOtp = false;
@@ -1494,6 +1561,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
         token: otp,
         type: OtpType.email,
       );
+      await _clearOtpDraft();
       if (!mounted) return;
       setState(() => _verifying = false);
       widget.onRegistered(
@@ -1696,7 +1764,8 @@ class PinOnlyLoginPage extends StatefulWidget {
   State<PinOnlyLoginPage> createState() => _PinOnlyLoginPageState();
 }
 
-class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
+class _PinOnlyLoginPageState extends State<PinOnlyLoginPage>
+    with WidgetsBindingObserver {
   final _pinCtrl = TextEditingController();
   final _resetOtpCtrl = TextEditingController();
   final _newPinCtrl = TextEditingController();
@@ -1708,11 +1777,25 @@ class _PinOnlyLoginPageState extends State<PinOnlyLoginPage> {
   String _error = '';
 
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _pinCtrl.dispose();
     _resetOtpCtrl.dispose();
     _newPinCtrl.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed && mounted) {
+      setState(() {});
+    }
   }
 
   void _loginWithPinOnly() {
